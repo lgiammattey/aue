@@ -73,6 +73,17 @@ function pronta(): JanelaAnalytics | null {
 }
 
 /**
+ * O idioma da página, só pelo começo do caminho: `/en` e tudo abaixo dela falam
+ * inglês. É a única informação do caminho que atravessa, e só como `'en'`: o
+ * caminho em si nunca vai. Em português nenhum parâmetro é acrescentado.
+ */
+function idiomaDaRota(): { idioma?: 'en' } {
+  if (typeof window === 'undefined') return {};
+  const caminho = window.location.pathname;
+  return caminho === '/en' || caminho.startsWith('/en/') ? { idioma: 'en' } : {};
+}
+
+/**
  * Best effort. Nenhum caminho real, token, áudio ou medição entra nos parâmetros.
  * Em inglês o evento leva `idioma: 'en'`, para separar a Arena de `/en` da de `/`.
  * Em português nada muda nos parâmetros que já existem.
@@ -103,7 +114,7 @@ const EVENTOS_DE_FUNIL: readonly EventoDeTelemetria[] = [
 ];
 export function registrarEventoDeFunilNoAnalytics(evento: EventoDeTelemetria): void {
   if (!EVENTOS_DE_FUNIL.includes(evento)) return;
-  try { pronta()?.gtag?.('event', evento, { send_to: ID_MEDICAO, page_location: LOCAL_CANONICO, page_referrer: '' }); } catch { /* A jornada não depende do GA4. */ }
+  try { pronta()?.gtag?.('event', evento, { send_to: ID_MEDICAO, page_location: LOCAL_CANONICO, page_referrer: '', ...idiomaDaRota() }); } catch { /* A jornada não depende do GA4. */ }
 }
 
 /** Também desativa a coleta ao navegar para fora das rotas públicas ou abrir URL sensível. */
@@ -111,6 +122,6 @@ export function registrarPaginaAnalytics(pagina: PaginaMonitorada | null): void 
   try {
     if (!segura()) { pronta(); return; }
     if (!pagina || !CATEGORIAS.includes(pagina)) return;
-    pronta()?.gtag?.('event', 'page_view', { send_to: ID_MEDICAO, page_location: LOCAL_CANONICO, page_referrer: '', pagina });
+    pronta()?.gtag?.('event', 'page_view', { send_to: ID_MEDICAO, page_location: LOCAL_CANONICO, page_referrer: '', pagina, ...idiomaDaRota() });
   } catch { /* A navegação não depende da telemetria. */ }
 }

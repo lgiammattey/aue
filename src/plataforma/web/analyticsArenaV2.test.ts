@@ -60,6 +60,20 @@ describe('Analytics da Arena', () => {
       ['event', 'iniciou_gravacao', { send_to: 'G-43GWYNCCMD', page_location: 'https://arrotaaue.com.br/', page_referrer: '', }],
     ]);
   });
+  it('o page_view de /en leva idioma en, o de / não leva, e o caminho nunca atravessa', async () => {
+    window.history.replaceState(null, '', '/en');
+    const a = await import('./analyticsArenaV2');
+    a.registrarPaginaAnalytics('publica');
+    window.history.replaceState(null, '', '/');
+    a.registrarPaginaAnalytics('feed');
+    const vistas = (window as unknown as { dataLayer: unknown[][] }).dataLayer
+      .map((item) => Array.from(item)).filter((item) => item[1] === 'page_view');
+    expect(vistas).toEqual([
+      ['event', 'page_view', { send_to: 'G-43GWYNCCMD', page_location: 'https://arrotaaue.com.br/', page_referrer: '', pagina: 'publica', idioma: 'en' }],
+      ['event', 'page_view', { send_to: 'G-43GWYNCCMD', page_location: 'https://arrotaaue.com.br/', page_referrer: '', pagina: 'feed' }],
+    ]);
+    expect(JSON.stringify(vistas)).not.toContain('/en"');
+  });
   it('espelha eventos de funil só com o nome, sem código de batalha nem caminho', async () => {
     window.history.replaceState(null, '', '/arena');
     const a = await import('./analyticsArenaV2');

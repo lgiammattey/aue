@@ -9,7 +9,7 @@ Issue, PR e commit do Auê são **primos anotando o que precisa ser feito**. Nã
 são documento de banco, não são ticket de service desk, não são história de
 sprint.
 
-Marcelo planeja e prioriza; quem implementa registra commit e PR. A voz é a mesma para a squad.
+Lucas planeja e prioriza; quem implementa registra commit e PR. A voz é a mesma para a squad.
 
 Tudo aqui passa obrigatoriamente pela
 [`filtro-anti-ia`](../filtro-anti-ia/SKILL.md).
@@ -52,7 +52,7 @@ No que isso NÃO pode virar. Escreve mesmo. É o que segura o escopo.
 
 ## Tá pronto quando
 
-A lista que Marcelo e Renan conseguem conferir no aceite. Cada linha tem que ser conferível.
+A lista que Lucas e Renan conseguem conferir no aceite. Cada linha tem que ser conferível.
 ```
 
 Critério técnico, API, segurança e detalhe de execução entram **onde forem
@@ -120,7 +120,7 @@ Mesma voz. O corpo do PR carrega, além da história:
 - o relatório de auditoria
   ([Prova de Fogo](../../WORKFLOW.md#3-prova-de-fogo)), separando o que foi verificado
   automaticamente, por leitura, em celular real, e o que **não** foi;
-- o parecer de Marcelo e a Prova de Fogo de Renan, conforme a governança vigente.
+- o parecer de Lucas e a Prova de Fogo de Renan, conforme a governança vigente.
 
 Essas duas partes podem ser secas e diretas. Relatório não é lugar de piada, e
 também não é lugar de enfeite.

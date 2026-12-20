@@ -5,7 +5,7 @@ description: Runbook da auditoria cruzada para detectar acoplamento, responsabil
 
 # Skill: auditar-modularidade
 
-Ferramenta de revisão de quem audita (Renan, Camillo ou Felipe, desde que não tenha implementado) para impedir que o Auê vire um
+Ferramenta de revisão de quem audita (Renan, Camillo ou Davi, desde que não tenha implementado) para impedir que o Auê vire um
 monobloco impossível de mexer.
 
 ## 1. O que é monólito aqui

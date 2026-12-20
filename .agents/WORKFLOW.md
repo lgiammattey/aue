@@ -6,9 +6,9 @@ A autoridade dos papéis e da precedência está em [AGENTS.md](../AGENTS.md). E
 
 ## 1. Enquadramento
 
-Marcelo define problema, pessoa, objetivo, decisão de produto, escopo, prioridade e dependências. Registra o [Cartão de Missão](templates/mission-card.md), a autorização aplicável, a estratégia de reaproveitamento e critérios observáveis. Camillo identifica fronteiras, contrato e necessidade de Gate Arquitetural; Felipe enquadra UX, acessibilidade e referência visual; Renan define como provar o resultado. Lacunas de produto aguardam decisão do PO; escolhas técnicas compatíveis são da squad.
+Lucas define problema, pessoa, objetivo, decisão de produto, escopo, prioridade e dependências. Registra o [Handoff](handoffs/_template.md), a autorização aplicável, a estratégia de reaproveitamento e critérios observáveis. Camillo identifica fronteiras, contrato e necessidade de Gate Arquitetural; Davi enquadra UX, acessibilidade e referência visual; Renan define como provar o resultado. Lacunas de produto aguardam decisão do PO; escolhas técnicas compatíveis são da squad.
 
-Antes de tocar numa tela, Felipe consulta o mapa de páginas e o design system. Não existe autorização implícita para redesenhar, trocar tema ou inventar estado. Mudança visual depende de pedido e aprovação aplicáveis; a M01 não autoriza redesign.
+Antes de tocar numa tela, Davi consulta o mapa de páginas e o design system. Não existe autorização implícita para redesenhar, trocar tema ou inventar estado. Mudança visual depende de pedido e aprovação aplicáveis; a M01 não autoriza redesign.
 
 ## 2. Construção e Auto-Teste
 
@@ -18,10 +18,10 @@ Auto-teste detecta problemas cedo, mas não substitui a revisão de quem não im
 
 ## 3. Prova de Fogo
 
-Renan verifica critérios e evidências sem auditar a própria implementação. Felipe avalia UX e prova visual quando houver impacto na experiência; Camillo confere arquitetura, segurança e contratos quando aplicável. Registre pessoas ou agentes efetivamente envolvidos e seu grau de independência. Sem outra instância disponível, registrar revisão por papéis; não chamá-la de independente. Uma instância distinta é revisão técnica cruzada, não validação humana independente.
+Renan verifica critérios e evidências sem auditar a própria implementação. Davi avalia UX e prova visual quando houver impacto na experiência; Camillo confere arquitetura, segurança e contratos quando aplicável. Registre pessoas ou agentes efetivamente envolvidos e seu grau de independência. Sem outra instância disponível, registrar revisão por papéis; não chamá-la de independente. Uma instância distinta é revisão técnica cruzada, não validação humana independente.
 
-Marcelo reúne os pareceres (`SEM ACHADOS MATERIAIS`, `AJUSTA`, `BLOQUEIA`, `ISSUE_FUTURA`) e recomenda `APROVADO`, `APROVADO COM RESSALVAS`, `REPROVADO` ou `NÃO VALIDADO`, com pendências. O PO dá o aceite quando exigido. Separar implementado, testado, homologado e publicado. A aprovação do código não significa release nem prova em aparelho ou produção.
+Lucas reúne os pareceres (`PASS`, `FIX`, `BLOCKER`, `FOLLOW-UP`) e recomenda `APPROVED`, `APPROVED WITH NOTES`, `REJECTED` ou `NOT VERIFIED`, com pendências. O PO dá o aceite quando exigido. Separar implementado, testado, homologado e publicado. A aprovação do código não significa release nem prova em aparelho ou produção.
 
 ## Release e próxima missão
 
-Preparar a publicação somente quando ela integrar o escopo autorizado e os gates forem cumpridos; conferir [RELEASE.md](../docs/technical/operacao/RELEASE.md), versão e rollback. Deploy, merge, alteração de produção ou migração real precisam de autorização aplicável. Uma missão futura não começa automaticamente após a anterior. Exceção de incidente: conter o dano com a menor mudança e registrar cartão, validação e decisão assim que possível.
+Preparar a publicação somente quando ela integrar o escopo autorizado e os gates forem cumpridos; conferir [RELEASE.md](../docs/technical/operacao/RELEASE.md), versão e rollback. Deploy, merge, alteração de produção ou migração real precisam de autorização aplicável. Uma missão futura não começa automaticamente após a anterior. Exceção de incidente: conter o dano com a menor mudança e registrar o Handoff, validação e decisão assim que possível.

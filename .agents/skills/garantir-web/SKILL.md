@@ -5,7 +5,7 @@ description: Procedimento para garantir funcionamento do Auê! exclusivamente on
 
 # Skill: garantir-web (Desktop e Webapp)
 
-Procedimento de **Felipe** e **Camillo** para verificar o Auê exclusivamente pela web — tanto no **Desktop** quanto no **Webapp Mobile**. Renan diferencia essa verificação de uma prova em aparelho físico.
+Procedimento de **Davi** e **Camillo** para verificar o Auê exclusivamente pela web — tanto no **Desktop** quanto no **Webapp Mobile**. Renan diferencia essa verificação de uma prova em aparelho físico.
 
 > O Auê! vive 100% online no navegador web moderno. Lojas nativas (Google Play / App Store) estão fora de escopo.
 

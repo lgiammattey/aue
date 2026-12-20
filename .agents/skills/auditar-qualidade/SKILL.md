@@ -5,9 +5,9 @@ description: Procedimento do Renan para validar qualidade, provas e regressões 
 
 # Skill: auditar-qualidade
 
-Runbook do **Renan** — ou de quem Marcelo designar sem ter escrito a entrega — antes de certificar qualquer entrega da squad.
+Runbook do **Renan** — ou de quem Lucas designar sem ter escrito a entrega — antes de certificar qualquer entrega da squad.
 
-O auditor atesta a qualidade e busca quebrar a aplicação com rigor. O **parecer final** contra os requisitos é do **Marcelo**.
+O auditor atesta a qualidade e busca quebrar a aplicação com rigor. O **parecer final** contra os requisitos é do **Lucas**.
 
 ---
 
@@ -15,7 +15,7 @@ O auditor atesta a qualidade e busca quebrar a aplicação com rigor. O **parece
 
 1. **Construção e Auto-Teste:** quem implementa executa as verificações aplicáveis e registra ambiente, resultado e falhas.
 2. **Prova de Fogo:** Renan revisa critérios, regressões e o tipo de evidência sem executar o mesmo trabalho como se fosse independente quando não for.
-3. **Parecer:** Marcelo recebe somente a evidência, os limites e o parecer do Renan. A próxima missão não começa automaticamente.
+3. **Parecer:** Lucas recebe somente a evidência, os limites e o parecer do Renan. A próxima missão não começa automaticamente.
 
 ## 2. Pipeline Automático Inegociável
 
@@ -28,7 +28,7 @@ npm run test
 npm run build
 ```
 
-Qualquer falha sem diagnóstico e decisão registrada bloqueia a entrega (`BLOQUEIA`). Retry pode revelar instabilidade, mas não apaga a falha anterior.
+Qualquer falha sem diagnóstico e decisão registrada bloqueia a entrega (`BLOCKER`). Retry pode revelar instabilidade, mas não apaga a falha anterior.
 
 Quando aplicável ao risco, acrescente E2E, análise de segurança, acessibilidade, migrations em ambiente descartável e rastreabilidade da versão publicada. Não execute migração, deploy ou configuração real sem autorização específica.
 
@@ -58,7 +58,7 @@ Verificação contra a jornada e estados vigentes em [`JORNADA.md`](../../../doc
 
 ## 5. Pareceres Formais do Auditor
 
-- `SEM ACHADOS MATERIAIS`: Nenhum achado material dentro do escopo e das evidências declaradas. Isso não transforma teste sintético em prova operacional.
-- `AJUSTA`: Pequena aresta corrigível antes do veredito de Marcelo.
-- `ISSUE_FUTURA`: Melhoria não impeditiva documentada para o backlog.
-- `BLOQUEIA`: Falha de build, risco de privacidade, mentira visual ou bug impeditivo.
+- `PASS`: Nenhum achado material dentro do escopo e das evidências declaradas. Isso não transforma teste sintético em prova operacional.
+- `FIX`: Pequena aresta corrigível antes do veredito de Lucas.
+- `FOLLOW-UP`: Melhoria não impeditiva documentada para o backlog.
+- `BLOCKER`: Falha de build, risco de privacidade, mentira visual ou bug impeditivo.

@@ -5,7 +5,7 @@ description: Aplica a voz autêntica, zoeira e direta do Auê! na copy da Arena,
 
 # Skill: tom-de-voz
 
-Procedimento de **Marcelo** para escrever ou revisar a copy do Auê!. Felipe usa quando monta telas e Renan pode checar aderência aos requisitos da missão.
+Procedimento de **Lucas** para escrever ou revisar a copy do Auê!. Davi usa quando monta telas e Renan pode checar aderência aos requisitos da missão.
 
 Todo texto passa pelo crivo da [`filtro-anti-ia`](../filtro-anti-ia/SKILL.md).
 

@@ -31,7 +31,7 @@ Procedimento do **Camillo (SEO técnico e Google Search Console)** para garantir
 
 4. **Experiência na Página & Core Web Vitals:**
    - Acompanhar relatórios de LCP (Largest Contentful Paint), INP (Interaction to Next Paint) e CLS (Cumulative Layout Shift) reportados pelo Search Console.
-   - Alertar Felipe e Camillo se qualquer asset de áudio, fonte ou script causar lentidão na renderização da landing ou mural.
+   - Alertar Davi e Camillo se qualquer asset de áudio, fonte ou script causar lentidão na renderização da landing ou mural.
 
 5. **Erros de Cobertura e Indexação:**
    - Auditar relatórios de erros 404, falhas de redirecionamento, URLs bloqueadas por robots.txt e páginas rastreadas mas não indexadas.

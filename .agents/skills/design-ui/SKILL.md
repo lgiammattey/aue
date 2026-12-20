@@ -1,13 +1,13 @@
 ---
 name: design-ui
-description: Procedimento do Felipe para especificar a UI do Auê! e Arena com fidelidade ao design system vigente.
+description: Procedimento do Davi para especificar a UI do Auê! e Arena com fidelidade ao design system vigente.
 ---
 
 # Skill: design-ui
 
-Procedimento do **Felipe** para transformar fluxos permitidos da Arena, Mural e Perfil em especificação visual aderente ao design system vigente antes da implementação em React 19. Conflito entre documento e código é registrado; não autoriza redesign.
+Procedimento do **Davi** para transformar fluxos permitidos da Arena, Mural e Perfil em especificação visual aderente ao design system vigente antes da implementação em React 19. Conflito entre documento e código é registrado; não autoriza redesign.
 
-> Os valores e componentes descritos abaixo são referências a conferir contra a rota e o mapa de páginas. Não usar esta skill para trocar paleta, tema, moldura, tipografia ou layout sem pedido explícito, Cartão de Missão e aceite visual.
+> Os valores e componentes descritos abaixo são referências a conferir contra a rota e o mapa de páginas. Não usar esta skill para trocar paleta, tema, moldura, tipografia ou layout sem pedido explícito, Handoff e aceite visual.
 
 ---
 

@@ -268,7 +268,7 @@ A próxima ação precisa parecer provocação natural, não CTA de funil.
 
 ## 8. Erro fala a verdade primeiro
 
-Aqui Marcelo manda.
+Aqui Lucas manda.
 
 Se deu merda, fala o que deu merda.
 

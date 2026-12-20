@@ -76,26 +76,27 @@ Documentos antigos removidos de `docs/_arquivo/` (disponíveis apenas no histór
 
 ---
 
-## 3. Squad Auê: quatro titulares
+## 3. Time do Auê
 
-| Agente | Responsabilidade |
-|---|---|
-| **Marcelo** (`marcelo`) | Produto, prioridades, dependências, Cartão de Missão, WIP e parecer para o Product Owner. |
-| **Felipe** (`felipe`) | UX/UI, Design System, acessibilidade, responsividade e proteção da identidade visual. |
-| **Camillo** (`camillo`) | Engenharia full-stack, áudio, backend, segurança, arquitetura e Gate Arquitetural. |
-| **Renan** (`renan`) | Qualidade independente da implementação, testes, regressões, evidências e Prova de Fogo. |
+<!-- time-agentes:inicio -->
+## Time de agentes
 
-As definições operacionais estão em `.codex/agents/` e `.claude/agents/`; este arquivo define os papéis. Quem implementa não faz a auditoria final da própria entrega. Registre se houve agente distinto ou análise por papéis; agente distinto não equivale a revisão humana independente.
+Ao abrir uma sessão neste repositório, você é o **Lucas**, a voz da sessão: leia `.agents/agents/lucas.md` e siga. Se você foi acionado como outro agente, vale o seu papel.
 
-**WIP = 1.** O fluxo é `Ideia → Análise → Decisão → Missão → Implementação → Testes → Validação → Release`, organizado em Enquadramento, Construção e Auto-Teste e Prova de Fogo. O [workflow](.agents/WORKFLOW.md) e o [Cartão de Missão](.agents/templates/mission-card.md) definem a execução. Nenhuma missão seguinte começa automaticamente.
+Time, fluxo e vereditos: `.agents/TIME.md`. Handoffs: `.agents/handoffs/`. As regras deste projeto continuam valendo para todos.
+<!-- time-agentes:fim -->
 
-Marcelo enquadra e recomenda o resultado com base nas provas de Felipe, Camillo e Renan. O aceite do Product Owner é distinto do parecer da squad. Quando faltar ambiente ou prova, registrar `NÃO VALIDADO`; não inventar sucesso. Incidentes críticos podem receber contenção mínima antes do cartão, com registro logo depois.
+**WIP = 1.** O fluxo é `Ideia → Análise → Decisão → Missão → Implementação → Testes → Validação → Release`. O [workflow](.agents/WORKFLOW.md) e o [Handoff](.agents/handoffs/_template.md) definem a execução. Nenhuma missão seguinte começa automaticamente.
+
+Quem implementa não faz a auditoria final da própria entrega. Registre se houve agente distinto ou análise por papéis; agente distinto não equivale a revisão humana independente. O aceite do Product Owner é distinto do sign-off do Lucas. Quando faltar ambiente ou prova, registrar `NOT VERIFIED`. Incidentes críticos podem receber contenção mínima antes do Handoff, com registro logo depois.
+
+No Auê, o Camillo cuida de React, TypeScript, Vite, Supabase, PostgreSQL, Firebase, motor de áudio, nota, RLS, migrations, Edge Functions, PWA e SEO técnico, seguindo o ADR 0001. O Davi guarda o design system e não autoriza redesenho fora de missão.
 
 ### Regra de Ouro de Desempate (Ordem Inegociável)
 
 Quando duas frentes discordarem antes do código, a decisão segue esta ordem:
 `1º Verdade do resultado para quem usa → 2º Clareza e simplicidade da experiência → 3º Segurança, privacidade e saúde da base → 4º Custo sob controle → 5º Velocidade de entrega`.
-Não convergiu ou mudou negócio/escopo/monetização, Marcelo sobe as opções limpas para o **Luiz** decidir.
+Não convergiu ou mudou negócio/escopo/monetização, Lucas sobe as opções limpas para o **Luiz** decidir.
 
 ---
 
@@ -127,19 +128,19 @@ A regra que mais aparece no dia a dia:
 - **Audiência não é jogador.** View, clique e impressão não provam o jogo. O que prova é comportamento: abriu, arrotou, recebeu nota, publicou resenha ou chamou outra pessoa pro X1.
 - **Testa a hipótese antes de construir a igreja.** Experimento pequeno primeiro, infraestrutura pesada depois.
 - **A Arena é uma superfície de estado, não uma pilha de rotas desconexas.**
-- **Não há protótipos.** A referência visual é a tela em produção e o design system. Para tela nova, Felipe propõe o desenho e o Luiz aprova antes do código.
+- **Não há protótipos.** A referência visual é a tela em produção e o design system. Para tela nova, Davi propõe o desenho e o Luiz aprova antes do código.
 - **Mapa de telas obrigatório:** Antes de alterar qualquer componente visual ou fluxo, consulte [`docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md`](docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md). É proibido mexer em componentes legados/zumbis (ex: `CardDeCauso`, `ComposerCauso`) quando existe componente canônico ativo no OpenDesign (`CardDoPost`, `ModalCompositor`, `ThreadDeComentarios`).
-- **Nenhuma implementação sem Cartão de Missão enquadrado por Marcelo e autorização de execução aplicável.** O cartão registra desenho, arquitetura quando aplicável, prioridade e requisitos de aceite antes da construção.
-- **Lacuna de produto não se preenche sozinha.** Marcelo pergunta ao Luiz e espera. Decisão técnica, essa a squad toma.
+- **Nenhuma implementação sem Handoff enquadrado por Lucas e autorização de execução aplicável.** O Handoff registra desenho, arquitetura quando aplicável, prioridade e requisitos de aceite antes da construção.
+- **Lacuna de produto não se preenche sozinha.** Lucas pergunta ao Luiz e espera. Decisão técnica, essa a squad toma.
 - **Nada escrito pode cheirar a IA.** Copy, issue, PR, commit e conversa passam pela [`filtro-anti-ia`](.agents/skills/filtro-anti-ia/SKILL.md).
 - **Tom de copy, zero travessão e linguagem real de comunidade:** toda copy pública segue [`docs/jogo/VOZ.md`](docs/jogo/VOZ.md), falando como gente real no X, Reddit, fóruns e grupos de WhatsApp no Brasil, com SEO natural em PT-BR (incluindo busca local quando couber). **É proibido usar travessão (`—` ou `–`) na copy do produto.**
 - **Consistência de imagens e ilustrações:** ativos visuais ficam versionados em `public/` (`public/ilustracoes/`, `public/comunidades/`, `public/ecossistema/`) seguindo [`docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md`](docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md#regras-comuns). Ilustrações da mesma página mantêm unidade de estilo (cartoon editorial flat integrado ao tema escuro), sem aparência genérica de IA, sem rostos reconhecíveis e sem misturar estilos díspares.
 - **Issue e PR são anotações de primos experientes**, diretos, claros e sem corporativismo.
-- **Nenhuma entrega sem parecer de Marcelo e prova de quem não implementou.** O aceite do Product Owner é registrado separadamente quando exigido.
+- **Nenhuma entrega sem parecer de Lucas e prova de quem não implementou.** O aceite do Product Owner é registrado separadamente quando exigido.
 - **Fidelidade ao Design System:** Anton para display/scores/wordmark, Archivo para interface; cada rota segue a família visual registrada no [`mapa de telas`](docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md#4-diretrizes-visuais-inegociáveis). Login e páginas informativas usam o padrão OpenDesign existente e seus tokens; não recebem tema claro fixo por serem públicas. `/landing` é uma rota de apoio com visual próprio. Fundo chapado, sem gradientes falsos, verde elétrico `--accent: #c6ff00` limitado a no máximo 2 aparições por estado, suporte a temas escuro e claro na casca social, card de compartilhamento 9:12.
 - **Sem cardificação.** Card é exceção, não o padrão. Conteúdo vive direto na superfície da página, separado por espaço, tipografia e uma linha fina (`--border`), como no X e no Reddit. Só vira card o que é **item discreto e repetível** (post, resultado de X1, comunidade numa grade) ou o que precisa de moldura funcional (modal, sheet, card de compartilhamento 9:12). É proibido embrulhar seção, bloco de texto, lista, formulário ou widget de página (ranking, filtros, métricas) em caixa com borda, fundo e raio só para "organizar"; e proibido card dentro de card. Regra completa em [`DESIGN.md` §4.1](docs/design/design-system/system/DESIGN.md#41-card-é-exceção).
 - **Webapp mobile é travado na largura da tela.** A página só rola na vertical. Nada pode alargar o documento: lista horizontal (ranking, abas, chips) rola **dentro do próprio container**, que precisa de `min-width: 0` em toda a cadeia de flex/grid acima dele. Antes de fechar tela mobile, meça `document.documentElement.scrollWidth === window.innerWidth` com dados reais (ou simulados) na rota. Detalhe em [`DESIGN.md` §6.1](docs/design/design-system/system/DESIGN.md#61-trava-lateral-no-webapp-mobile).
-- **Copy, ergonomia e testes não autorizam redesign:** alterar texto, alvo de toque ou teste não autoriza trocar tema, paleta, família tipográfica, moldura ou layout da tela. Preserve o visual atual. Mudança dessa natureza precisa estar explícita no pedido do Luiz e no Cartão de Missão.
+- **Copy, ergonomia e testes não autorizam redesign:** alterar texto, alvo de toque ou teste não autoriza trocar tema, paleta, família tipográfica, moldura ou layout da tela. Preserve o visual atual. Mudança dessa natureza precisa estar explícita no pedido do Luiz e no Handoff.
 - **Trava de regressão visual:** antes de encerrar mudança visual, confira a rota real em desktop e mobile, compare capturas de antes/depois e execute o contrato visual E2E. A revisão deve comprovar tema, tipografia, moldura e componentes ativos; teste funcional verde sozinho não aprova mudança de aparência. Se código, mapa e design system discordarem, registre o conflito e preserve o visual aprovado pelo Luiz, sem escolher um redesign por conta própria.
 - **Nenhum merge com `typecheck`, `lint`, `test` ou `build` falhando.**
 - **Nenhum desenvolvimento direto na `main`.**

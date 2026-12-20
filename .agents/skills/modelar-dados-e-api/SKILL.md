@@ -35,5 +35,5 @@ Ao fechar um módulo antes do código:
 1. Definir o modelo de dados / schema (Postgres / Supabase);
 2. Escrever os contratos de TypeScript (`interfaces` / `types`);
 3. Especificar os estados de falha e offline;
-4. Definir como Felipe valida o comportamento visível e como Renan conduz a Prova de Fogo;
-5. Submeter a Marcelo para enquadramento e sequência.
+4. Definir como Davi valida o comportamento visível e como Renan conduz a Prova de Fogo;
+5. Submeter a Lucas para enquadramento e sequência.

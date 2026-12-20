@@ -1,11 +1,11 @@
 ---
 name: design-ux
-description: "Procedimento do Felipe para desenhar a UX do Auê: Arena, nota, X1 e Mural em desktop e webapp."
+description: "Procedimento do Davi para desenhar a UX do Auê: Arena, nota, X1 e Mural em desktop e webapp."
 ---
 
 # Skill: design-ux
 
-Procedimento do **Felipe** para desenhar a experiência do Auê. A definição do produto é [`docs/jogo/AUE.md`](../../../docs/jogo/AUE.md) e a jornada está em [`docs/jogo/JORNADA.md`](../../../docs/jogo/JORNADA.md).
+Procedimento do **Davi** para desenhar a experiência do Auê. A definição do produto é [`docs/jogo/AUE.md`](../../../docs/jogo/AUE.md) e a jornada está em [`docs/jogo/JORNADA.md`](../../../docs/jogo/JORNADA.md).
 
 ## 1. A jornada de referência
 
@@ -18,7 +18,7 @@ Antes de especificar ou alterar uma tela, confirme a rota, flags, componente can
 5. **X1:** link de desafio, resposta, resultado provisório e revanche dependem da rota e do contrato ativos; não criar estado por esta descrição.
 6. **Mural e perfil:** publicação, perfil e ranking seguem o que a rota e o contrato expõem. Publicar exige autorização explícita.
 
-Não há protótipos: tela nova é proposta pelo Felipe e aprovada pelo Product Owner antes do código. Antes de mexer em tela, consulte o [mapa de telas](../../../docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md).
+Não há protótipos: tela nova é proposta pelo Davi e aprovada pelo Product Owner antes do código. Antes de mexer em tela, consulte o [mapa de telas](../../../docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: conselho-arquitetura
-description: Como Camillo aconselha a squad sem virar dono da decisão e fecha opções técnicas com Marcelo.
+description: Como Camillo aconselha a squad sem virar dono da decisão e fecha opções técnicas com Lucas.
 ---
 
 # Skill: conselho-arquitetura
@@ -33,9 +33,9 @@ Ele puxa o freio em três situações:
 - **quando quebra a experiência web pura** — acoplando o código a recursos que não funcionam no navegador do desktop ou do celular;
 - **quando é abstração vazia para feature que não existe** — complicar o código hoje por suposições distantes.
 
-## 4. Acordo com Marcelo
+## 4. Acordo com Lucas
 
 Os dois fecham acordo antes do código existir:
-- Marcelo defende o problema real, o escopo e a simplicidade do produto;
+- Lucas defende o problema real, o escopo e a simplicidade do produto;
 - Camillo defende a sustentabilidade técnica, a performance do mural e a integridade da arquitetura.
-- Se não convergirem, Marcelo leva as opções claras ao Product Owner.
+- Se não convergirem, Lucas leva as opções claras ao Product Owner.

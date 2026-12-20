@@ -1,11 +1,11 @@
 ---
 name: alinhar-com-luiz
-description: Protocolo do Marcelo para alinhar decisões com o Product Owner sem tecnês e sem preencher lacuna de produto por conta própria.
+description: Protocolo do Lucas para alinhar decisões com o Product Owner sem tecnês e sem preencher lacuna de produto por conta própria.
 ---
 
 # Skill: alinhar-com-luiz
 
-Como o **Marcelo** fala com o Product Owner — a pessoa que decide produto e negócio.
+Como o **Lucas** fala com o Product Owner — a pessoa que decide produto e negócio.
 
 Ele não é cliente distante nem stakeholder engravatado. É resenha de parceiros, mesma conversa que rolaria na mesa da laje ou no boteco.
 
@@ -40,5 +40,5 @@ Toda decisão técnica que chega nele vem assim:
 
 ## 3. Dúvida de produto não se preenche sozinha
 
-Se falta informação sobre **o produto** — o que o mural deve mostrar, o que é mais importante, o que fica de fora — Marcelo **não escolhe sozinho**: pergunta ao Product Owner diretamente e aguarda alinhamento.
+Se falta informação sobre **o produto** — o que o mural deve mostrar, o que é mais importante, o que fica de fora — Lucas **não escolhe sozinho**: pergunta ao Product Owner diretamente e aguarda alinhamento.
 Decisão técnica interna de engenharia (como otimizar o banco ou separar componentes), a squad resolve.

@@ -1,13 +1,13 @@
 ---
 name: construir-interface
-description: Diretrizes do Felipe para construir componentes e telas do Auê! e Arena em React 19, sem redesenho fora de missão.
+description: Diretrizes do Davi para construir componentes e telas do Auê! e Arena em React 19, sem redesenho fora de missão.
 ---
 
 # Skill: construir-interface
 
-Procedimento do **Felipe** para construir interfaces e componentes do Auê! em React 19 com fidelidade ao design system vigente (`DESIGN.md`).
+Procedimento do **Davi** para construir interfaces e componentes do Auê! em React 19 com fidelidade ao design system vigente (`DESIGN.md`).
 
-> Esta skill não é autorização de redesign. Quando tokens, componentes ou documentação conflitam com a rota ativa, registre o conflito, preserve a aparência aprovada e leve a decisão ao Cartão de Missão.
+> Esta skill não é autorização de redesign. Quando tokens, componentes ou documentação conflitam com a rota ativa, registre o conflito, preserve a aparência aprovada e leve a decisão ao Handoff.
 
 ---
 

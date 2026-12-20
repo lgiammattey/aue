@@ -1,11 +1,11 @@
 ---
 name: escrever-testes
-description: Diretrizes para Felipe e Camillo escreverem testes do Auê, com Renan diferenciando auto-teste de validação.
+description: Diretrizes para Davi e Camillo escreverem testes do Auê, com Renan diferenciando auto-teste de validação.
 ---
 
 # Skill: escrever-testes
 
-Procedimento de **Felipe** e **Camillo** para escrever testes automatizados junto com o código — cobrindo regras do jogo, máquina da Arena, mural e recursos de áudio. Renan usa as evidências na Prova de Fogo dos trechos que não implementou. Registre revisão técnica cruzada, revisão humana ou atuação por papéis conforme o [workflow](../../WORKFLOW.md).
+Procedimento de **Davi** e **Camillo** para escrever testes automatizados junto com o código — cobrindo regras do jogo, máquina da Arena, mural e recursos de áudio. Renan usa as evidências na Prova de Fogo dos trechos que não implementou. Registre revisão técnica cruzada, revisão humana ou atuação por papéis conforme o [workflow](../../WORKFLOW.md).
 
 Ferramenta: `vitest` via `npm run test`.
 

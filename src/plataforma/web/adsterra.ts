@@ -1,5 +1,4 @@
 import { FLAGS } from '../../shared/flags';
-import { maioridadeConfirmada } from './maioridade';
 
 export const ADSTERRA_CONFIG = {
   nativeBannerScript: 'https://bicea.org/21/b3ef3ea4710efc9bee6fe5deb3576a7d',
@@ -20,7 +19,6 @@ const PRAZO_CONFIGURACAO_MS = 3_000;
 const INTERVALO_CONFIGURACAO_MS = 15_000;
 const LARGURA_DESKTOP = '(min-width: 761px)';
 const EVENTO_CONFIGURACAO = 'aue:adsterra-configurada';
-const EVENTO_MAIORIDADE = 'aue:maioridade-confirmada';
 const EVENTO_FRAME_INDISPONIVEL = 'aue:adsterra-indisponivel';
 let publicidadeRuntimeAtiva = false;
 let monitoramentoAtivo = false;
@@ -59,7 +57,7 @@ async function consultarPublicidadeRuntime(): Promise<boolean> {
 }
 
 export function atualizarPublicidadeRuntime(): Promise<boolean> {
-  if (!redeAdsterraHabilitada || !URL_DA_CONFIGURACAO || !maioridadeConfirmada()) {
+  if (!redeAdsterraHabilitada || !URL_DA_CONFIGURACAO) {
     return Promise.resolve(false);
   }
   consultaEmAndamento ??= consultarPublicidadeRuntime().finally(() => { consultaEmAndamento = null; });
@@ -67,11 +65,11 @@ export function atualizarPublicidadeRuntime(): Promise<boolean> {
 }
 
 export function publicidadeAdsterraPermitida(): boolean {
-  return redeAdsterraHabilitada && publicidadeRuntimeAtiva && maioridadeConfirmada();
+  return redeAdsterraHabilitada && publicidadeRuntimeAtiva;
 }
 
 function monitorarPublicidadeRuntime(): void {
-  if (monitoramentoAtivo || !URL_DA_CONFIGURACAO || !maioridadeConfirmada()) return;
+  if (monitoramentoAtivo || !URL_DA_CONFIGURACAO) return;
   monitoramentoAtivo = true;
   void atualizarPublicidadeRuntime();
   window.addEventListener('focus', () => { void atualizarPublicidadeRuntime(); });
@@ -80,15 +78,9 @@ function monitorarPublicidadeRuntime(): void {
 
 export function observarPublicidadeAdsterra(atualizar: () => void): () => void {
   if (!redeAdsterraHabilitada || typeof window === 'undefined') return () => {};
-  const mudouMaioridade = () => {
-    monitorarPublicidadeRuntime();
-    atualizar();
-  };
-  window.addEventListener(EVENTO_MAIORIDADE, mudouMaioridade);
   window.addEventListener(EVENTO_CONFIGURACAO, atualizar);
   monitorarPublicidadeRuntime();
   return () => {
-    window.removeEventListener(EVENTO_MAIORIDADE, mudouMaioridade);
     window.removeEventListener(EVENTO_CONFIGURACAO, atualizar);
   };
 }

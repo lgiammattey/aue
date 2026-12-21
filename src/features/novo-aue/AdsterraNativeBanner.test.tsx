@@ -40,7 +40,7 @@ describe('AdsterraNativeBanner — bloco de anúncio nativo integrado ao feed', 
     expect('socialBarScript' in contrato.ADSTERRA_CONFIG).toBe(false);
   });
 
-  it('monta somente no iframe após maioridade e desmonta quando a configuração fica indisponível', async () => {
+  it('monta somente no iframe, sem exigir confirmação de idade, e desmonta quando a configuração fica indisponível', async () => {
     vi.stubEnv('PROD', true);
     vi.stubEnv('VITE_FEATURE_ADSTERRA', '1');
     vi.stubEnv('VITE_ADSTERRA_ATIVAR_REDE', '1');
@@ -50,14 +50,11 @@ describe('AdsterraNativeBanner — bloco de anúncio nativo integrado ao feed', 
       .mockResolvedValueOnce(new Response(null, { status: 503 }));
     vi.stubGlobal('fetch', consulta);
     const { AdsterraNativeBanner: Banner } = await import('./AdsterraNativeBanner');
-    const { confirmarMaioridade } = await import('../../plataforma/web/maioridade');
     const { atualizarPublicidadeRuntime } = await import('../../plataforma/web/adsterra');
 
-    render(<Banner />);
-    expect(consulta).not.toHaveBeenCalled();
-    expect(screen.queryByTitle('Patrocinado')).toBeNull();
-
-    await act(async () => { confirmarMaioridade(); });
+    // Ninguém confirmou idade: o anúncio depende só da flag e da chave remota.
+    expect(window.localStorage.getItem('aue.maioridade.v1')).toBeNull();
+    await act(async () => { render(<Banner />); });
     const frame = screen.getByTitle<HTMLIFrameElement>('Patrocinado');
     expect(frame.sandbox?.value ?? frame.getAttribute('sandbox')).toBe(
       'allow-scripts allow-popups allow-popups-to-escape-sandbox',

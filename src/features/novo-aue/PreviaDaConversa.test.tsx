@@ -6,7 +6,7 @@ import { PreviaDaConversa } from './PreviaDaConversa';
 import type { ItemComentario, ItemDoFeed } from './tipos';
 
 describe('PreviaDaConversa', () => {
-  afterEach(cleanup);
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
   it('oferece resposta direta em cada comentário já visível no feed', () => {
     const post: ItemDoFeed = {
@@ -68,6 +68,15 @@ describe('PreviaDaConversa', () => {
       },
     };
 
+    const criados: string[] = [];
+    const tocar = vi.fn(async () => {});
+    vi.stubGlobal('Audio', class extends EventTarget {
+      paused = true;
+      play = tocar;
+      pause() {}
+      constructor(url: string) { super(); criados.push(url); }
+    });
+
     const { container } = render(
       <MemoryRouter>
         <PreviaDaConversa
@@ -80,9 +89,10 @@ describe('PreviaDaConversa', () => {
       </MemoryRouter>,
     );
 
-    const audio = container.querySelector('audio');
-    expect(audio).not.toBeNull();
-    expect(audio?.hasAttribute('controls')).toBe(true);
-    expect(audio?.getAttribute('src')).toBe('https://cdn.exemplo.test/arrotinho.webm');
+    const botao = screen.getByRole('button', { name: 'Ouvir áudio' });
+    expect(container.querySelector('.conversation-preview__reply')?.contains(botao)).toBe(true);
+    expect(criados).toEqual(['https://cdn.exemplo.test/arrotinho.webm']);
+    fireEvent.click(botao);
+    expect(tocar).toHaveBeenCalledOnce();
   });
 });

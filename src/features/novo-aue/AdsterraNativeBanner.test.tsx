@@ -60,7 +60,7 @@ describe('AdsterraNativeBanner — bloco de anúncio nativo integrado ao feed', 
     await act(async () => { confirmarMaioridade(); });
     const frame = screen.getByTitle<HTMLIFrameElement>('Patrocinado');
     expect(frame.sandbox?.value ?? frame.getAttribute('sandbox')).toBe(
-      'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox',
+      'allow-scripts allow-popups allow-popups-to-escape-sandbox',
     );
     expect(frame.srcdoc).toContain('bicea.org');
     expect(document.querySelector('script[src*="bicea.org"]')).toBeNull();

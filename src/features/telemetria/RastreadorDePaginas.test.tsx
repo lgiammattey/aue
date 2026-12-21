@@ -6,7 +6,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { Telemetria } from '../../portas/telemetria';
 import { RastreadorDePaginas } from './RastreadorDePaginas';
-vi.mock('../../plataforma/web/analyticsArenaV2', () => ({ registrarPaginaAnalytics: vi.fn() }));
+vi.mock('../../plataforma/web/analyticsArenaV2', () => ({
+  registrarPaginaAnalytics: vi.fn(),
+  iniciarSessaoGA4: vi.fn(() => () => {}),
+}));
 vi.mock('../../shared/flags', () => ({ FLAGS: { arenaV2: true } }));
 import { registrarPaginaAnalytics } from '../../plataforma/web/analyticsArenaV2';
 

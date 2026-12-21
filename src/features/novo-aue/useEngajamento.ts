@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { registrarEventoGA4 } from '../../plataforma/web/analyticsArenaV2';
 import type { CausoPostado, PortaDeComunidade } from '../../portas/comunidade';
 import type { PortaDeForum, ReacaoDoTopico } from '../../portas/forum';
 import type { EngajamentoDoPost, ItemDoFeed, ReacaoDeAtitude } from './tipos';
@@ -163,6 +164,7 @@ export function useEngajamento({ forum, comunidadePort, estaAutenticado, aoPedir
           const dado = c.valor[id];
           setEngajamento((atual) => ({ ...atual, [post.id]: dado ? { ...dado.total, minhas: dado.minhas } : ZERO }));
         }
+        registrarEventoGA4('reagiu_post', { tipo_reacao: tipo });
       } else {
         if (tipo === 'like') {
           const r = await comunidadePort.alternarCurtida(id);

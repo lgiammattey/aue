@@ -20,6 +20,7 @@ import { criarUrlDePreviewDeImagem, prepararImagemDePerfil, revokeUrlDePreviewDe
 import { criarPerfilRemoto } from '../../plataforma/web/perfilRemoto';
 import { analisarNotaDoAudioPublicado } from '../../plataforma/web/notaDoAudioPublicado';
 import { criarEnderecoLocal, soltarEnderecoLocal } from '../../plataforma/web/enderecoDeAudio';
+import { registrarEventoGA4 } from '../../plataforma/web/analyticsArenaV2';
 import type { ArrotoDoPerfil, PortaDeArrotosDoPerfil } from '../../portas/arrotosDoPerfil';
 import type { CapturaDeAudio } from '../../portas/captura';
 import type { PortaDeComunidade } from '../../portas/comunidade';
@@ -978,6 +979,7 @@ export function InicioOpenDesign({
         if (!ativo) return;
         setEstadoDaPauta('ocioso');
         setPostComentariosAtivo(post);
+    registrarEventoGA4('abriu_post', { tem_audio: post.temAudio ? 'sim' : 'nao' });
         void abrirComentarios(post, undefined, true);
       } catch {
         if (!ativo) return;
@@ -1166,6 +1168,7 @@ export function InicioOpenDesign({
         totalSeguidores: Math.max(0, atual.totalSeguidores + (resultado.seguindo === atual.euSigo ? 0 : resultado.seguindo ? 1 : -1)),
       });
       exibirToast(resultado.seguindo ? 'Agora vocês estão na mesma roda.' : 'Você deixou de seguir este perfil.');
+      if (resultado.seguindo) registrarEventoGA4('seguiu_perfil');
     } catch {
       exibirToast('Não foi possível atualizar o follow agora.');
     } finally {
@@ -1416,6 +1419,7 @@ export function InicioOpenDesign({
     setComentarioInicialParaResponder(respostaInicial ?? null);
     setModalComentariosAberto(responderNoFeed);
     setPostComentariosAtivo(post);
+    registrarEventoGA4('abriu_post', { tem_audio: post.temAudio ? 'sim' : 'nao' });
     setCarregandoComentarios(true);
     setListaComentarios([]);
 
@@ -1569,6 +1573,7 @@ export function InicioOpenDesign({
       setItensFeed(incrementar);
       setTopicosDaComunidade(incrementar);
       setEntradasDaPauta(incrementar);
+      registrarEventoGA4('respondeu_post', { com_audio: dados.anexo?.tipo === 'audio' ? 'sim' : 'nao' });
       exibirToast(dados.anexo?.tipo === 'audio' && postComentariosAtivo.tipo === 'topico'
         ? 'Comentário publicado! O áudio será analisado; a nota pode demorar alguns minutos.'
         : 'Comentário publicado na roda!');
@@ -1673,6 +1678,10 @@ export function InicioOpenDesign({
     };
 
     setItensFeed((prev) => [novoItem, ...prev]);
+    registrarEventoGA4('publicou_post', {
+      com_audio: dados.anexo?.tipo === 'audio' ? 'sim' : 'nao',
+      origem_post: ePostPessoal ? 'pessoal' : 'comunidade',
+    });
     if (ePostPessoal) {
       setPublicacoesPessoaisDoPerfil((prev) => [novoItem, ...prev]);
     } else {

@@ -19,14 +19,14 @@ export const PAGINAS_MONITORADAS = [
 export type PaginaMonitorada = (typeof PAGINAS_MONITORADAS)[number];
 
 export function paginaMonitoradaDoCaminho(caminho: string): PaginaMonitorada | null {
-  if (caminho === '/' || caminho === '/feed' || caminho === '/seguindo') return 'feed';
+  if (caminho === '/' || caminho === '/feed' || caminho === '/seguindo' || caminho === '/em-alta') return 'feed';
   if (caminho === '/comunidades') return 'comunidades';
-  if (/^\/c\/[^/]+\/t\/[^/]+$/.test(caminho)) return 'topico';
+  if (/^\/c\/[^/]+\/t\/[^/]+$/.test(caminho) || /^\/(?:resenha|historia|conto)\/[^/]+$/.test(caminho)) return 'topico';
   if (/^\/c\/[^/]+(?:\/novo)?$/.test(caminho)) return 'comunidade';
-  if (caminho === '/explorar') return 'explorar';
-  if (caminho === '/arena' || caminho.startsWith('/arena/') || /^\/(?:b|x1|d)\/[^/]+$/.test(caminho)) return 'arena';
+  if (caminho === '/explorar' || caminho === '/ranking' || /^\/g\/[^/]+$/.test(caminho)) return 'explorar';
+  if (caminho === '/arena' || caminho.startsWith('/arena/') || caminho === '/disputas' || caminho === '/desafios' || caminho === '/duelo' || /^\/(?:b|x1|d)\/[^/]+$/.test(caminho)) return 'arena';
   if (caminho === '/perfil' || /^\/(?:u|perfil)\/[^/]+$/.test(caminho)) return 'perfil';
   if (caminho === '/login' || caminho === '/entrar' || caminho === '/redefinir-senha') return 'entrada';
-  if (['/en', '/como-jogar', '/como-arrotar', '/tipos-de-arroto', '/ranking-de-arrotos', '/grupos', '/privacidade', '/termos'].includes(caminho)) return 'publica';
+  if (['/en', '/como-jogar', '/como-arrotar', '/tipos-de-arroto', '/ranking-de-arrotos', '/grupos', '/privacidade', '/termos', '/landing', '/versoes', '/mobile', '/versao-mobile'].includes(caminho)) return 'publica';
   return null;
 }

@@ -1,4 +1,5 @@
 import { configuracaoAusente, supabase, updateProfile } from '../../db/supabase';
+import { registrarEventoGA4 } from './analyticsArenaV2';
 import { limparDadosLocaisDaConta } from './perfil';
 import {
   emailParece,
@@ -120,6 +121,7 @@ export function criarContaWeb(): PortaDeConta {
             if ((erroDaPromocao as { code?: string }).code === '23505') return { ok: false, motivo: 'handleEmUso' };
             return { ok: false, motivo: 'handleInvalido' };
           }
+          registrarEventoGA4('concluiu_cadastro', { metodo: 'email' });
           return { ok: true };
         }
         return { ok: true, aviso: 'confirmeNoEmail' };
@@ -133,7 +135,9 @@ export function criarContaWeb(): PortaDeConta {
       if (!emailParece(email)) return { ok: false, motivo: 'emailInvalido' };
       try {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha });
-        return error ? traduzirErro(error.message) : { ok: true };
+        if (error) return traduzirErro(error.message);
+        registrarEventoGA4('concluiu_login', { metodo: 'email' });
+        return { ok: true };
       } catch (erro) {
         return { ok: false, motivo: 'falhou', detalhe: erro instanceof Error ? erro.message : String(erro) };
       }
@@ -188,7 +192,9 @@ export function criarContaWeb(): PortaDeConta {
       if (novaSenha.length < SENHA_MINIMA) return { ok: false, motivo: 'senhaFraca' };
       try {
         const { error } = await supabase.auth.updateUser({ password: novaSenha });
-        return error ? traduzirErro(error.message) : { ok: true };
+        if (error) return traduzirErro(error.message);
+        registrarEventoGA4('concluiu_login', { metodo: 'email' });
+        return { ok: true };
       } catch (erro) {
         return { ok: false, motivo: 'falhou', detalhe: erro instanceof Error ? erro.message : String(erro) };
       }
@@ -199,6 +205,7 @@ export function criarContaWeb(): PortaDeConta {
       const { error } = await supabase.auth.signOut();
       if (error) return false;
       limparDadosLocaisDaConta();
+      registrarEventoGA4('saiu_conta');
       return true;
     },
   };

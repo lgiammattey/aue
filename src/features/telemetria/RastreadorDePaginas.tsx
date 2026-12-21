@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 import { paginaMonitoradaDoCaminho } from '../../nucleo/telemetria/paginas';
 import type { Telemetria } from '../../portas/telemetria';
-import { registrarPaginaAnalytics } from '../../plataforma/web/analyticsArenaV2';
+import { iniciarSessaoGA4, registrarPaginaAnalytics } from '../../plataforma/web/analyticsArenaV2';
 import { FLAGS } from '../../shared/flags';
 import { abreArenaV2 } from '../../nucleo/arena/entradaV2';
 
@@ -18,6 +18,8 @@ interface Props {
 export function RastreadorDePaginas({ telemetria }: Props) {
   const local = useLocation();
   const ultimaNavegacao = useRef<string | null>(null);
+
+  useEffect(() => iniciarSessaoGA4(), []);
 
   useEffect(() => {
     const pagina = paginaMonitoradaDoCaminho(local.pathname);

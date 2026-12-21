@@ -227,11 +227,12 @@ export const PoliticaDePrivacidade: React.FC = () => {
           a administração consulta os dados no banco.
         </p>
         <p>
-          Nas páginas da Arena, o Auê também usa o Google Analytics para medir
-          etapas como iniciar e concluir uma gravação, receber um laudo e abrir
-          opções de compartilhamento. O Google pode usar cookies e identificadores
+          O Auê também usa o Google Analytics para medir origem de acesso, país,
+          cidade, páginas visitadas, sessões de retorno e etapas do funil (como
+          abrir a Arena, iniciar e concluir uma gravação, publicar, comentar,
+          reagir e compartilhar). O Google pode usar cookies e identificadores
           do navegador e receber dados técnicos da conexão. O Auê não envia o
-          áudio, o nome, o link do convite nem as medições como eventos ao Google.
+          áudio, o nome, o e-mail nem o código de convite ao Google.
           Abrir as opções de compartilhamento não confirma que o áudio foi enviado.
         </p>
       </Secao>

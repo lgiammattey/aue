@@ -32,7 +32,8 @@ import { ORIGEM_CANONICA, URL_CANONICA_DA_HOME } from '../shared/enderecoPublico
 
 function ler(caminhoRelativo: string): string {
   const caminhoAteARaiz = caminhoRelativo.replace(/^\.\.\//, '../../');
-  return readFileSync(fileURLToPath(new URL(caminhoAteARaiz, import.meta.url)), 'utf8');
+  // O checkout no Windows entrega CRLF; o contrato é o conteúdo.
+  return readFileSync(fileURLToPath(new URL(caminhoAteARaiz, import.meta.url)), 'utf8').replace(/\r\n/g, '\n');
 }
 
 /**

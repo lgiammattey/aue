@@ -52,7 +52,7 @@ describe('verificar sitemap final antes do deploy', () => {
 
 describe('workflow de publicação', () => {
   it('permite validar manualmente sem alterar push ou agendamento', () => {
-    const workflow = readFileSync(new URL('../../.github/workflows/publicar-firebase.yml', import.meta.url), 'utf8');
+    const workflow = readFileSync(new URL('../../.github/workflows/publicar-firebase.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
     expect(workflow).toContain('workflow_dispatch:\n    inputs:\n      somente_validar:');
     expect(workflow).toContain("type: boolean");
     expect(workflow).toContain("default: false");

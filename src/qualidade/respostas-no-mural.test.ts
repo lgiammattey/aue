@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const raiz = resolve(import.meta.dirname, '../..');
-const ler = (arquivo: string) => readFileSync(resolve(raiz, 'supabase/migrations', arquivo), 'utf8');
+const ler = (arquivo: string) => readFileSync(resolve(raiz, 'supabase/migrations', arquivo), 'utf8').replace(/\r\n/g, '\n');
 const extrair = (sql: string) => sql.match(/CREATE OR REPLACE FUNCTION public\.responder_topico_com_anexo\([\s\S]*?\n\$\$;/)?.[0];
 
 describe('respostas no mural', () => {

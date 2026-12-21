@@ -36,7 +36,9 @@ describe('Explorar na casca OpenDesign', () => {
     abrir(vi.fn(async () => pagina([itemDoExplorar({ id: '1' })])));
     await screen.findByRole('link', { name: 'Tópico 1' });
     expect(screen.getByLabelText('Buscar pessoas, rodas e publicações')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /novo tópico|postar|participar|responder/i })).toBeNull();
+    // O botão de postar do topo é global; o contrato vale para o conteúdo do Explorar.
+    const conteudo = within(screen.getByRole('region', { name: 'Explorar' }));
+    expect(conteudo.queryByRole('button', { name: /novo tópico|postar|participar|responder/i })).toBeNull();
   });
 
   it('vazio, erro e offline não se confundem', async () => {

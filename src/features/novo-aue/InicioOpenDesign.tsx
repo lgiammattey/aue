@@ -7,7 +7,7 @@
  * Gerencia as views centrais: 'feed', 'seguindo', 'comunidade', 'comunidades', 'perfil' e 'auth'.
  */
 import { Marca } from '../../shared/components/Marca';
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode, type MouseEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { criarComunidadeWeb } from '../../plataforma/web/comunidade';
 import { criarContaWeb } from '../../plataforma/web/conta';
@@ -30,6 +30,7 @@ import type { Conexao, DadosDoPerfil, PerfilPublico, PortaDePerfil } from '../..
 import type { PautaDoForum, PortaDePautas } from '../../portas/pautas';
 import { BarraLateral, type ModoDoFeed } from './BarraLateral';
 import { BarraSuperior } from './BarraSuperior';
+import { aoMudarLarguraDaTela, telaLarga } from '../../plataforma/web/temaDaComunidade';
 import { extrairTagECorpo, TAGS_DO_FEED, type TagDoFeed } from './tagsDoFeed';
 import { CardDoPost } from './CardDoPost';
 import { ListaDeTopicos } from './ListaDeTopicos';
@@ -70,6 +71,7 @@ import './comunidadeLeve.css';
 import './feedV4.css';
 import './tipografiaComunidade.css';
 import './moldura.css';
+import './vidaComunidade.css';
 import { EsqueletoDoFeed, LateralDoFeed } from './LateralDoFeed';
 
 interface Props {
@@ -242,6 +244,7 @@ export function InicioOpenDesign({
   const [capturaDoArroto] = useState(() => capturaDireta ?? criarCapturaWeb());
   const controleDeDialogo = useMemo(() => criarControleDeDialogoWeb(), []);
 
+  const telaEhLarga = useSyncExternalStore(aoMudarLarguraDaTela, telaLarga, () => false);
   const [viewAtual, setViewAtual] = useState<'feed' | 'seguindo' | 'auth' | 'perfil' | 'comunidade' | 'comunidades' | 'explorar' | 'arena'>(() => {
     if (viewInicial === 'auth' || viewInicial === 'perfil' || viewInicial === 'comunidades' || viewInicial === 'seguindo') return viewInicial;
     if (handleParam) return 'perfil';
@@ -2273,41 +2276,51 @@ export function InicioOpenDesign({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [experienciaM05, falhaNoAudio]);
 
-  return (
-    <div className={`app${experienciaM05 ? ' app--m05' : ''}${viewAtual === 'auth' ? ' app--auth' : ''}${viewAtual === 'comunidades' ? ' app--diretorio' : ''}${viewAtual === 'feed' ? ' app--mural' : ''}${viewAtual === 'perfil' ? ' app--perfil-arena' : ''}${viewAtual === 'feed' ? ' app--com-coluna' : ''}`}>
-      <BarraLateral
-        experienciaM05={experienciaM05}
-        viewAtual={viewAtual}
-        estaAutenticado={estaAutenticado}
-        meuPerfil={meuPerfil}
-        modoFeed={modoFeed}
-        aoSelecionarModoFeed={(modo) => {
-          setModoFeed(modo);
-          setFiltroDoFeed(modo === 'arrotos' ? 'arrotos' : 'resenha');
-        }}
-        aoMudarView={(v, s) => {
-          setViewAtual(v);
-          if (s) setComunidadeSlug(s);
-        }}
-        aoAbrirGravadorRapido={() => {
-          if (viewAtual === 'feed' && slotArena && aoFocarArena) {
-            aoFocarArena();
-            return;
-          }
-          setDesafioAlvo(null);
-          setDestinoDoCompositor('pessoal');
-          setModalCompositorAberto(true);
-        }}
-        aoSair={async () => {
-          await contaPort.sair();
-          setEstaAutenticado(false);
-          setMeuPerfil(null);
-          navigate('/');
-        }}
-        aoEntrar={aoEntrar ?? (() => setViewAtual('auth'))}
-      />
+  const placarDoPerfil = viewAtual === 'perfil' && perfilExibido && (!experienciaM05 || temNotaPublicada) ? (
+      <section className="od-profile__dashboard" aria-labelledby="perfilPlacar">
+        <div className="od-profile__dashboard-head">
+          <div><h2 id="perfilPlacar">{donoDoPerfil ? 'Seu placar' : 'Placar'}</h2></div>
+          {donoDoPerfil && <Link className="join od-profile__button od-profile__arena" to="/arena">Ir pra Arena <span aria-hidden="true">↗</span></Link>}
+        </div>
+        <div className="od-profile__dashboard-stats">
+          <div className="od-profile__best">
+            <h3 id="perfilMelhorNota">Melhor nota</h3>
+            {notasExibidas?.estado === 'pronto' && notasExibidas.melhorNota !== null
+              ? <p className="od-profile__best-score">{Math.round(notasExibidas.melhorNota)}<span> pts</span></p>
+              : <p className="od-profile__best-empty">{experienciaM05 ? 'Sem nota' : '—'}</p>}
+            {(notasExibidas?.estado === 'erro' || !notasExibidas || notasExibidas.estado === 'carregando' || notasExibidas.melhorNota === null) && (
+              <p className="od-profile__best-caption">
+                {notasExibidas?.estado === 'erro'
+                  ? 'Não foi possível carregar'
+                  : !notasExibidas || notasExibidas.estado === 'carregando'
+                    ? 'Carregando…'
+                    : 'Sem nota ainda'}
+              </p>
+            )}
+          </div>
+          <div className="od-profile__best">
+            <h3>Média</h3>
+            {notasExibidas?.estado === 'pronto' && notasExibidas.media !== null
+              ? <p className="od-profile__best-score">{notasExibidas.media.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}<span> pts</span></p>
+              : <p className="od-profile__best-empty">{experienciaM05 ? 'Sem nota' : '—'}</p>}
+            {(notasExibidas?.estado === 'erro' || !notasExibidas || notasExibidas.estado === 'carregando' || notasExibidas.media === null) && (
+              <p className="od-profile__best-caption">
+                {notasExibidas?.estado === 'erro'
+                  ? 'Não foi possível carregar'
+                  : !notasExibidas || notasExibidas.estado === 'carregando'
+                    ? 'Carregando…'
+                    : 'Sem nota ainda'}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+  ) : null;
+  const placarNaLateral = telaEhLarga && placarDoPerfil !== null;
 
-      <main className={viewAtual === 'auth' ? 'auth-main' : undefined}>
+  return (
+    <div className={`app${experienciaM05 ? ' app--m05' : ''}${viewAtual === 'auth' ? ' app--auth' : ''}${viewAtual === 'comunidades' ? ' app--diretorio' : ''}${viewAtual === 'feed' || viewAtual === 'perfil' ? ' app--mural' : ''}${viewAtual === 'perfil' ? ' app--perfil-arena' : ''}${viewAtual === 'feed' ? ' app--com-coluna' : ''}`}>
+      <div className="topo">
         <BarraSuperior
           busca={busca}
           tituloSecao={
@@ -2328,6 +2341,7 @@ export function InicioOpenDesign({
           estaAutenticado={estaAutenticado}
           meuPerfil={meuPerfil}
           aoBuscar={setBusca}
+          aoVerPerfil={() => setViewAtual('perfil')}
           aoSelecionarModoFeed={(modo) => {
             setViewAtual('feed');
             setModoFeed(modo);
@@ -2357,6 +2371,31 @@ export function InicioOpenDesign({
             });
           }}
         />
+      </div>
+      <BarraLateral
+        experienciaM05={experienciaM05}
+        viewAtual={viewAtual}
+        modoFeed={modoFeed}
+        aoSelecionarModoFeed={(modo) => {
+          setModoFeed(modo);
+          setFiltroDoFeed(modo === 'arrotos' ? 'arrotos' : 'resenha');
+        }}
+        aoMudarView={(v, s) => {
+          setViewAtual(v);
+          if (s) setComunidadeSlug(s);
+        }}
+        aoAbrirGravadorRapido={() => {
+          if (viewAtual === 'feed' && slotArena && aoFocarArena) {
+            aoFocarArena();
+            return;
+          }
+          setDesafioAlvo(null);
+          setDestinoDoCompositor('pessoal');
+          setModalCompositorAberto(true);
+        }}
+      />
+
+      <main className={viewAtual === 'auth' ? 'auth-main' : undefined}>
 
         {/* ==================== VIEW: THREAD DE COMENTÁRIOS (PADRÃO TWITTER / FORA DO CARD) ==================== */}
         {topicoIdParam && (estadoDaPauta === 'carregando' || estadoDaPauta === 'erro' || pautaAberta) ? (
@@ -2900,6 +2939,7 @@ export function InicioOpenDesign({
             {estadoPerfil === 'pronto' && perfilExibido && (
               <>
                 <article className="od-profile__hero od-profile__hero--plain od-profile__athlete">
+                  <div className="od-profile__capa" aria-hidden="true" data-grito={perfilExibido.bio?.trim().slice(0, 24) || 'BUAAARP'} />
                   {!experienciaM05 && <div className="od-profile__athlete-label">FICHA <span>AUÊ!</span></div>}
                   <input ref={inputDaCapa} className="od-profile__file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Escolher nova capa do perfil" onChange={(e) => void abrirAjusteDeImagem(e.target.files?.[0], 'capa')} />
                   <div className="od-profile__body">
@@ -2967,44 +3007,7 @@ export function InicioOpenDesign({
                       </div>
                     </div>
 
-                    {(!experienciaM05 || temNotaPublicada) && <section className="od-profile__dashboard" aria-labelledby="perfilPlacar">
-                      <div className="od-profile__dashboard-head">
-                        <div><h2 id="perfilPlacar">{donoDoPerfil ? 'Seu placar' : 'Placar'}</h2></div>
-                        {donoDoPerfil && <Link className="join od-profile__button od-profile__arena" to="/arena">Ir pra Arena <span aria-hidden="true">↗</span></Link>}
-                      </div>
-                      <div className="od-profile__dashboard-stats">
-                        <div className="od-profile__best">
-                          <h3 id="perfilMelhorNota">Melhor nota</h3>
-                          {notasExibidas?.estado === 'pronto' && notasExibidas.melhorNota !== null
-                            ? <p className="od-profile__best-score">{Math.round(notasExibidas.melhorNota)}<span> pts</span></p>
-                            : <p className="od-profile__best-empty">{experienciaM05 ? 'Sem nota' : '—'}</p>}
-                          {(notasExibidas?.estado === 'erro' || !notasExibidas || notasExibidas.estado === 'carregando' || notasExibidas.melhorNota === null) && (
-                            <p className="od-profile__best-caption">
-                              {notasExibidas?.estado === 'erro'
-                                ? 'Não foi possível carregar'
-                                : !notasExibidas || notasExibidas.estado === 'carregando'
-                                  ? 'Carregando…'
-                                  : 'Sem nota ainda'}
-                            </p>
-                          )}
-                        </div>
-                        <div className="od-profile__best">
-                          <h3>Média</h3>
-                          {notasExibidas?.estado === 'pronto' && notasExibidas.media !== null
-                            ? <p className="od-profile__best-score">{notasExibidas.media.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}<span> pts</span></p>
-                            : <p className="od-profile__best-empty">{experienciaM05 ? 'Sem nota' : '—'}</p>}
-                          {(notasExibidas?.estado === 'erro' || !notasExibidas || notasExibidas.estado === 'carregando' || notasExibidas.media === null) && (
-                            <p className="od-profile__best-caption">
-                              {notasExibidas?.estado === 'erro'
-                                ? 'Não foi possível carregar'
-                                : !notasExibidas || notasExibidas.estado === 'carregando'
-                                  ? 'Carregando…'
-                                  : 'Sem nota ainda'}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    </section>}
+                    {!placarNaLateral && placarDoPerfil}
                     <div className="od-profile__connections">
                       <button type="button" aria-label={`Ver quem segue (${perfilExibido.totalSeguidores})`} onClick={() => void abrirConexoes('seguidores')}><b>{perfilExibido.totalSeguidores}</b> seguidores</button>
                       <button type="button" aria-label={`Ver quem é seguido (${perfilExibido.totalSeguindo})`} onClick={() => void abrirConexoes('seguindo')}><b>{perfilExibido.totalSeguindo}</b> seguindo</button>
@@ -3366,6 +3369,8 @@ export function InicioOpenDesign({
           </section>
         )}
       </main>
+
+      {placarNaLateral && <aside className="moldura-lateral moldura-lateral--perfil" aria-label="Placar do perfil">{placarDoPerfil}</aside>}
       {viewAtual === 'feed' && (
         <LateralDoFeed posts={itensFeed} aoAbrir={(post) => { void abrirComentarios(post, undefined, true); }}>
           {colunaDePublicidade && <ColunaDePublicidade />}

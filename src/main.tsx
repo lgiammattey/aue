@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
+import { iniciarTemaDaComunidade } from './plataforma/web/temaDaComunidade'
 import { configuracaoAusente } from './db/supabase'
 import { garantirSessao } from './shared/auth/sessaoAnonima'
 import { EntradaArenaLocalV2 } from './arena/v2/EntradaArenaLocalV2'
@@ -23,6 +24,7 @@ import { TiposDeArroto } from './features/publico/TiposDeArroto'
 import { PoliticaDePrivacidade } from './features/legal/PoliticaDePrivacidade'
 import { TermosDeUso } from './features/legal/TermosDeUso'
 
+iniciarTemaDaComunidade()
 const estadoExclusao = configurarExclusaoTelemetria()
 
 const raiz = createRoot(document.getElementById('root')!)

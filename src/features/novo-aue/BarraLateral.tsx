@@ -1,21 +1,15 @@
-import { Marca } from '../../shared/components/Marca';
 import { memo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import type { PerfilPublico } from '../../portas/perfil';
 
 export type ModoDoFeed = 'inicio' | 'alta' | 'arrotos';
 
 interface Props {
   readonly experienciaM05?: boolean;
   readonly viewAtual: 'feed' | 'seguindo' | 'auth' | 'perfil' | 'comunidade' | 'comunidades' | 'explorar' | 'arena';
-  readonly estaAutenticado: boolean;
-  readonly meuPerfil?: PerfilPublico | null;
   readonly modoFeed?: ModoDoFeed;
   readonly aoSelecionarModoFeed?: (modo: ModoDoFeed) => void;
   readonly aoMudarView: (view: 'feed' | 'seguindo' | 'auth' | 'perfil' | 'comunidade' | 'comunidades' | 'explorar' | 'arena', slug?: string) => void;
   readonly aoAbrirGravadorRapido?: () => void;
-  readonly aoSair: () => void;
-  readonly aoEntrar?: () => void;
 }
 
 type IconeDaNavegacao = 'inicio' | 'alta' | 'arrotos' | 'guia' | 'tipos' | 'como';
@@ -67,23 +61,15 @@ function IconeDaNavegacao({ tipo }: { readonly tipo: IconeDaNavegacao }) {
 /** Sidebar fixa do App Shell desktop/tablet (modo claro, 2 colunas). */
 export const BarraLateral = memo(function BarraLateral({
   viewAtual,
-  estaAutenticado,
-  meuPerfil = null,
   modoFeed = 'inicio',
   aoSelecionarModoFeed,
   aoMudarView,
-  aoSair,
-  aoEntrar,
 }: Props) {
   const navigate = useNavigate();
   const location = useLocation();
   const caminho = location.pathname.replace(/\/+$/, '') || '/';
 
   const noFeed = viewAtual === 'feed' && (caminho === '/' || caminho === '/feed');
-  const nomeExibicao = meuPerfil?.apelido ?? meuPerfil?.handle ?? 'Você';
-  const handleExibicao = meuPerfil?.handle ? `@${meuPerfil.handle}` : nomeExibicao;
-  const iniciais = nomeExibicao.slice(0, 2).toUpperCase();
-
   const selecionarFeed = (modo: ModoDoFeed) => {
     aoMudarView('feed');
     if (aoSelecionarModoFeed) {
@@ -98,57 +84,6 @@ export const BarraLateral = memo(function BarraLateral({
 
   return (
     <aside className="sidebar" aria-label="Navegação do Auê">
-      <Link
-        to="/"
-        className="brand"
-        aria-label="Auê, página inicial"
-        onClick={() => selecionarFeed('inicio')}
-      >
-        <span className="brand-full">
-          <Marca />
-        </span>
-      </Link>
-
-      <section className="sidebar-section" aria-label="Conta">
-        <p className="sidebar-section-title">CONTA</p>
-        {estaAutenticado ? (
-          <div className="sidebar-account-card">
-            <Link
-              to="/perfil"
-              className={`sidebar-account-profile${viewAtual === 'perfil' ? ' active' : ''}`}
-              onClick={() => aoMudarView('perfil')}
-            >
-              {meuPerfil?.avatarUrl ? (
-                <img src={meuPerfil.avatarUrl} alt="" className="sidebar-account-avatar" />
-              ) : (
-                <span className="sidebar-account-avatar sidebar-account-avatar--fallback" aria-hidden="true">
-                  {iniciais}
-                </span>
-              )}
-              <span className="sidebar-account-info">
-                <strong>{handleExibicao}</strong>
-                <span>Meu perfil</span>
-              </span>
-            </Link>
-            <button
-              className="sidebar-account-leave"
-              type="button"
-              onClick={aoSair}
-            >
-              Sair
-            </button>
-          </div>
-        ) : (
-          <button
-            className="sidebar-account-enter"
-            type="button"
-            onClick={() => (aoEntrar ? aoEntrar() : navigate('/login?modo=entrar'))}
-          >
-            Entrar
-          </button>
-        )}
-      </section>
-
       <nav className="sidebar-desktop-nav" aria-label="Menu principal">
         <p className="sidebar-section-title">FEED</p>
         <button

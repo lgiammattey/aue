@@ -11,31 +11,15 @@ function CaminhoAtual() {
 }
 
 describe('BarraLateral da casca clara unificada', () => {
-  it('renderiza blocos CONTA, FEED e GUIAS sem Comunidades, Disputas, Ranking ou Grupos', () => {
+  it('renderiza blocos FEED e GUIAS sem Comunidades, Disputas, Ranking ou Grupos', () => {
     const aoSelecionarModoFeed = vi.fn();
-    const aoSair = vi.fn();
 
     render(
       <MemoryRouter initialEntries={['/']}>
         <BarraLateral
           viewAtual="feed"
-          estaAutenticado
-          meuPerfil={{
-            id: '1',
-            apelido: 'Zé',
-            handle: 'ze_arroto',
-            fundador: false,
-            daCasa: false,
-            criadoEm: '2026-10-20T00:00:00Z',
-            totalCausos: 0,
-            totalSeguidores: 0,
-            totalSeguindo: 0,
-            euSigo: false,
-            souEu: true,
-          }}
           aoSelecionarModoFeed={aoSelecionarModoFeed}
           aoMudarView={vi.fn()}
-          aoSair={aoSair}
         />
         <CaminhoAtual />
       </MemoryRouter>,
@@ -46,8 +30,9 @@ describe('BarraLateral da casca clara unificada', () => {
     expect(screen.queryByRole('link', { name: 'Grupos Zap' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Comunidades' })).toBeNull();
 
-    expect(screen.getByText('@ze_arroto')).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Meu perfil/i }).getAttribute('href')).toBe('/perfil');
+    // marca e conta moram no topo
+    expect(screen.queryByRole('link', { name: 'Auê, página inicial' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Sair|Entrar/ })).toBeNull();
 
     const nav = within(screen.getByRole('navigation', { name: 'Menu principal' }));
     expect(nav.getByRole('link', { name: 'Como arrotar' }).getAttribute('href')).toBe('/como-arrotar');
@@ -59,26 +44,5 @@ describe('BarraLateral da casca clara unificada', () => {
 
     fireEvent.click(nav.getByRole('button', { name: 'Arrotos' }));
     expect(aoSelecionarModoFeed).toHaveBeenCalledWith('arrotos');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Sair' }));
-    expect(aoSair).toHaveBeenCalledOnce();
-  });
-
-  it('mostra botão Entrar quando visitante', () => {
-    const aoEntrar = vi.fn();
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <BarraLateral
-          viewAtual="feed"
-          estaAutenticado={false}
-          aoMudarView={vi.fn()}
-          aoSair={vi.fn()}
-          aoEntrar={aoEntrar}
-        />
-      </MemoryRouter>,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
-    expect(aoEntrar).toHaveBeenCalledOnce();
   });
 });

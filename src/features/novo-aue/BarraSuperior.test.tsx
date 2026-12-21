@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BarraSuperior } from './BarraSuperior';
@@ -38,7 +38,36 @@ describe('BarraSuperior unificada (Desktop + Mobile)', () => {
     expect(screen.getByRole('navigation', { name: 'Menu mobile' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Como arrotar' }).getAttribute('href')).toBe('/como-arrotar');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+    const gaveta = within(screen.getByRole('navigation', { name: 'Menu mobile' }));
+    fireEvent.click(gaveta.getByRole('button', { name: 'Entrar' }));
     expect(aoEntrar).toHaveBeenCalledOnce();
+  });
+
+  it('quem entrou abre a conta no topo, vai ao perfil e sai', () => {
+    const aoSair = vi.fn();
+    const aoVerPerfil = vi.fn();
+    montar({ aoSair, aoVerPerfil });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sua conta' }));
+    const perfil = screen.getByRole('link', { name: /Meu perfil/ });
+    expect(perfil.getAttribute('href')).toBe('/perfil');
+    fireEvent.click(perfil);
+    expect(aoVerPerfil).toHaveBeenCalledOnce();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sua conta' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sair' }));
+    expect(aoSair).toHaveBeenCalledOnce();
+  });
+
+  it('troca o tema da comunidade e guarda a escolha', () => {
+    localStorage.clear();
+    document.documentElement.removeAttribute('data-tema-comunidade');
+    montar();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Usar tema escuro' }));
+    expect(document.documentElement.getAttribute('data-tema-comunidade')).toBe('escuro');
+    expect(localStorage.getItem('bda-theme')).toBe('dark');
+    fireEvent.click(screen.getByRole('button', { name: 'Usar tema claro' }));
+    expect(localStorage.getItem('bda-theme')).toBe('light');
   });
 });

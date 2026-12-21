@@ -179,11 +179,11 @@ export function TelaExplorarOpenDesign({ portaForum, portaConta, portaPerfil, am
   const mensagemDeErro = online ? 'Deu ruim pra carregar o que está acontecendo.' : 'Sem internet.';
   return (
     <div className="app od-explore" data-testid="explorar-opendesign">
-      <BarraLateral viewAtual="explorar" estaAutenticado={autenticado}
-        aoMudarView={() => undefined} aoAbrirGravadorRapido={() => navigate('/?gravar=1')} aoSair={async () => { await conta.sair(); navigate('/'); }}
-        aoEntrar={() => navigate('/login?modo=entrar')} />
+      <div className="topo">
+        <BarraSuperior busca={rascunho} estaAutenticado={autenticado} meuPerfil={meuPerfil} aoBuscar={setRascunho} aoEntrar={() => navigate('/login?modo=entrar')} mostrarBusca={false} aoSair={async () => { await conta.sair(); navigate('/'); }} />
+      </div>
+      <BarraLateral viewAtual="explorar" aoMudarView={() => undefined} aoAbrirGravadorRapido={() => navigate('/?gravar=1')} />
       <main className="od-explore__main">
-        <BarraSuperior busca={rascunho} estaAutenticado={autenticado} meuPerfil={meuPerfil} aoBuscar={setRascunho} aoEntrar={() => navigate('/login?modo=entrar')} mostrarBusca={false} />
         <section className="od-explore__content" aria-labelledby="explorar-titulo">
           <header className="od-explore__head">
             <p className="od-explore__eyebrow">Descoberta</p>

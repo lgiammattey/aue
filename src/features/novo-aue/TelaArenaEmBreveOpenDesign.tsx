@@ -31,16 +31,15 @@ export function TelaArenaEmBreveOpenDesign() {
 
   return (
     <div className="app od-arena-coming" data-testid="arena-em-breve">
+      <div className="topo">
+        <BarraSuperior busca={busca} aoBuscar={setBusca} estaAutenticado={autenticado} meuPerfil={meuPerfil} aoEnviarBusca={(termo) => navigate(`/?busca=${encodeURIComponent(termo)}`)} aoEntrar={() => navigate('/login?modo=entrar')} aoSair={async () => { await criarContaWeb().sair(); navigate('/'); }} />
+      </div>
       <BarraLateral
         viewAtual="arena"
-        estaAutenticado={autenticado}
         aoMudarView={() => undefined}
         aoAbrirGravadorRapido={() => navigate('/?gravar=1')}
-        aoSair={async () => { await criarContaWeb().sair(); navigate('/'); }}
-        aoEntrar={() => navigate('/login?modo=entrar')}
       />
       <main className="od-arena-coming__main">
-        <BarraSuperior busca={busca} aoBuscar={setBusca} estaAutenticado={autenticado} meuPerfil={meuPerfil} aoEnviarBusca={(termo) => navigate(`/?busca=${encodeURIComponent(termo)}`)} aoEntrar={() => navigate('/login?modo=entrar')} />
         <section className="od-arena-coming__content" aria-labelledby="arena-em-breve-titulo">
           <header className="od-arena-coming__hero">
             <span className="od-arena-coming__badge">Arena · em breve</span>

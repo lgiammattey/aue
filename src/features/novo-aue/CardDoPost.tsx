@@ -5,6 +5,7 @@
 import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MenuDoPost } from './MenuDoPost';
+import { extrairTagECorpo } from './tagsDoFeed';
 import type { EngajamentoDoPost, ItemComentario, ItemDoFeed, ReacaoDeAtitude } from './tipos';
 import type { AnexoRascunho } from './ModalCompositor';
 import type { GravacaoLivreDoForum } from '../../portas/forum';
@@ -67,7 +68,7 @@ function formatarTempoRelativo(isoOuData: string, idioma: 'pt' | 'en'): string {
 export const CardDoPost = memo(function CardDoPost({
   post,
   variante = 'feed',
-  compacto = false,
+  compacto: _compacto = false,
   idioma = 'pt',
   salvo,
   reacoes,
@@ -77,7 +78,7 @@ export const CardDoPost = memo(function CardDoPost({
   duracaoDoAudio,
   threadAberta = false,
   aoCurtir,
-  aoReagir,
+  aoReagir: _aoReagir,
   aoDesafiar,
   aoAlternarSalvar,
   aoDenunciar,
@@ -89,7 +90,6 @@ export const CardDoPost = memo(function CardDoPost({
 
   const emIngles = idioma === 'en';
   const positivo = emIngles ? 'Like' : 'Curtir';
-  const negativo = emIngles ? 'Dislike' : 'Não curtir';
   const notaDoAudio = emIngles ? 'Score' : 'Nota';
   const salvar = salvo ? (emIngles ? 'Saved' : 'Salvo') : (emIngles ? 'Save' : 'Salvar');
   const compartilhar = emIngles ? 'Share' : 'Compartilhar';
@@ -102,7 +102,10 @@ export const CardDoPost = memo(function CardDoPost({
     && temAnexoOuVideo
     && !post.corpo.trim()
     && post.titulo.trim() === 'Mídia no perfil';
+  const { tag: tagDoPost, corpoLimpo } = extrairTagECorpo(post);
   const tituloExibivel = tituloAutomaticoDeMidia ? '' : post.titulo;
+  const mostrarTitulo = Boolean(corpoLimpo && tituloExibivel && tituloExibivel.trim() !== corpoLimpo.trim() && !corpoLimpo.startsWith(tituloExibivel));
+  const textoPrincipal = corpoLimpo || tituloExibivel;
 
   const video = post.videoUrl
     ? detectarLinkDeVideo(post.videoUrl)
@@ -144,7 +147,7 @@ export const CardDoPost = memo(function CardDoPost({
 
   return (
     <article
-      className={`feed-post card-do-post${compacto ? ' card-do-post--compacto' : ''}${variante === 'perfil' ? ' card-do-post--perfil' : ''}${post.tipo === 'topico' && post.respostasTotal > 0 ? ' card-do-post--thread' : ''}${audioTocando ? ' card-do-post--tocando' : ''}`}
+      className={`feed-post card-do-post${_compacto ? ' card-do-post--compacto' : ''}${variante === 'perfil' ? ' card-do-post--perfil' : ''}${post.tipo === 'topico' && post.respostasTotal > 0 ? ' card-do-post--thread' : ''}${audioTocando ? ' card-do-post--tocando' : ''}`}
       id={`post-${post.id}`}
     >
       <div className="post-avatar-col">
@@ -219,14 +222,14 @@ export const CardDoPost = memo(function CardDoPost({
           <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} />
         </header>
 
-        {post.corpo && tituloExibivel && tituloExibivel.trim() !== post.corpo.trim() && !post.corpo.startsWith(tituloExibivel) && (
+        {mostrarTitulo && (
           <div className="post-topic-tag">
             <span className="post-topic-tag__label">{tituloExibivel}</span>
           </div>
         )}
 
-        {(post.corpo || tituloExibivel) && (
-          <p className="post-body">{post.corpo || tituloExibivel}</p>
+        {textoPrincipal && (
+          <p className="post-body">{textoPrincipal}</p>
         )}
 
         {temAudio && (
@@ -287,89 +290,47 @@ export const CardDoPost = memo(function CardDoPost({
         )}
 
         <footer className="post-footer-ficha" aria-label="Interações da jogada">
-          {compacto && (aoCurtir || aoReagir || reacoes) && (
-            <div className="post-reactions-bar" role="group" aria-label={emIngles ? 'Post ratings' : 'Avaliações da publicação'}>
-              {([
-                { tipo: 'like', rotulo: positivo, acao: aoCurtir },
-                { tipo: 'dislike', rotulo: negativo, acao: post.tipo === 'topico' && aoReagir ? () => aoReagir('dislike') : undefined },
-              ] as const).filter(({ acao, tipo }) => acao || reacoes?.[tipo] !== undefined).map(({ tipo, rotulo, acao }) => (
-                <button
-                  key={tipo}
-                  type="button"
-                  className={`reaction-chip action-btn${minhas.includes(tipo) ? ' is-active' : ''}`}
-                  onClick={acao}
-                  disabled={!acao}
-                  aria-pressed={minhas.includes(tipo)}
-                  aria-label={rotulo}
-                  title={rotulo}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path transform={tipo === 'dislike' ? 'rotate(180 12 12)' : undefined} d="M7 21H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3m0 10h10.2a2 2 0 0 0 2-1.6l1.6-7A2 2 0 0 0 19 10h-5l.7-4.1A2.6 2.6 0 0 0 12 3l-5 8v10Z" />
-                  </svg>
-                  {reacoes?.[tipo] !== undefined && <span className="action-btn__count" aria-live="polite">{reacoes[tipo]}</span>}
-                </button>
-              ))}
-            </div>
-          )}
-          {!compacto && variante !== 'perfil' && (
-            <div className="post-reactions-bar" role="group" aria-label="Reações competitivas">
-              <button
-                type="button"
-                className={`reaction-chip action-btn action-btn--like${minhas.includes('like') ? ' is-active' : ''}`}
-                onClick={aoDispararCurtir}
-                disabled={!aoCurtir}
-                aria-pressed={minhas.includes('like')}
-                aria-label="Curtir"
-                title={aoCurtir ? (minhas.includes('like') ? 'Tirar o like' : 'Dar like') : 'Like não está disponível aqui'}
-              >
-                <span aria-hidden="true">👍</span>
-                {reacoes && (reacoes.like ?? 0) > 0 && <span className="action-btn__count">{reacoes.like}</span>}
-                <span className="sr-only">Curtir</span>
-              </button>
-
-              {([
-                ['dislike', '👎', 'Dislike', 'Dislike'],
-                ['dedo', '🖕', 'Dedo do meio', 'Dedo do meio'],
-                ['hangloose', '🤙', 'Hangloose', 'Hangloose'],
-                ['rock', '🤘', 'Sinal do rock', 'Rock'],
-                ['cerveja', '🍺', 'Cerveja', 'Cerveja'],
-                ['refrigerante', '🥤', 'Refrigerante', 'Refrigerante'],
-              ] as const).map(([tipo, emoji, titulo, nome]) => (
-                <button
-                  key={tipo}
-                  type="button"
-                  className={`reaction-chip action-btn action-btn--emoji${minhas.includes(tipo) ? ' is-active' : ''}`}
-                  onClick={() => aoReagir?.(tipo)}
-                  disabled={!aoReagir}
-                  aria-pressed={minhas.includes(tipo)}
-                  aria-label={emoji}
-                  title={aoReagir ? titulo : 'Reagir não está disponível aqui'}
-                >
-                  <span aria-hidden="true">{emoji}</span>
-                  {(reacoes?.[tipo] ?? 0) > 0 && <span className="action-btn__count">{reacoes?.[tipo]}</span>}
-                  <span className="sr-only">{nome}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
           <div className="post-actions-bar post-actions--twitter" role="toolbar" aria-label="Ações do post">
+            <button
+              type="button"
+              className={`action-btn action-btn--like${minhas.includes('like') ? ' is-active' : ''}`}
+              onClick={aoDispararCurtir}
+              disabled={!aoCurtir}
+              aria-pressed={minhas.includes('like')}
+              aria-label={positivo}
+              title={aoCurtir ? (minhas.includes('like') ? 'Tirar curtida' : 'Curtir') : 'Curtida indisponível aqui'}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill={minhas.includes('like') ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <span className="action-btn__count" aria-live="polite">{reacoes?.like ?? 0}</span>
+              <span className="sr-only">Curtir</span>
+            </button>
+
             <button
               type="button"
               className={`action-btn action-btn--reply${threadAberta ? ' is-active' : ''}`}
               onClick={aoAbrirComentarios}
               aria-label={comentariosDoPost}
-              title={emIngles ? 'View replies' : (threadAberta ? 'Recolher respostas' : 'Ver respostas')}
+              title={emIngles ? 'View replies' : (threadAberta ? 'Recolher comentários' : 'Ver comentários')}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M20 4.5H4a2 2 0 00-2 2v9a2 2 0 002 2h9l5 3.5v-3.5h2a2 2 0 002-2v-9a2 2 0 00-2-2z" />
                 <path d="M8 11h.01M12 11h.01M16 11h.01" strokeWidth="2.4" />
               </svg>
-              {post.respostasTotal > 0 && (
-                <span className="action-btn__count">{post.respostasTotal}</span>
-              )}
+              <span className="action-btn__count">{post.respostasTotal}</span>
               <span className="sr-only">comentários</span>
             </button>
+
+            <span className="post-tag-pill">{tagDoPost}</span>
+
+            {post.autorHandle ? (
+              <Link to={`/u/${post.autorHandle}`} className="post-footer-author">
+                @{post.autorHandle}
+              </Link>
+            ) : (
+              <span className="post-footer-author">{post.autorNome}</span>
+            )}
 
             {salvo !== undefined && (
               <button

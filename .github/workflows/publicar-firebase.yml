@@ -61,6 +61,11 @@ on:
         required: false
         default: false
         type: boolean
+      preview_channel:
+        description: 'Canal temporário de preview no Firebase (não altera live)'
+        required: false
+        default: ''
+        type: string
   # Páginas dos grupos (ADR 0004). De hora em hora o primeiro job confere se a
   # lista de grupos mudou; só se mudou é que o build e o deploy rodam.
   #
@@ -197,3 +202,13 @@ jobs:
           # site legado `aue` por acidente.
           target: aue-oficial
           channelId: live
+
+      - name: Publicar preview temporário
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.somente_validar != true && inputs.preview_channel != '' && inputs.preview_channel != 'live' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AUE_GAME }}
+          projectId: aue-game
+          target: aue-oficial
+          channelId: ${{ inputs.preview_channel }}

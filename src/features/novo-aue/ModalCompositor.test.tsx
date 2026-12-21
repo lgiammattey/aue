@@ -66,6 +66,6 @@ describe('ModalCompositor', () => {
     expect((screen.getByRole('button', { name: 'Publicar' }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Descartar gravação' }));
     fireEvent.click(screen.getByRole('button', { name: 'Publicar' }));
-    expect(aoPublicar).toHaveBeenCalledWith(expect.objectContaining({ corpo: 'Texto preservado.', anexo: null }));
+    expect(aoPublicar).toHaveBeenCalledWith(expect.objectContaining({ corpo: '[Arroto] Texto preservado.', anexo: null }));
   });
 });

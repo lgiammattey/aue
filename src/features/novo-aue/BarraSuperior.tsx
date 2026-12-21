@@ -1,102 +1,258 @@
 import { memo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { NotificacaoDeMencao } from '../../portas/forum';
 import type { PerfilPublico } from '../../portas/perfil';
+import type { ModoDoFeed } from './BarraLateral';
 import './BarraSuperior.css';
 
 interface Props {
   readonly busca?: string;
+  readonly tituloSecao?: string;
+  readonly modoFeed?: ModoDoFeed;
   readonly estaAutenticado: boolean;
   readonly meuPerfil: PerfilPublico | null;
   readonly aoBuscar?: (termo: string) => void;
+  readonly aoSelecionarModoFeed?: (modo: ModoDoFeed) => void;
+  readonly aoAbrirCompositor?: () => void;
   readonly aoEntrar?: () => void;
+  readonly aoSair?: () => void;
   readonly notificacoesDeMencao?: readonly NotificacaoDeMencao[];
   readonly aoAbrirNotificacoes?: () => void;
   readonly mostrarBusca?: boolean;
 }
 
-/** Barra superior enxuta exibida no mobile (< 700px) — sem campo de busca nem comunidades. */
+/** Topo unificado da área principal (Desktop: título + busca + postar; Mobile: marca + menu/gaveta + postar + faixa rápida). */
 export const BarraSuperior = memo(function BarraSuperior({
+  busca = '',
+  tituloSecao = 'Início',
+  modoFeed = 'inicio',
   estaAutenticado,
   meuPerfil,
+  aoBuscar,
+  aoSelecionarModoFeed,
+  aoAbrirCompositor,
   aoEntrar,
-  notificacoesDeMencao = [],
-  aoAbrirNotificacoes,
+  aoSair,
+  mostrarBusca = true,
 }: Props) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const caminho = location.pathname.replace(/\/+$/, '') || '/';
+  const [menuAberto, setMenuAberto] = useState(false);
+
   const nomeExibicao = meuPerfil?.apelido ?? meuPerfil?.handle ?? 'Você';
+  const handleExibicao = meuPerfil?.handle ? `@${meuPerfil.handle}` : nomeExibicao;
   const iniciais = nomeExibicao.slice(0, 2).toUpperCase();
   const avatarUrl = meuPerfil?.avatarUrl ?? null;
-  const [notificacoesAbertas, setNotificacoesAbertas] = useState(false);
-  const naoLidas = notificacoesDeMencao.filter((notificacao) => notificacao.lidaEm === null).length;
+
+  const acionarCompositor = () => {
+    setMenuAberto(false);
+    if (aoAbrirCompositor) {
+      aoAbrirCompositor();
+      return;
+    }
+    navigate('/?postar=1');
+  };
+
+  const selecionarModo = (modo: ModoDoFeed) => {
+    setMenuAberto(false);
+    if (aoSelecionarModoFeed) {
+      aoSelecionarModoFeed(modo);
+      if (caminho !== '/' && caminho !== '/feed') {
+        navigate(modo === 'inicio' ? '/' : `/?modo=${modo}`);
+      }
+      return;
+    }
+    navigate(modo === 'inicio' ? '/' : `/?modo=${modo}`);
+  };
 
   return (
-    <header className="topbar" data-sessao={estaAutenticado ? 'ativa' : 'visitante'}>
-      <Link to="/" className="topbar-brand-mobile" aria-label="Auê mobile">
-        AUÊ<span className="topbar-brand-mobile__bang">!</span>
-      </Link>
+    <>
+      <header className="topbar" data-sessao={estaAutenticado ? 'ativa' : 'visitante'}>
+        {/* Desktop: título à esquerda */}
+        <div className="topbar-desktop-title">
+          <span className="topbar-section-title">{tituloSecao}</span>
+        </div>
 
-      <nav className="topbar-mobile-nav" aria-label="Navegação rápida">
-        <Link to="/ranking-de-arrotos" className="topbar-nav-link">
-          Ranking
-        </Link>
-        <Link to="/grupos" className="topbar-nav-link">
-          Grupos
-        </Link>
+        {/* Mobile: botão menu + marca */}
+        <div className="topbar-mobile-left">
+          <button
+            type="button"
+            className="topbar-menu-btn"
+            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuAberto}
+            onClick={() => setMenuAberto((ant) => !ant)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              {menuAberto ? (
+                <>
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </>
+              ) : (
+                <>
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="18" x2="21" y2="18" />
+                </>
+              )}
+            </svg>
+          </button>
+
+          <Link to="/" className="topbar-brand-mobile" aria-label="Auê mobile" onClick={() => selecionarModo('inicio')}>
+            Auê<span className="topbar-brand-mobile__bang">!</span>
+          </Link>
+        </div>
+
+        {/* Desktop: busca em pílula ao centro */}
+        {mostrarBusca && (
+          <div className="topbar-search-wrap" role="search">
+            <svg className="topbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              className="topbar-search-input"
+              aria-label="Buscar no Auê"
+              placeholder="Buscar arrotos, histórias, @arroba…"
+              value={busca}
+              onChange={(e) => aoBuscar?.(e.target.value)}
+            />
+          </div>
+        )}
+
+        {/* Ação principal à direita */}
+        <div className={`top-actions${estaAutenticado ? ' top-actions--authenticated' : ''}`}>
+          <button
+            type="button"
+            className="topbar-post-btn"
+            onClick={acionarCompositor}
+          >
+            + Postar arroto
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile: faixa rápida (Início, Em alta, Arrotos) */}
+      <nav className="topbar-quick-strip" aria-label="Navegação rápida">
+        <button
+          type="button"
+          className={`topbar-quick-pill${(caminho === '/' || caminho === '/feed') && modoFeed === 'inicio' ? ' is-active' : ''}`}
+          onClick={() => selecionarModo('inicio')}
+        >
+          Início
+        </button>
+        <button
+          type="button"
+          className={`topbar-quick-pill${(caminho === '/' || caminho === '/feed') && modoFeed === 'alta' ? ' is-active' : ''}`}
+          onClick={() => selecionarModo('alta')}
+        >
+          Em alta
+        </button>
+        <button
+          type="button"
+          className={`topbar-quick-pill${(caminho === '/' || caminho === '/feed') && modoFeed === 'arrotos' ? ' is-active' : ''}`}
+          onClick={() => selecionarModo('arrotos')}
+        >
+          Arrotos
+        </button>
       </nav>
 
-      <div className={`top-actions${estaAutenticado ? ' top-actions--authenticated' : ''}`}>
-        {estaAutenticado ? (
-          <>
-            <div className="topbar-notifications">
-              <button
-                type="button"
-                className="icon-btn topbar-notifications__button"
-                aria-label={naoLidas ? `${naoLidas} novas marcações` : 'Marcações'}
-                aria-expanded={notificacoesAbertas}
-                onClick={() => {
-                  const abrindo = !notificacoesAbertas;
-                  setNotificacoesAbertas(abrindo);
-                  if (abrindo && naoLidas) aoAbrirNotificacoes?.();
-                }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-                  <path d="M10 21h4" />
-                </svg>
-                {naoLidas > 0 && <span className="topbar-notifications__count">{naoLidas > 9 ? '9+' : naoLidas}</span>}
-              </button>
-              {notificacoesAbertas && (
-                <section className="topbar-notifications__panel" aria-label="Marcações recentes">
-                  <h2>Marcações</h2>
-                  {notificacoesDeMencao.length === 0 ? (
-                    <p>Ninguém marcou você ainda.</p>
-                  ) : (
-                    <ul>
-                      {notificacoesDeMencao.map((notificacao) => (
-                        <li key={notificacao.id} className={notificacao.lidaEm ? undefined : 'is-unread'}>
-                          <strong>{notificacao.autor.apelido ?? `@${notificacao.autor.handle ?? 'alguém'}`}</strong> marcou você em um post.
-                        </li>
-                      ))}
-                    </ul>
+      {/* Mobile: gaveta com FEED / GUIAS / CONTA */}
+      {menuAberto && (
+        <div className="topbar-drawer-backdrop" onClick={() => setMenuAberto(false)}>
+          <nav
+            className="topbar-drawer"
+            aria-label="Menu mobile"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="topbar-drawer-section">
+              <p className="topbar-drawer-title">CONTA</p>
+              {estaAutenticado ? (
+                <div className="topbar-drawer-account">
+                  <Link to="/perfil" className="topbar-drawer-profile" onClick={() => setMenuAberto(false)}>
+                    {avatarUrl ? (
+                      <img src={avatarUrl} alt="" className="sidebar-account-avatar" />
+                    ) : (
+                      <span className="sidebar-account-avatar sidebar-account-avatar--fallback" aria-hidden="true">
+                        {iniciais}
+                      </span>
+                    )}
+                    <span>
+                      <strong>{handleExibicao}</strong>
+                      <small>Meu perfil</small>
+                    </span>
+                  </Link>
+                  {aoSair && (
+                    <button
+                      type="button"
+                      className="topbar-drawer-leave"
+                      onClick={() => {
+                        setMenuAberto(false);
+                        aoSair();
+                      }}
+                    >
+                      Sair
+                    </button>
                   )}
-                </section>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="sidebar-account-enter"
+                  onClick={() => {
+                    setMenuAberto(false);
+                    if (aoEntrar) aoEntrar();
+                    else navigate('/login?modo=entrar');
+                  }}
+                >
+                  Entrar
+                </button>
               )}
             </div>
-            <Link to="/perfil" className="profile-mini" aria-label="Abrir meu perfil">
-              {avatarUrl ? (
-                <img className="avatar profile-mini__avatar" src={avatarUrl} alt="" />
-              ) : (
-                <span className="avatar profile-mini__avatar" aria-hidden="true">{iniciais}</span>
-              )}
-              <span className="profile-mini__name">Perfil</span>
-            </Link>
-          </>
-        ) : (
-          <button type="button" className="icon-btn topbar-login" onClick={aoEntrar} aria-label="Fazer login">
-            Entrar
-          </button>
-        )}
-      </div>
-    </header>
+
+            {mostrarBusca && (
+              <div className="topbar-drawer-section">
+                <input
+                  type="search"
+                  className="topbar-search-input topbar-search-input--mobile"
+                  aria-label="Buscar no Auê mobile"
+                  placeholder="Buscar…"
+                  value={busca}
+                  onChange={(e) => aoBuscar?.(e.target.value)}
+                />
+              </div>
+            )}
+
+            <div className="topbar-drawer-section">
+              <p className="topbar-drawer-title">FEED</p>
+              <button type="button" className="topbar-drawer-link" onClick={() => selecionarModo('inicio')}>
+                Início
+              </button>
+              <button type="button" className="topbar-drawer-link" onClick={() => selecionarModo('alta')}>
+                Em alta
+              </button>
+              <button type="button" className="topbar-drawer-link" onClick={() => selecionarModo('arrotos')}>
+                Arrotos
+              </button>
+            </div>
+
+            <div className="topbar-drawer-section">
+              <p className="topbar-drawer-title">GUIAS</p>
+              <Link to="/como-arrotar" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>
+                Como arrotar
+              </Link>
+              <Link to="/tipos-de-arroto" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>
+                Tipos de arroto
+              </Link>
+              <Link to="/como-jogar" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>
+                Como funciona
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
+    </>
   );
 });

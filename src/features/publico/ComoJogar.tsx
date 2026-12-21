@@ -1,7 +1,6 @@
 import React from 'react';
 
-import { LinksPublicos, SecaoPublica } from './LayoutPublico';
-import { LayoutArenaPublica as LayoutPublico } from './LayoutArenaPublica';
+import { LayoutPublico, LinksPublicos, SecaoPublica } from './LayoutPublico';
 
 /**
  * `/como-jogar` — a página que explica o Auê por escrito. A URL fica (ela está

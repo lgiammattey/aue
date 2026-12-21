@@ -26,8 +26,9 @@ import { sugerirHandle, type PortaDeConta, type ResultadoDaConta } from '../../p
 import type { AnexoDeAudioDoTopico, AnexoDoForum, AnexoParaPublicar, ComunidadeDoForum, CursorDoForum, NotaRetrospectiva, NotificacaoDeMencao, PortaDeForum, PreviaDeRespostaDoTopico, RespostaDoForum, TipoDeMidiaDaComunidade, TopicoDoAutor } from '../../portas/forum';
 import type { Conexao, DadosDoPerfil, PerfilPublico, PortaDePerfil } from '../../portas/perfil';
 import type { PautaDoForum, PortaDePautas } from '../../portas/pautas';
-import { BarraLateral } from './BarraLateral';
+import { BarraLateral, type ModoDoFeed } from './BarraLateral';
 import { BarraSuperior } from './BarraSuperior';
+import { extrairTagECorpo, TAGS_DO_FEED, type TagDoFeed } from './tagsDoFeed';
 import { CardDoPost } from './CardDoPost';
 import { ListaDeTopicos } from './ListaDeTopicos';
 import { PautaAbertaDaComunidade } from './PautaDaComunidade';
@@ -46,10 +47,8 @@ import { linkDaRede } from '../../nucleo/perfil/redesSociais';
 import { caminhoDeVoltaSeguro } from '../../nucleo/comunidade/caminhoDeVolta';
 import { DialogoDoPost } from './DialogoDoPost';
 import { ModalConexoes, type EstadoDasConexoes } from './ModalConexoes';
-import { PainelDireito } from './PainelDireito';
 import { PlayerDoArroto } from './PlayerDoArroto';
 import { useAudioDaResenha } from './useAudioDaResenha';
-import { TopArrotadoresDaHome } from './TopArrotadoresDaHome';
 import { erroDeEnvio } from '../../nucleo/forum/escrita';
 import { SalvosDoPerfil } from './SalvosDoPerfil';
 import { engajamentoDoCauso, useEngajamento } from './useEngajamento';
@@ -63,6 +62,7 @@ import { aplicarNotaAoTopico, audioDoTopico, hidratarPaginaDaResenha, hidratarPu
 import './muralArena.css';
 import './perfilArena.css';
 import './authArena.css';
+import './comunidadeLeve.css';
 
 interface Props {
   readonly experienciaM05?: boolean;
@@ -101,10 +101,6 @@ function IconeDaRede({ rede }: { readonly rede: 'instagram' | 'tiktok' | 'youtub
   if (rede === 'tiktok') return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.1a4.1 4.1 0 1 1-3.1-4V7.3A7.1 7.1 0 1 0 17 14.1V9.8c1 .8 2.3 1.3 3.7 1.3V8.3A3.8 3.8 0 0 1 17 4h-3Z" fill="currentColor" stroke="none" /></svg>;
   if (rede === 'youtube') return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 7.1a2.8 2.8 0 0 0-2-2C16.6 4.7 12 4.7 12 4.7s-4.6 0-6.3.4a2.8 2.8 0 0 0-2 2C3.3 8.8 3.3 12 3.3 12s0 3.2.4 4.9a2.8 2.8 0 0 0 2 2c1.7.4 6.3.4 6.3.4s4.6 0 6.3-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.9.4-4.9s0-3.2-.4-4.9Z" /><path d="m10.2 15.3 5-3.3-5-3.3v6.6Z" fill="currentColor" stroke="none" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 4h3.8l4.1 5.5L17.1 4h2.3l-6 7.2 6.1 8.2h-3.8l-4.5-6-5 6H4l6.3-7.6L4.5 4Z" fill="currentColor" stroke="none" /></svg>;
-}
-
-function IconeDoX() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 4h3.8l4.1 5.5L17.1 4h2.3l-6 7.2 6.1 8.2h-3.8l-4.5-6-5 6H4l6.3-7.6L4.5 4Z" fill="currentColor" /></svg>;
 }
 
 function formatarMilhar(total?: number): string {
@@ -316,6 +312,14 @@ export function InicioOpenDesign({
   const [cursoresDasConversas, setCursoresDasConversas] = useState<ReadonlyMap<string, CursorDoForum | null>>(() => new Map());
   const [respostasEmExpansao, setRespostasEmExpansao] = useState<ReadonlySet<string>>(() => new Set());
   const [filtroDoFeed, setFiltroDoFeed] = useState<FiltroDoFeed>('resenha');
+  const [modoFeed, setModoFeed] = useState<ModoDoFeed>(() => {
+    const paramsUrl = new URLSearchParams(location.search);
+    const modo = paramsUrl.get('modo') ?? paramsUrl.get('ordem') ?? paramsUrl.get('filtro');
+    if (modo === 'alta') return 'alta';
+    if (modo === 'arrotos') return 'arrotos';
+    return 'inicio';
+  });
+  const [tagAtiva, setTagAtiva] = useState<'Todas' | TagDoFeed>('Todas');
   const [estadoFeed, setEstadoFeed] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
   const [tentativaFeed, setTentativaFeed] = useState(0);
   const [temMaisFeed, setTemMaisFeed] = useState(false);
@@ -335,7 +339,11 @@ export function InicioOpenDesign({
   const { alternarAudio, audioSelecionadoId, audioTocandoId, tempoAtualDoAudio, duracaoDoAudio, falhaNoAudio } = useAudioDaResenha();
 
   // Modais
-  const [modalCompositorAberto, setModalCompositorAberto] = useState(abrirCompositor);
+  const [modalCompositorAberto, setModalCompositorAberto] = useState(() => {
+    if (abrirCompositor) return true;
+    const paramsUrl = new URLSearchParams(location.search);
+    return paramsUrl.get('postar') === '1' || paramsUrl.get('gravar') === '1';
+  });
   const [destinoDoCompositor, setDestinoDoCompositor] = useState<'pessoal' | 'comunidade'>(
     viewInicial === 'comunidade' || Boolean(slugParam) ? 'comunidade' : 'pessoal',
   );
@@ -1033,24 +1041,48 @@ export function InicioOpenDesign({
   }, [viewAtual, estadoFeed, temMaisFeed, carregandoMaisFeed, erroMaisFeed]);
 
   const itensDoFeedFiltrados = useMemo(() => {
-    const porDataDePublicacao = [...itensFeed].sort((a, b) =>
-      new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime(),
-    );
+    const termo = busca.trim().toLowerCase();
+    let lista = [...itensFeed];
 
-    if (filtroDoFeed === 'arrotos') {
-      return porDataDePublicacao.filter((post) =>
-        Boolean(post.temAudio || post.enderecoDoAudio || post.anexo?.tipo === 'audio'),
-      );
+    if (termo) {
+      lista = lista.filter((post) => {
+        const { corpoLimpo } = extrairTagECorpo(post);
+        return (
+          post.titulo.toLowerCase().includes(termo)
+          || corpoLimpo.toLowerCase().includes(termo)
+          || post.autorNome.toLowerCase().includes(termo)
+          || (post.autorHandle ?? '').toLowerCase().includes(termo)
+        );
+      });
     }
 
-    if (filtroDoFeed === 'midia') {
-      return porDataDePublicacao.filter((post) =>
+    if (modoFeed === 'arrotos' || filtroDoFeed === 'arrotos') {
+      lista = lista.filter((post) =>
+        Boolean(post.temAudio || post.enderecoDoAudio || post.anexo?.tipo === 'audio'),
+      );
+    } else if (filtroDoFeed === 'midia') {
+      lista = lista.filter((post) =>
         Boolean(post.videoUrl || post.anexo?.tipo === 'videoExterno' || post.anexo?.tipo === 'imagem'),
       );
     }
 
-    return porDataDePublicacao;
-  }, [filtroDoFeed, itensFeed]);
+    if (tagAtiva !== 'Todas') {
+      lista = lista.filter((post) => extrairTagECorpo(post).tag === tagAtiva);
+    }
+
+    if (modoFeed === 'alta') {
+      return lista.sort((a, b) => {
+        const scoreB = (b.engajamento?.like ?? 0) + b.respostasTotal;
+        const scoreA = (a.engajamento?.like ?? 0) + a.respostasTotal;
+        if (scoreB !== scoreA) return scoreB - scoreA;
+        return new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime();
+      });
+    }
+
+    return lista.sort((a, b) =>
+      new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime(),
+    );
+  }, [busca, filtroDoFeed, itensFeed, modoFeed, tagAtiva]);
 
   useEffect(() => {
     if (viewAtual !== 'seguindo') return;
@@ -2216,10 +2248,16 @@ export function InicioOpenDesign({
 
   return (
     <div className={`app${experienciaM05 ? ' app--m05' : ''}${viewAtual === 'auth' ? ' app--auth' : ''}${viewAtual === 'comunidades' ? ' app--diretorio' : ''}${viewAtual === 'feed' ? ' app--mural' : ''}${viewAtual === 'perfil' ? ' app--perfil-arena' : ''}`}>
-      {viewAtual !== 'auth' && <BarraLateral
+      <BarraLateral
         experienciaM05={experienciaM05}
         viewAtual={viewAtual}
         estaAutenticado={estaAutenticado}
+        meuPerfil={meuPerfil}
+        modoFeed={modoFeed}
+        aoSelecionarModoFeed={(modo) => {
+          setModoFeed(modo);
+          setFiltroDoFeed(modo === 'arrotos' ? 'arrotos' : 'resenha');
+        }}
         aoMudarView={(v, s) => {
           setViewAtual(v);
           if (s) setComunidadeSlug(s);
@@ -2229,11 +2267,9 @@ export function InicioOpenDesign({
             aoFocarArena();
             return;
           }
-          abrirGravacaoDireta({
-            destinoFixo: 'perfil-proprio',
-            publicarNoFeed: true,
-            iniciarImediatamente: true,
-          });
+          setDesafioAlvo(null);
+          setDestinoDoCompositor('pessoal');
+          setModalCompositorAberto(true);
         }}
         aoSair={async () => {
           await contaPort.sair();
@@ -2242,15 +2278,45 @@ export function InicioOpenDesign({
           navigate('/');
         }}
         aoEntrar={aoEntrar ?? (() => setViewAtual('auth'))}
-      />}
+      />
 
       <main className={viewAtual === 'auth' ? 'auth-main' : undefined}>
-        {viewAtual !== 'auth' && <BarraSuperior
+        <BarraSuperior
           busca={busca}
+          tituloSecao={
+            viewAtual === 'auth'
+              ? (painelAuth === 'signup' ? 'Criar conta' : painelAuth === 'recover' ? 'Recuperar senha' : 'Entrar')
+              : viewAtual === 'perfil'
+                ? 'Meu perfil'
+                : viewAtual === 'seguindo'
+                  ? 'Seguindo'
+                  : modoFeed === 'alta'
+                    ? 'Em alta'
+                    : modoFeed === 'arrotos'
+                      ? 'Arrotos'
+                      : 'Início'
+          }
+          modoFeed={modoFeed}
           estaAutenticado={estaAutenticado}
           meuPerfil={meuPerfil}
           aoBuscar={setBusca}
+          aoSelecionarModoFeed={(modo) => {
+            setViewAtual('feed');
+            setModoFeed(modo);
+            setFiltroDoFeed(modo === 'arrotos' ? 'arrotos' : 'resenha');
+          }}
+          aoAbrirCompositor={() => {
+            setDesafioAlvo(null);
+            setDestinoDoCompositor('pessoal');
+            setModalCompositorAberto(true);
+          }}
           aoEntrar={aoEntrar ?? (() => setViewAtual('auth'))}
+          aoSair={async () => {
+            await contaPort.sair();
+            setEstaAutenticado(false);
+            setMeuPerfil(null);
+            navigate('/');
+          }}
           notificacoesDeMencao={notificacoesDeMencao}
           aoAbrirNotificacoes={() => {
             const ids = notificacoesDeMencao.filter((notificacao) => notificacao.lidaEm === null).map((notificacao) => notificacao.id);
@@ -2262,7 +2328,7 @@ export function InicioOpenDesign({
                 : notificacao));
             });
           }}
-        />}
+        />
 
         {/* ==================== VIEW: THREAD DE COMENTÁRIOS (PADRÃO TWITTER / FORA DO CARD) ==================== */}
         {topicoIdParam && (estadoDaPauta === 'carregando' || estadoDaPauta === 'erro' || pautaAberta) ? (
@@ -2328,62 +2394,25 @@ export function InicioOpenDesign({
           />
         ) : (
           <>
-            {/* ==================== VIEW: HUB UNIFICADO (ARENA + MURAL) ==================== */}
+            {/* ==================== VIEW: FEED UNIFICADO ==================== */}
             {viewAtual === 'feed' && (
           <section aria-label="Feed principal">
             {slotArena}
-            {!experienciaM05 && !slotArena && (
-              <section className="arena-v2 arena-v2--embutida" aria-label="Atalho de gravação">
-                <div className="arena-v2__palco">
-                  <div className="arena-v2__cabecalho-modulo">
-                    <p className="arena-v2__identificador">
-                      <span className="arena-v2__pulso" aria-hidden="true" />
-                      ARENA
-                    </p>
-                  </div>
-                  <div className="arena-v2__linha-topo is-compacta">
-                    <div className="arena-v2__chamada">
-                      <h2>SOLTA O ARROTO.</h2>
-                    </div>
-                    <button
-                      type="button"
-                      className="arena-v2__gatilho"
-                      onClick={() => abrirGravacaoDireta({
-                        destinoFixo: 'perfil-proprio',
-                        publicarNoFeed: true,
-                        iniciarImediatamente: true,
-                      })}
-                    >
-                      Gravar agora
-                    </button>
-                  </div>
-                </div>
-              </section>
-            )}
-
-            {!experienciaM05 && <div className="hub-mobile-ranking"><TopArrotadoresDaHome variante="faixa-mobile" /></div>}
-
-            <div className="mural-cabecalho">
-              <div className="mural-cabecalho__titulo-grupo">
-                <h1>{experienciaM05 ? 'Resenha' : 'Mural'}</h1>
-              </div>
-              <button
-                type="button"
-                className="mural-publicar"
-                onClick={() => { setDesafioAlvo(null); setDestinoDoCompositor('pessoal'); setModalCompositorAberto(true); }}
-              >
-                + Postar
-              </button>
-            </div>
 
             <div className="mural-controles">
-              <div className="feed-filters" role="group" aria-label="Filtrar publicações">
-                <button type="button" className="feed-filter" aria-pressed={filtroDoFeed === 'resenha'} onClick={() => setFiltroDoFeed('resenha')}>Tudo</button>
-                <button type="button" className="feed-filter" aria-pressed={filtroDoFeed === 'arrotos'} onClick={() => setFiltroDoFeed('arrotos')}>{experienciaM05 ? 'Áudios' : 'Arrotos'}</button>
-                {experienciaM05 && <>
-                  <button type="button" className="feed-filter" aria-pressed={filtroDoFeed === 'midia'} onClick={() => setFiltroDoFeed('midia')}>Mídia</button>
-                  <Link className="feed-filter" to="/seguindo">Seguindo</Link>
-                </>}
+              <div className="feed-filters" role="group" aria-label="Filtrar publicações por categoria">
+                <button type="button" className="feed-filter" aria-pressed={tagAtiva === 'Todas'} onClick={() => setTagAtiva('Todas')}>Tudo</button>
+                {TAGS_DO_FEED.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    className="feed-filter"
+                    aria-pressed={tagAtiva === tag}
+                    onClick={() => setTagAtiva(tag)}
+                  >
+                    {tag}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -2831,7 +2860,7 @@ export function InicioOpenDesign({
                 </section>
               ) : (
                 <section className="od-profile__state">
-                  <h1>Sua ficha ainda não está pronta.</h1>
+                  <h1>Entre para ver seu perfil</h1>
                   <p>Entre na conta e escolha seu nome e @ antes de publicar no mural.</p>
                   <Link className="join od-profile__button" to="/login">Entrar na conta</Link>
                 </section>
@@ -3120,21 +3149,14 @@ export function InicioOpenDesign({
 
         {/* ==================== VIEW: AUTH ==================== */}
         {viewAtual === 'auth' && (
-          <section className="auth-shell">
-            <header className="auth-header">
-              <Link to="/" className="auth-brand" aria-label="Auê, página inicial">AUÊ<span>!</span></Link>
-              <nav aria-label="Navegação principal"><Link to="/">Início</Link><Link to="/ranking-de-arrotos">Ranking</Link><Link to="/grupos">Grupos</Link></nav>
-            </header>
-            <div className="auth-arena__conteudo">
-              <div className="auth-arena__manifesto" aria-hidden="true">
-                <p>SEM FRESCURA</p><div>ARROTA.<br />PONTUA.<br />COBRA X1.</div>
-              </div>
+          <section className="auth-shell auth-shell--claro">
             {painelAuth === 'login' && (
-              <form onSubmit={submeterLogin} className="dialog">
-                <h1>Entrar</h1>
+              <form onSubmit={submeterLogin} className="auth-card-claro">
+                <h1>Entrar no Auê</h1>
+                <p className="auth-card-sub">Entre com seu e-mail e senha para postar, comentar e curtir.</p>
 
-                <label style={{ display: 'grid', gap: 6, marginBottom: 12 }}>
-                  E-mail
+                <label className="auth-field">
+                  <span>E-mail</span>
                   <input
                     type="email"
                     value={loginEmail}
@@ -3144,8 +3166,8 @@ export function InicioOpenDesign({
                   />
                 </label>
 
-                <label style={{ display: 'grid', gap: 6, marginBottom: 16 }}>
-                  Senha
+                <label className="auth-field">
+                  <span>Senha</span>
                   <input
                     type="password"
                     value={loginSenha}
@@ -3155,32 +3177,20 @@ export function InicioOpenDesign({
                   />
                 </label>
 
-                <button type="submit" className="submit" style={{ width: '100%', float: 'none' }}>
+                <button type="submit" className="auth-submit-claro">
                   {authEnviando ? 'Entrando…' : 'Entrar'}
                 </button>
 
-                <div className="auth-divider" aria-hidden="true"><span>ou entre por</span></div>
-                <div className="auth-social-soon" aria-label="Entradas sociais em breve">
-                  <button type="button" className="auth-social-soon__button" disabled aria-label="X: em breve">
-                    <span className="auth-social-soon__provider"><IconeDoX /></span>
-                    <small>Em breve</small>
-                  </button>
-                  <button type="button" className="auth-social-soon__button" disabled aria-label="TikTok: em breve">
-                    <span className="auth-social-soon__provider"><IconeDaRede rede="tiktok" /><span>TikTok</span></span>
-                    <small>Em breve</small>
-                  </button>
-                </div>
-
                 {authStatus && (
-                  <p style={{ color: 'var(--aue-accent)', fontSize: 13, marginTop: 10 }}>
+                  <p className="auth-status auth-status--claro" role="status">
                     {authStatus}
                   </p>
                 )}
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 18 }}>
+                <div className="auth-links-claro">
                   <button
                     type="button"
-                    className="tab"
+                    className="auth-link-btn"
                     onClick={() => {
                       setPainelAuth('recover');
                       setAuthStatus('');
@@ -3190,7 +3200,7 @@ export function InicioOpenDesign({
                   </button>
                   <button
                     type="button"
-                    className="tab"
+                    className="auth-link-btn auth-link-btn--accent"
                     onClick={() => {
                       setPainelAuth('signup');
                       setAuthStatus('');
@@ -3203,13 +3213,13 @@ export function InicioOpenDesign({
             )}
 
             {painelAuth === 'recover' && (
-              <form onSubmit={submeterRecuperacao} className="dialog">
+              <form onSubmit={submeterRecuperacao} className="auth-card-claro">
                 <h1>Recuperar senha</h1>
-                <p style={{ color: 'var(--aue-muted)', marginBottom: 16 }}>
-                  Manda o e-mail que o link chega.
+                <p className="auth-card-sub">
+                  Manda o e-mail que o link de recuperação chega na hora.
                 </p>
-                <label style={{ display: 'grid', gap: 6, marginBottom: 16 }}>
-                  E-mail
+                <label className="auth-field">
+                  <span>E-mail</span>
                   <input
                     type="email"
                     value={recoverEmail}
@@ -3218,33 +3228,35 @@ export function InicioOpenDesign({
                     aria-label="E-mail"
                   />
                 </label>
-                <button type="submit" className="submit" style={{ width: '100%', float: 'none' }}>
+                <button type="submit" className="auth-submit-claro">
                   Enviar link
                 </button>
                 {authStatus && (
-                  <p style={{ color: 'var(--aue-accent)', fontSize: 13, marginTop: 10 }}>
+                  <p className="auth-status auth-status--claro" role="status">
                     {authStatus}
                   </p>
                 )}
-                <button
-                  type="button"
-                  className="tab"
-                  style={{ marginTop: 14 }}
-                  onClick={() => {
-                    setPainelAuth('login');
-                    setAuthStatus('');
-                  }}
-                >
-                  Voltar para entrar
-                </button>
+                <div className="auth-links-claro">
+                  <button
+                    type="button"
+                    className="auth-link-btn"
+                    onClick={() => {
+                      setPainelAuth('login');
+                      setAuthStatus('');
+                    }}
+                  >
+                    Voltar para entrar
+                  </button>
+                </div>
               </form>
             )}
 
             {painelAuth === 'signup' && (
-              <form onSubmit={submeterCadastro} className="dialog auth-signup">
+              <form onSubmit={submeterCadastro} className="auth-card-claro auth-signup">
                 <h1>Criar conta</h1>
-                <label style={{ display: 'grid', gap: 6, marginBottom: 16 }}>
-                  Apelido
+                <p className="auth-card-sub">Escolha seu apelido e @ para participar da comunidade.</p>
+                <label className="auth-field">
+                  <span>Apelido</span>
                   <input
                     type="text"
                     value={cadastroApelido}
@@ -3260,8 +3272,8 @@ export function InicioOpenDesign({
                     aria-label="Apelido"
                   />
                 </label>
-                <label style={{ display: 'grid', gap: 6, marginBottom: 16 }}>
-                  @
+                <label className="auth-field">
+                  <span>@</span>
                   <input
                     type="text"
                     value={cadastroHandle}
@@ -3275,8 +3287,8 @@ export function InicioOpenDesign({
                   />
                   <small className="auth-hint">3–20 caracteres (a-z, 0-9, _).</small>
                 </label>
-                <label style={{ display: 'grid', gap: 6, marginBottom: 16 }}>
-                  E-mail
+                <label className="auth-field">
+                  <span>E-mail</span>
                   <input
                     type="email"
                     value={cadastroEmail}
@@ -3286,8 +3298,8 @@ export function InicioOpenDesign({
                     aria-label="E-mail para cadastro"
                   />
                 </label>
-                <label style={{ display: 'grid', gap: 6, marginBottom: 16 }}>
-                  Senha
+                <label className="auth-field">
+                  <span>Senha</span>
                   <input
                     type="password"
                     value={cadastroSenha}
@@ -3299,56 +3311,31 @@ export function InicioOpenDesign({
                   />
                   <small className="auth-hint">Mínimo 8 caracteres.</small>
                 </label>
-                <button type="submit" className="submit" style={{ width: '100%', float: 'none' }} disabled={authEnviando}>
+                <button type="submit" className="auth-submit-claro" disabled={authEnviando}>
                   {authEnviando ? 'Criando…' : 'Criar conta'}
                 </button>
                 {authStatus && (
-                  <p className="auth-status" role="status">
+                  <p className="auth-status auth-status--claro" role="status">
                     {authStatus}
                   </p>
                 )}
-                <button
-                  type="button"
-                  className="tab"
-                  style={{ marginTop: 14 }}
-                  onClick={() => {
-                    setPainelAuth('login');
-                    setAuthStatus('');
-                  }}
-                >
-                  Já tenho conta
-                </button>
+                <div className="auth-links-claro">
+                  <button
+                    type="button"
+                    className="auth-link-btn"
+                    onClick={() => {
+                      setPainelAuth('login');
+                      setAuthStatus('');
+                    }}
+                  >
+                    Já tenho conta
+                  </button>
+                </div>
               </form>
             )}
-            </div>
           </section>
         )}
       </main>
-
-      {viewAtual !== 'auth' && <PainelDireito
-        comunidades={comunidades}
-        comunidadesEntradas={comunidadesEntradas}
-        viewAtual={viewAtual}
-        anuncio={experienciaM05 ? <AnuncioM05 area={viewAtual === 'perfil' ? 'perfil' : 'resenha'} lateral /> : undefined}
-        regrasDaComunidade={regrasDaComunidade}
-        estaAutenticado={estaAutenticado}
-        contaPerfil={meuPerfil}
-        notificacoesDeMencao={notificacoesDeMencao}
-        aoAbrirNotificacoes={() => {
-          const ids = notificacoesDeMencao.filter((notificacao) => notificacao.lidaEm === null).map((notificacao) => notificacao.id);
-          if (ids.length === 0 || !forum.marcarNotificacoesDeMencaoComoLidas) return;
-          void forum.marcarNotificacoesDeMencaoComoLidas(ids).then((resultado) => {
-            if (!resultado.ok) return;
-            setNotificacoesDeMencao((anteriores) => anteriores.map((notificacao) => ids.includes(notificacao.id)
-              ? { ...notificacao, lidaEm: new Date().toISOString() }
-              : notificacao));
-          });
-        }}
-        aoAbrirComunidade={(slug) => {
-          setComunidadeSlug(slug);
-          setViewAtual('comunidade');
-        }}
-      />}
 
       {/* ==================== MODAIS ==================== */}
       <ModalCompositor

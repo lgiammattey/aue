@@ -1,0 +1,767 @@
+/*
+  comunidadeLeve.css — Casca clara unificada (Desktop 2 colunas + Mobile <= 760px)
+  Fundo #F5F6F8, sidebar e cards #FFFFFF com borda #E5E7EB, acento #FF5500.
+*/
+
+:root,
+.app,
+.app--m05,
+.app--mural,
+.od-informativo {
+  --aue-bg: #F5F6F8;
+  --aue-bg-elevated: #FFFFFF;
+  --aue-surface: #FFFFFF;
+  --aue-surface-2: #F3F4F6;
+  --aue-line: #E5E7EB;
+  --aue-line-strong: #D1D5DB;
+  --aue-text: #111827;
+  --aue-muted: #6B7280;
+  --aue-subtle: #9CA3AF;
+  --aue-accent: #FF5500;
+  --aue-accent-on: #FFFFFF;
+  --bg: #F5F6F8;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F3F4F6;
+  --border: #E5E7EB;
+  --fg: #111827;
+  --muted: #6B7280;
+  --accent: #FF5500;
+  --accent-on: #FFFFFF;
+  color-scheme: light;
+}
+
+body {
+  background-color: #F5F6F8;
+  color: #111827;
+  overflow-x: hidden;
+}
+
+.app-rotas--vertical {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  width: 100%;
+}
+
+/* ==================== LAYOUT 2 COLUNAS ==================== */
+.app {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100svh;
+  width: 100%;
+  background: #F5F6F8;
+  color: #111827;
+}
+
+.app > main,
+.od-informativo__main {
+  min-width: 0;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+  box-sizing: border-box;
+  background: #F5F6F8;
+}
+
+/* ==================== SIDEBAR ESQUERDA ==================== */
+.sidebar {
+  width: 230px;
+  padding: 20px 14px;
+  background: #FFFFFF;
+  border-right: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+.sidebar .brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px 8px;
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #FF5500;
+  text-decoration: none;
+}
+
+.sidebar .brand-bang {
+  color: #FF5500;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-section-title {
+  margin: 0;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #6B7280;
+  text-transform: uppercase;
+}
+
+.sidebar-section-title--spaced {
+  margin-top: 10px;
+}
+
+.sidebar-account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  background: #F9FAFB;
+}
+
+.sidebar-account-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+  color: #111827;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.sidebar-account-profile:hover,
+.sidebar-account-profile.active {
+  background: #F3F4F6;
+}
+
+.sidebar-account-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex: none;
+}
+
+.sidebar-account-avatar--fallback {
+  display: inline-grid;
+  place-items: center;
+  background: #FFF3EC;
+  color: #FF5500;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sidebar-account-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar-account-info strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-account-info span {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.sidebar-account-leave {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #4B5563;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sidebar-account-leave:hover {
+  background: #F3F4F6;
+  color: #111827;
+}
+
+.sidebar-account-enter {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #111827;
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sidebar-account-enter:hover {
+  border-color: #FF5500;
+  color: #FF5500;
+}
+
+.sidebar .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #374151;
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sidebar .nav-item .ico {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  flex: none;
+}
+
+.sidebar .nav-item .ico svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar .nav-item:hover {
+  background: #F5F6F8;
+  color: #111827;
+}
+
+.sidebar .nav-item.active {
+  background: #FFF3EC;
+  color: #FF5500;
+  font-weight: 700;
+}
+
+.sidebar .nav-item.active .ico {
+  color: #FF5500;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.sidebar-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 0 10px;
+}
+
+.sidebar-legal-links a {
+  color: #6B7280;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sidebar-legal-links a:hover {
+  color: #111827;
+}
+
+/* ==================== FILTROS DE TAGS NO FEED ==================== */
+.mural-controles {
+  margin: 0 0 16px;
+}
+
+.feed-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.feed-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #4B5563;
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.feed-filter:hover {
+  border-color: #D1D5DB;
+  color: #111827;
+}
+
+.feed-filter[aria-pressed='true'] {
+  background: #FF5500;
+  border-color: #FF5500;
+  color: #FFFFFF;
+}
+
+/* ==================== CARDS DO POST (MODO CLARO LIMPO) ==================== */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feed-post.card-do-post {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 18px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  color: #111827;
+  box-shadow: none;
+}
+
+.feed-post.card-do-post:hover {
+  border-color: #D1D5DB;
+}
+
+.card-do-post .post-avatar-img,
+.card-do-post .post-avatar-fallback {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+}
+
+.card-do-post .post-avatar-fallback {
+  background: #FFF3EC;
+  color: #FF5500;
+  font-weight: 800;
+}
+
+.card-do-post .author-profile-link,
+.card-do-post .author-name {
+  color: #111827;
+  font-weight: 700;
+}
+
+.card-do-post .post-meta-handle,
+.card-do-post .post-meta-dot,
+.card-do-post .post-meta-time {
+  color: #6B7280;
+}
+
+.card-do-post .post-topic-tag__label {
+  color: #111827;
+  font-weight: 700;
+}
+
+.card-do-post .post-body {
+  margin: 6px 0 10px;
+  padding: 0;
+  color: #1F2937;
+  font-size: 15px;
+  line-height: 1.55;
+  background: transparent;
+}
+
+.card-do-post .post-footer-ficha {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.card-do-post .post-actions--twitter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.card-do-post .action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #4B5563;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card-do-post .action-btn:hover:not(:disabled) {
+  background: #F3F4F6;
+  color: #111827;
+}
+
+.card-do-post .action-btn--like.is-active {
+  color: #FF5500;
+  background: #FFF3EC;
+}
+
+.post-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #FFF3EC;
+  border: 1px solid rgba(255, 85, 0, 0.22);
+  color: #FF5500;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.post-footer-author {
+  margin-left: auto;
+  color: #6B7280;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post-footer-author:hover {
+  color: #111827;
+  text-decoration: underline;
+}
+
+/* ==================== COMPOSITOR CLARO & TAGS ==================== */
+.composer-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.composer-tag-pill {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #374151;
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.composer-tag-pill.is-active {
+  background: #FF5500;
+  border-color: #FF5500;
+  color: #FFFFFF;
+}
+
+.modal-comentarios-sheet {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+}
+
+.comments-sheet-header {
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.comments-sheet-title {
+  color: #111827;
+}
+
+.comments-composer-input {
+  background: #F9FAFB;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+}
+
+.comments-submit-btn {
+  background: #FF5500;
+  color: #FFFFFF;
+}
+
+/* ==================== PÁGINAS PÚBLICAS NA CASCA CLARA ==================== */
+.od-informativo .publico-site {
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --surface-2: #F3F4F6;
+  --fg: #111827;
+  --muted: #4B5563;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --accent: #FF5500;
+  --accent-on: #FFFFFF;
+  color-scheme: light;
+  background: #F5F6F8;
+  color: #111827;
+}
+
+.od-informativo .publico-shell {
+  padding-inline: 0;
+  max-width: 100%;
+}
+
+.od-informativo .publico-hero {
+  padding-block: 24px 20px;
+}
+
+.od-informativo .publico-hero > p,
+.od-informativo .publico-secao-corpo > p,
+.od-informativo .publico-cartao p,
+.od-informativo .publico-item-corpo p {
+  color: #374151;
+}
+
+/* ==================== AUTH / LOGIN CLARO ==================== */
+.app.app--auth {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100svh;
+  width: 100%;
+  background: #F5F6F8;
+  color: #111827;
+  --aue-bg: #F5F6F8;
+  --aue-surface: #FFFFFF;
+  --aue-text: #111827;
+  --aue-muted: #4B5563;
+  --aue-line: #E5E7EB;
+  --aue-accent: #FF5500;
+  --aue-accent-on: #FFFFFF;
+}
+
+.app--auth .auth-main {
+  min-width: 0;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+  display: block;
+  box-sizing: border-box;
+}
+
+.app--auth .auth-shell--claro {
+  width: 100%;
+  max-width: 440px;
+  margin: 32px auto 0 !important;
+}
+
+.app--auth .auth-shell--claro .auth-card-claro {
+  width: 100%;
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.app--auth .auth-shell--claro .auth-card-claro h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 28px;
+  font-weight: 400;
+  text-transform: none;
+  color: #111827;
+}
+
+.auth-card-sub {
+  margin: 0 0 20px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app--auth .auth-shell--claro .auth-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #111827;
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.app--auth .auth-shell--claro .auth-field input:focus {
+  outline: none;
+  border-color: #FF5500;
+  box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.12);
+}
+
+.app--auth .auth-shell--claro .auth-submit-claro {
+  display: block;
+  position: static;
+  float: none;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #FF5500;
+  color: #FFFFFF;
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.app--auth .auth-shell--claro .auth-submit-claro:hover:not(:disabled) {
+  background: #E04800;
+}
+
+.auth-status--claro {
+  margin: 12px 0 0;
+  color: #FF5500;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-links-claro {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.app--auth .auth-shell--claro .auth-link-btn {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.app--auth .auth-shell--claro .auth-link-btn--accent {
+  color: #FF5500;
+  font-weight: 700;
+}
+
+.od-empty-card h1,
+.od-profile h1 {
+  text-transform: none;
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 24px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.od-informativo .publico-secao {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.od-informativo .publico-cartao {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+}
+
+.od-informativo .publico-cta {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px 0 40px;
+}
+
+/* ==================== RESPONSIVIDADE MOBILE (<= 760px) ==================== */
+@media (max-width: 760px) {
+  .app,
+  .app.app--auth {
+    display: block;
+    min-height: 100svh;
+  }
+
+  .app--auth .auth-main {
+    max-width: 100%;
+    padding: 0 12px calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app--auth .auth-shell--claro {
+    margin: 16px auto 0 !important;
+  }
+
+  .app--auth .auth-shell--claro .auth-card-claro {
+    padding: 20px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .app > main,
+  .od-informativo__main {
+    max-width: 100%;
+    padding: 0 12px calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .feed-filters {
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding-bottom: 4px;
+  }
+
+  .feed-filter {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .feed-post.card-do-post {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .card-do-post .post-avatar-img,
+  .card-do-post .post-avatar-fallback {
+    width: 36px;
+    height: 36px;
+  }
+}

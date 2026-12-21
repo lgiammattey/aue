@@ -36,10 +36,10 @@ describe('/como-jogar com a moldura pública', () => {
     expect(html).toContain('Os grupos de WhatsApp ficam fora do Auê');
   });
 
-  it('usa a navegação da Arena', () => {
+  it('usa a casca clara compartilhada', () => {
     const html = montar(ComoJogar);
-    expect(html).toContain('guia-arena');
-    expect(html).toContain('Navegação principal');
+    expect(html).toContain('app od-informativo');
+    expect(html).toContain('Navegação do Auê');
   });
 
   it('leva pra política de privacidade e de volta pro jogo', () => {
@@ -87,10 +87,10 @@ describe('/como-arrotar com a moldura pública', () => {
     expect(html).not.toContain('como-arrotar-passo');
   });
 
-  it('usa a navegação da Arena', () => {
+  it('usa a casca clara compartilhada', () => {
     const html = montar(ComoArrotar);
-    expect(html).toContain('guia-arena');
-    expect(html).toContain('Navegação principal');
+    expect(html).toContain('app od-informativo');
+    expect(html).toContain('Navegação do Auê');
   });
 
   it('leva de volta pro jogo e pra como jogar', () => {
@@ -170,16 +170,16 @@ describe('voz das páginas públicas', () => {
   it('a faixa final convida pra participar, sem falar em competição', () => {
     const html = montar(ComoArrotar);
 
-    expect(html).toContain('Treinou? Testa agora no microfone.');
+    expect(html).toContain('Treinou? Manda no feed.');
     expect(html).toContain('Gravar meu arroto');
     expect(html).not.toContain('Bora fazer barulho?');
     expect(html).not.toContain('entra na competição');
   });
 
-  it('a navegação móvel atual tem o atalho para comunidades', () => {
+  it('a navegação atual tem o atalho para o feed e guias', () => {
     const html = montar(ComoJogar);
 
-    expect(html).toContain('aria-label="Navegação principal"');
+    expect(html).toContain('aria-label="Menu principal"');
     expect(html).toContain('href="/feed"');
   });
 });

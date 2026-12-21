@@ -14,6 +14,7 @@ import { detectarLinkDeVideo } from '../../nucleo/midia/embeds';
 import { criarEnderecoLocal, soltarEnderecoLocal } from '../../plataforma/web/enderecoDeAudio';
 import { PreviaDeVideoNoCompositor } from './PreviaDeVideoNoCompositor';
 import { useCicloDeGravacaoLivre } from './useCicloDeGravacaoLivre';
+import { aplicarTagNoCorpo, TAGS_DO_FEED, type TagDoFeed } from './tagsDoFeed';
 
 export type AnexoRascunho =
   | { readonly tipo: 'imagem'; readonly arquivo: File }
@@ -63,6 +64,7 @@ export function ModalCompositor({
   const LIMITE = destino === 'comunidade' ? LIMITE_TEXTO_TOPICO : 180;
   const [titulo, setTitulo] = useState('');
   const [corpo, setCorpo] = useState('');
+  const [tagSelecionada, setTagSelecionada] = useState<TagDoFeed>('Arroto');
   const [comunidadeSlug, setComunidadeSlug] = useState(
     comunidadePadraoSlug ?? comunidades[0]?.slug ?? '',
   );
@@ -276,9 +278,12 @@ export function ModalCompositor({
       const mencaoExata = desafioAlvo
         ? new RegExp(`(^|[^a-z0-9_])@${desafioAlvo.handle}(?![a-z0-9_])`, 'i').test(textoLimpo)
         : true;
-      const corpoFinal = desafioAlvo && !mencaoExata
+      const corpoComMencao = desafioAlvo && !mencaoExata
         ? `@${desafioAlvo.handle}${textoLimpo ? ` ${textoLimpo}` : ''}`
         : textoLimpo;
+      const corpoFinal = destino === 'pessoal'
+        ? aplicarTagNoCorpo(corpoComMencao, tagSelecionada)
+        : corpoComMencao;
       const publicado = await aoPublicar({
         ...(destino === 'comunidade' ? { titulo: titulo.trim() } : {}),
         corpo: corpoFinal,
@@ -332,6 +337,21 @@ export function ModalCompositor({
         </header>
 
         <form onSubmit={enviar} className="composer-clean-form">
+          {destino === 'pessoal' && (
+            <div className="composer-tag-row" role="group" aria-label="Categoria do post">
+              {TAGS_DO_FEED.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  className={`composer-tag-pill${tagSelecionada === tag ? ' is-active' : ''}`}
+                  aria-pressed={tagSelecionada === tag}
+                  onClick={() => setTagSelecionada(tag)}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          )}
           {desafioAlvo && (
             <div className="composer-attachment-pill" role="note">
               <span>⚔️ X1 contra <strong>@{desafioAlvo.handle}</strong></span>

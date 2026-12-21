@@ -4,11 +4,11 @@ import { confirmarMaioridade, maioridadeConfirmada } from '../../plataforma/web/
 import './AvisoMaioridade.css';
 
 const TEXTOS = {
-  pt: { rotulo: 'Aviso de conteúdo para maiores de 18 anos', aviso: 'Só pra maiores. Humor pesado e zero filtro.', botao: 'Tenho 18+' },
-  en: { rotulo: 'Notice: content for adults 18 and over', aviso: 'Adults only. Crude humor, no filter.', botao: "I'm 18+" },
+  pt: { rotulo: 'Aviso de conteúdo para maiores de 13 anos', aviso: 'Só pra maiores de 13. Humor pesado e zero filtro.', botao: 'Tenho 13+' },
+  en: { rotulo: 'Notice: content for ages 13 and over', aviso: 'Ages 13+ only. Crude humor, no filter.', botao: "I'm 13+" },
 } as const;
 
-/** Faixa discreta de aviso +18 que não bloqueia navegação nem modais do app. */
+/** Faixa discreta de aviso 13+ que não bloqueia navegação nem modais do app. */
 export function AvisoMaioridade({ idioma = 'pt' }: { idioma?: keyof typeof TEXTOS } = {}) {
   const [visivel, setVisivel] = useState(() => !maioridadeConfirmada());
   const texto = TEXTOS[idioma];
@@ -19,7 +19,7 @@ export function AvisoMaioridade({ idioma = 'pt' }: { idioma?: keyof typeof TEXTO
     <aside className="aviso-maioridade" aria-label={texto.rotulo}>
       <div className="aviso-maioridade__miolo">
         <p className="aviso-maioridade__texto">
-          <span className="aviso-maioridade__selo">+18</span>
+          <span className="aviso-maioridade__selo">13+</span>
           <span>{texto.aviso}</span>
         </p>
         <button

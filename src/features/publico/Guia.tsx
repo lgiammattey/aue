@@ -23,7 +23,13 @@ export function Guia({ rota, titulo, resumo, arte, aviso, secoes, fim }: {
 }) {
   const indice = secoes.map(({ id, titulo: nome }) => <a key={id} href={`#${id}`}>{nome}</a>);
   return (
-    <LayoutPublico eyebrow="" titulo="" resumo="" mostrarCta={false} ocultarHeroPadrao>
+    <LayoutPublico eyebrow="" titulo="" resumo="" mostrarCta={false} ocultarHeroPadrao lateral={(
+      <nav className="guia__lateral" aria-label="Índice e outros guias">          <h4>Nesta página</h4>
+        {indice}
+        <h4>Outros guias</h4>
+        {GUIAS.filter(({ para }) => para !== rota).map(({ para, rotulo }) => <Link key={para} to={para}>{rotulo}</Link>)}
+      </nav>
+    )}>
       <div className="guia">
         <div className="guia__corpo">
           <header className="guia-arena__hero">
@@ -53,12 +59,6 @@ export function Guia({ rota, titulo, resumo, arte, aviso, secoes, fim }: {
             </section>
           </div>
         </div>
-        <aside className="guia__lateral">
-          <h4>Nesta página</h4>
-          {indice}
-          <h4>Outros guias</h4>
-          {GUIAS.filter(({ para }) => para !== rota).map(({ para, rotulo }) => <Link key={para} to={para}>{rotulo}</Link>)}
-        </aside>
       </div>
     </LayoutPublico>
   );

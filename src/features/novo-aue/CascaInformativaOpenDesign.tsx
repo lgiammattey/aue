@@ -8,6 +8,7 @@ import { BarraSuperior } from './BarraSuperior';
 import './casca.css';
 import '../../styles/appShell.css';
 import './comunidadeLeve.css';
+import './moldura.css';
 
 function tituloDaRotaPublica(pathname: string): string {
   const rota = pathname.replace(/\/+$/, '') || '/';
@@ -20,8 +21,8 @@ function tituloDaRotaPublica(pathname: string): string {
   return 'Auê';
 }
 
-/** Conteúdo informativo usa a mesma casca clara unificada de 2 colunas do Auê. */
-export function CascaInformativaOpenDesign({ children, titulo }: { readonly children: ReactNode; readonly titulo?: string }) {
+/** A moldura de todas as páginas fora do feed: mesma barra, topo e colunas dele. */
+export function CascaInformativaOpenDesign({ children, titulo, lateral }: { readonly children: ReactNode; readonly titulo?: string; readonly lateral?: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [conta] = useState(() => criarContaWeb());
@@ -67,6 +68,7 @@ export function CascaInformativaOpenDesign({ children, titulo }: { readonly chil
           estaAutenticado={autenticado}
           meuPerfil={meuPerfil}
           aoBuscar={setBusca}
+          aoEnviarBusca={(termo) => navigate(`/?busca=${encodeURIComponent(termo)}`)}
           mostrarFaixaRapida={false}
           aoAbrirCompositor={() => navigate('/?postar=1')}
           aoEntrar={() => navigate('/login?modo=entrar')}
@@ -74,6 +76,7 @@ export function CascaInformativaOpenDesign({ children, titulo }: { readonly chil
         />
         <div className="publico-site od-informativo__content">{children}</div>
       </main>
+      {lateral && <aside className="moldura-lateral">{lateral}</aside>}
     </div>
   );
 }

@@ -12,6 +12,8 @@ interface Props {
   readonly estaAutenticado: boolean;
   readonly meuPerfil: PerfilPublico | null;
   readonly aoBuscar?: (termo: string) => void;
+  /** Enter na busca, para páginas sem lista própria. */
+  readonly aoEnviarBusca?: (termo: string) => void;
   readonly aoSelecionarModoFeed?: (modo: ModoDoFeed) => void;
   readonly aoAbrirCompositor?: () => void;
   readonly aoEntrar?: () => void;
@@ -30,6 +32,7 @@ export const BarraSuperior = memo(function BarraSuperior({
   estaAutenticado,
   meuPerfil,
   aoBuscar,
+  aoEnviarBusca,
   aoSelecionarModoFeed,
   aoAbrirCompositor,
   aoEntrar,
@@ -121,6 +124,7 @@ export const BarraSuperior = memo(function BarraSuperior({
               placeholder="Buscar arrotos, histórias, @arroba…"
               value={busca}
               onChange={(e) => aoBuscar?.(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && e.currentTarget.value.trim()) aoEnviarBusca?.(e.currentTarget.value.trim()); }}
             />
           </div>
         )}
@@ -137,7 +141,7 @@ export const BarraSuperior = memo(function BarraSuperior({
           </button>
         </div>
       </header>
-      {mostrarBusca && buscaMobileAberta && <div className="topbar-mobile-search" role="search"><input type="search" aria-label="Buscar no Auê" placeholder="Buscar na comunidade" value={busca} onChange={(evento) => aoBuscar?.(evento.target.value)} /></div>}
+      {mostrarBusca && buscaMobileAberta && <div className="topbar-mobile-search" role="search"><input type="search" aria-label="Buscar no Auê" placeholder="Buscar na comunidade" value={busca} onChange={(evento) => aoBuscar?.(evento.target.value)} onKeyDown={(evento) => { if (evento.key === 'Enter' && evento.currentTarget.value.trim()) aoEnviarBusca?.(evento.currentTarget.value.trim()); }} /></div>}
 
       {/* Mobile: faixa rápida (Início, Em alta, Arrotos) apenas nas rotas de feed */}
       {mostrarFaixaRapida && (caminho === '/' || caminho === '/feed') && (

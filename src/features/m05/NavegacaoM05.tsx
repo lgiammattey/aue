@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { areaDaNavegacaoM05 } from './areaDaNavegacaoM05';
+import { CascaInformativaOpenDesign } from '../novo-aue/CascaInformativaOpenDesign';
 import './navegacaoM05.css';
 
 const destinos = [
@@ -38,6 +39,8 @@ export function NavegacaoM05({ mobile = false, idioma = 'pt' }: { readonly mobil
 }
 
 export function MolduraM05({ idioma = 'pt', children }: { readonly idioma?: IdiomaM05; readonly children: ReactNode }) {
+  // Em português a tela entra na moldura comum; a versão em inglês mantém a própria.
+  if (idioma === 'pt') return <CascaInformativaOpenDesign><div className="m05-moldura__miolo">{children}</div></CascaInformativaOpenDesign>;
   return (
     <div className="m05-moldura">
       <aside className="m05-moldura__lateral">

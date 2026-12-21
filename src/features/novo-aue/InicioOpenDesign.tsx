@@ -66,6 +66,7 @@ import './perfilArena.css';
 import './authArena.css';
 import './comunidadeLeve.css';
 import './feedV4.css';
+import './moldura.css';
 import { EsqueletoDoFeed, LateralDoFeed } from './LateralDoFeed';
 
 interface Props {
@@ -333,7 +334,7 @@ export function InicioOpenDesign({
   const fimDoFeed = useRef<HTMLDivElement | null>(null);
   const [itensSeguindo, setItensSeguindo] = useState<readonly ItemDoFeed[]>([]);
   const [estadoSeguindo, setEstadoSeguindo] = useState<'ocioso' | 'carregando' | 'pronto' | 'erro' | 'semConta'>('ocioso');
-  const [busca, setBusca] = useState('');
+  const [busca, setBusca] = useState(() => new URLSearchParams(window.location.search).get('busca') ?? '');
   const [notificacoesDeMencao, setNotificacoesDeMencao] = useState<readonly NotificacaoDeMencao[]>([]);
 
   // Interações

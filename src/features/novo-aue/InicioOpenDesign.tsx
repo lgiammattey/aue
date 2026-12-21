@@ -3027,9 +3027,8 @@ export function InicioOpenDesign({
 
                 {abaPerfil === 'posts' && (
                   <section className="od-profile__activity od-profile__activity--posts" aria-labelledby="profileActivity">
-                    <div className="od-profile__activity-head">
-                      <div className="od-profile__activity-title"><h2 id="profileActivity">Posts</h2><span>{postsDoPerfil.length}</span></div>
-                      {donoDoPerfil && (
+                    {donoDoPerfil && (
+                      <div className="od-profile__activity-head">
                         <button
                           type="button"
                           className="od-profile__new-post-cta"
@@ -3038,8 +3037,8 @@ export function InicioOpenDesign({
                         >
                           <span aria-hidden="true">+</span> Alguma merda
                         </button>
-                      )}
-                    </div>
+                      </div>
+                    )}
                     {(estadoPublicacoesPessoais === 'carregando' || estadoTopicosDoPerfil === 'carregando') && postsDoPerfil.length === 0 && (
                       <p className="od-profile__muted">Carregando posts…</p>
                     )}

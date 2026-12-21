@@ -1,21 +1,28 @@
-/* Diretório público de grupos no Design System Dark Carbono + Laranja Elétrico. */
+/* Diretório público de grupos na casca clara unificada. */
 .grupos-arena {
-  --bg: #0a0b0e;
-  --fg: #f3f4f6;
-  --surface: #151820;
-  --surface-2: #1d212c;
-  --muted: #8b92a3;
-  --border: #232834;
-  --border-strong: #3b4254;
-  --accent: #ff5500;
-  --accent-on: #0a0b0e;
-  --overlay-scrim: rgba(5, 6, 8, .82);
-  padding: 28px 0 10px;
+  --bg: #F5F6F8;
+  --fg: #111827;
+  --surface: #FFFFFF;
+  --surface-2: #F3F4F6;
+  --muted: #4B5563;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --accent: #FF5500;
+  --accent-on: #FFFFFF;
+  --overlay-scrim: rgba(17, 24, 39, 0.55);
+  padding: 16px 0 10px;
+  color: #111827;
 }
-.grupos-arena h2 { font: 400 clamp(28px, 3.6vw, 40px)/1.1 var(--font-display) !important; letter-spacing: 0 !important; text-transform: uppercase; }
-.grupos-arena section > div:first-child > button { border-radius: var(--radius-sm, 4px) !important; }
-.grupos-arena article { border-radius: var(--radius-md, 6px) !important; padding: 18px !important; border: 1px solid var(--border) !important; background: var(--surface) !important; }
-.grupos-arena article b { font: 400 24px/1.1 var(--font-display) !important; text-transform: uppercase; color: var(--fg); }
-.grupos-arena article a, .grupos-arena article button { border-radius: var(--radius-sm, 4px) !important; }
-.grupos-arena [role="dialog"] { color: var(--fg); }
-.grupos-arena a:focus-visible, .grupos-arena button:focus-visible, .grupos-arena input:focus-visible, .grupos-arena select:focus-visible, .grupos-arena textarea:focus-visible { outline: 3px solid var(--accent, #ff5500); outline-offset: 3px; }
+.grupos-arena h2 { font: 400 clamp(26px, 3.2vw, 34px)/1.1 var(--font-display) !important; letter-spacing: 0 !important; color: #111827; }
+.grupos-arena section > div:first-child > button {
+  border-radius: 999px !important;
+  background: #FF5500 !important;
+  color: #FFFFFF !important;
+  border-color: #FF5500 !important;
+}
+.grupos-arena article { border-radius: 12px !important; padding: 18px !important; border: 1px solid #E5E7EB !important; background: #FFFFFF !important; color: #111827 !important; }
+.grupos-arena article b { font: 400 22px/1.1 var(--font-display) !important; color: #111827; }
+.grupos-arena article p { color: #374151; }
+.grupos-arena article a, .grupos-arena article button { border-radius: 999px !important; }
+.grupos-arena [role="dialog"] { color: #111827; background: #FFFFFF; }
+.grupos-arena a:focus-visible, .grupos-arena button:focus-visible, .grupos-arena input:focus-visible, .grupos-arena select:focus-visible, .grupos-arena textarea:focus-visible { outline: 3px solid #FF5500; outline-offset: 3px; }

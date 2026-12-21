@@ -358,8 +358,19 @@ body {
 }
 
 .card-do-post--thread .post-avatar-col::after,
-.app--perfil-arena .card-do-post--perfil .post-avatar-col::after {
+.app--perfil-arena .card-do-post--perfil .post-avatar-col::after,
+.conversation-preview::before,
+.conversation-preview__reply::before {
   display: none !important;
+}
+
+.app--perfil-arena .feed-post.card-do-post,
+.card-do-post.card-do-post--perfil {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  padding: 16px 18px;
 }
 
 .card-do-post .post-avatar-fallback {
@@ -385,7 +396,10 @@ body {
   font-weight: 700;
 }
 
-.card-do-post .post-body {
+.app .card-do-post .post-body,
+.app--perfil-arena .card-do-post .post-body,
+.card-do-post .post-body,
+.conversation-preview__reply p {
   margin: 6px 0 10px;
   padding: 0;
   color: #1F2937;
@@ -758,12 +772,13 @@ body {
   color: #111827;
 }
 
+.app--perfil-arena .od-profile__bio,
 .od-profile__bio {
   color: #374151;
 }
 
 .od-profile__dashboard {
-  min-height: 88px;
+  min-height: 200px;
 }
 
 .od-profile__score,

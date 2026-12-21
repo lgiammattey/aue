@@ -1,6 +1,6 @@
 # Handoff: Redesign leve de comunidade (inspirado no Reddit)
 
-**Status:** Ready for sign-off
+**Status:** Done
 **Tipo:** Delivery
 **Trilha:** Standard
 **Architecture review:** sim — mudança de porta de entrada (`/`) para o Feed da comunidade, tema claro e corte enxuto para publicação no mesmo dia
@@ -51,8 +51,9 @@ Dar ao Auê uma identidade única, leve e agradável de comunidade (inspirada na
 - 21/12/2026: **Renan** validou (`APPROVED WITH NOTES`: `typecheck`, `lint`, `build` e 153/154 testes direcionados verdes; 1 falha pré-existente de CRLF no Windows em `seo-publico.test.ts:128`).
 - 21/12/2026: **Validação visual no navegador** aprovada em `/` e `/como-arrotar` (`1440x900` e `390x844`): banner `13+` limpo no topo, tags sem corte no mobile, contraste e botões alinhados, zero overflow horizontal. (Obs.: no ambiente local sem acesso ao Supabase, o miolo do feed exibe `"Carregando conversas…"`.)
 - 21/12/2026: **Correção e validação visual de `/login`, `/perfil`, `/tipos-de-arroto` e `/como-jogar`:** removido `float: right` herdado de `casca.css` em `/login`, aplicado card branco limpo sem sobreposição de `Esqueci minha senha` / `Criar conta`, removida caixa alta gritando em `/login` e `/perfil`, e ajustada a topbar mobile de ponta a ponta. Re-validado no navegador em `1440x900` e `390x844`.
+- 21/12/2026: **Validação no preview com dados reais (`https://aue-oficial--preview-comunidade-z5yy3qbe.web.app`, commits `b4edd07` e `dba617c`):** aprovados YouTube thumbnails sem vazamento sobre modais/drawer, player de áudio nos comentários de `Em alta`, contraste dos textos dos posts (`#1F2937`), linha de thread sem cruzar `"Ver 3 respostas"`, drawer mobile com botão `×` + `Privacidade`/`Termos`, título `@giamzinn`, `/como-arrotar` e `/grupos` no tema claro. Ficam registradas 3 ressalvas menores em `/u/:handle` (salto vertical do `PLACAR` ao carregar, posts em lista plana sem borda de card e bio em cinza claro).
 
 ## Sign-off
 
-- **Lucas:** APPROVED WITH NOTES (visual leve e claro validado; aguardando conferência final do Luiz e publicação)
-- **Luiz:** pendente (conferência na aba aberta e autorização para commitar/publicar)
+- **Lucas:** APPROVED WITH NOTES (visual leve e claro validado; ressalvas menores de `/u/:handle` registradas para próxima rodada)
+- **Luiz:** aprovado em 21/12/2026 para merge na `main` e publicação em produção

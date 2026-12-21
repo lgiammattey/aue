@@ -8,8 +8,40 @@ export const MolduraPublica: React.FC<{ children: React.ReactNode }> = ({ childr
   return <CascaInformativaOpenDesign>{children}</CascaInformativaOpenDesign>;
 };
 
-export const LayoutPublico: React.FC<{ eyebrow: string; titulo: string; resumo: string; children: React.ReactNode }> = ({ eyebrow, titulo, resumo, children }) => (
-  <MolduraPublica><section className="publico-shell"><section className="publico-hero"><span className="publico-eyebrow">{eyebrow}</span><h1>{titulo}</h1><p>{resumo}</p></section>{children}<section className="publico-cta"><h2>Chega de ler.</h2><p>Abre o mic e manda o seu.</p><Link className="publico-pilula publico-pilula-accent publico-pilula-grande" to="/">Ir pra Arena</Link></section></section></MolduraPublica>
+export const LayoutPublico: React.FC<{
+  eyebrow: string;
+  titulo: string;
+  resumo: React.ReactNode;
+  children: React.ReactNode;
+  mostrarCta?: boolean;
+  ocultarHeroPadrao?: boolean;
+}> = ({ eyebrow, titulo, resumo, children, mostrarCta = true, ocultarHeroPadrao = false }) => (
+  <MolduraPublica>
+    <section className="publico-shell">
+      {!ocultarHeroPadrao && (
+        <section className="publico-hero">
+          <span className="publico-eyebrow">{eyebrow}</span>
+          <h1>{titulo}</h1>
+          <p>{resumo}</p>
+        </section>
+      )}
+      {children}
+      {mostrarCta && (
+        <section className="publico-cta">
+          <h2>Chega de ler.</h2>
+          <p>Grava o seu ou entra na resenha com a galera.</p>
+          <div className="publico-links">
+            <Link className="publico-pilula publico-pilula-accent publico-pilula-grande" to="/?postar=1">
+              Postar / Gravar arroto
+            </Link>
+            <Link className="publico-pilula publico-pilula-clara publico-pilula-grande" to="/">
+              Ir pro feed
+            </Link>
+          </div>
+        </section>
+      )}
+    </section>
+  </MolduraPublica>
 );
 
 export const SecaoPublica: React.FC<{

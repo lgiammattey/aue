@@ -183,24 +183,24 @@ describe('moldura das páginas legais', () => {
 
     expect(html).toContain('app od-informativo');
     expect(html).toContain('Navegação do Auê');
-    expect(html).toContain('Painel complementar');
     expect([...html.matchAll(/<h1[\s>]/g)]).toHaveLength(1);
     expect(html).toMatch(new RegExp(`<h1>${titulo}</h1>`));
   });
 
-  it('entra na casca OpenDesign atual de três colunas', () => {
+  it('entra na casca clara atual de duas colunas (sem rightbar)', () => {
     const html = montar(TermosDeUso);
 
     expect(html).toContain('app od-informativo');
     expect(html).toContain('sidebar');
-    expect(html).toContain('rightbar');
+    expect(html).not.toContain('rightbar');
   });
 
   it('mantém os links institucionais separados no rodapé', () => {
     const html = montar(TermosDeUso);
 
     expect(html).toContain('href="/como-jogar"');
-    expect(html).toContain('href="/ranking-de-arrotos"');
+    expect(html).toContain('href="/como-arrotar"');
+    expect(html).toContain('href="/tipos-de-arroto"');
     expect(html).toContain('href="/termos"');
     expect(html).toContain('href="/privacidade"');
   });

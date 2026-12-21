@@ -154,26 +154,23 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
       </MemoryRouter>,
     );
 
-    // A entrada do mural usa a nova casca unificada (carbono + laranja).
+    // A entrada do feed usa a casca clara unificada.
     expect(screen.getByRole('link', { name: 'Auê, página inicial' })).toBeTruthy();
-    expect(await screen.findByRole('heading', { level: 1, name: 'Mural' })).toBeTruthy();
+    expect(screen.getAllByText('Início').length).toBeGreaterThan(0);
     expect(screen.queryByText('FEED AO VIVO')).toBeNull();
     expect(screen.getByRole('button', { name: 'Tudo' }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: 'Arrotos' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '+ Postar' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Arroto' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'História' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Dúvida' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Zoeira' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '+ Postar arroto' })).toBeTruthy();
 
     // Feed com tópico real carregado da porta
     expect(await screen.findByText('Arroto que quebrou a taça da sala')).toBeTruthy();
-    expect(screen.getByText('@ze_do_eco')).toBeTruthy();
+    expect(screen.getAllByText('@ze_do_eco').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: 'Abrir perfil de u/ze_do_eco' }).getAttribute('href')).toBe('/u/ze_do_eco');
     expect(screen.queryByLabelText('Votar positivo')).toBeNull();
     expect(screen.getByRole('button', { name: 'Curtir' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '👎' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '🖕' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '🤙' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '🤘' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '🍺' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '🥤' })).toBeTruthy();
 
   });
 
@@ -245,7 +242,8 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     const conversa = screen.getByLabelText('Conversa: 12 respostas');
     expect(conversa.textContent).toContain('Pedro Som');
     expect(conversa.textContent).not.toContain('@pedro_som');
-    expect(screen.getByTitle('Vídeo do YouTube na resposta').getAttribute('src')).toBe(
+    fireEvent.click(screen.getByRole('button', { name: /Reproduzir Vídeo do YouTube na resposta/i }));
+    expect(screen.getByTitle('Vídeo do YouTube na resposta').getAttribute('src')).toContain(
       'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&playsinline=1',
     );
 
@@ -264,7 +262,7 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
 
     expect(await screen.findByRole('dialog')).toBeTruthy();
     expect(screen.getByPlaceholderText('Responder a Pessoa 1…')).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1, name: 'Mural' })).toBeTruthy();
+    expect(screen.getAllByText('Início').length).toBeGreaterThan(0);
   });
 
   it('ordena a Resenha por publicação e filtra arrotos e links pelos anexos reais', async () => {
@@ -352,14 +350,14 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
       'post-topico-link-1',
     ]);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Arrotos' }));
-    expect(screen.getByRole('button', { name: 'Arrotos' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Arrotos' })[0]);
+    expect(screen.getAllByRole('button', { name: 'Arrotos' })[0].getAttribute('aria-current')).toBe('page');
     await waitFor(() => expect(screen.getByText('Áudio do almoço')).toBeTruthy());
     expect(screen.queryByText('Resenha mais recente')).toBeNull();
     expect(screen.queryByText('Link do vídeo')).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Tudo' }));
-    expect(screen.getByRole('button', { name: 'Tudo' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Início' })[0]);
+    expect(screen.getAllByRole('button', { name: 'Início' })[0].getAttribute('aria-current')).toBe('page');
     expect(screen.getByText('Link do vídeo')).toBeTruthy();
     expect(screen.getByText('Áudio do almoço')).toBeTruthy();
   });
@@ -690,7 +688,7 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     await waitFor(() => expect(criarPublicacao).toHaveBeenCalledOnce());
     expect(enviarAnexo).toHaveBeenCalledTimes(2);
     for (const [pedido] of enviarAnexo.mock.calls) expect(pedido.arquivo).toBe(audio);
-    expect(criarPublicacao).toHaveBeenCalledWith({ corpo: 'Post com a gravação', anexo: anexoConfirmado });
+    expect(criarPublicacao).toHaveBeenCalledWith({ corpo: '[Arroto] Post com a gravação', anexo: anexoConfirmado });
     expect(registrarOuGuardarNotaPublicada).not.toHaveBeenCalled();
     expect(await screen.findByText('Publicado! O áudio será analisado; a nota pode demorar alguns minutos.')).toBeTruthy();
     expect(await screen.findByRole('img', { name: 'Nota: 73 de 100' })).toBeTruthy();
@@ -824,7 +822,7 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     expect(await screen.findByText('Arroto que quebrou a taça da sala')).toBeTruthy();
   });
 
-  it('abre o diálogo de gravação direta ao clicar em ARROTAR', async () => {
+  it('abre o compositor ao clicar em + Postar arroto', async () => {
     render(
       <MemoryRouter>
         <InicioOpenDesign
@@ -835,72 +833,11 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
       </MemoryRouter>,
     );
 
-    const btnSoltar = screen.getByRole('button', { name: 'ARROTAR' });
-    fireEvent.click(btnSoltar);
+    const btnPostar = screen.getByRole('button', { name: '+ Postar arroto' });
+    fireEvent.click(btnPostar);
 
-    expect(screen.getByRole('dialog', { name: 'Gravar arroto para publicar no feed' })).toBeTruthy();
-    expect(screen.queryByLabelText('Título da publicação')).toBeNull();
-  });
-
-  it('grava pelo atalho rápido e entrega o áudio ao feed e ao próprio perfil', async () => {
-    const captura: CapturaDeAudio = {
-      pedir: vi.fn(async () => ({ ok: true as const })),
-      comecar: vi.fn(() => true),
-      parar: vi.fn(async () => ({
-        dados: new Blob(['arroto'], { type: 'audio/webm' }),
-        formato: 'audio/webm',
-        duracaoMs: 1200,
-        resumo: { rms: 0.2, pico: 0.4 },
-      })),
-      nivelAtual: vi.fn(() => 0),
-      soltar: vi.fn(),
-      estaVivo: vi.fn(() => false),
-      estaGravando: vi.fn(() => false),
-    };
-    const arrotos: PortaDeArrotosDoPerfil = {
-      prepararArquivoDeAudio: vi.fn(),
-      prepararArroto: vi.fn(async () => ({
-        ok: true as const,
-        rascunho: {
-          id: 'arroto-1', caminhoDoAudio: 'eu/arroto-1', perfilDestinoId: 'eu',
-          perfilDestinoHandle: 'gio', perfilDestinoApelido: 'Gio',
-        },
-      })),
-      publicarArroto: vi.fn(async () => ({
-        ok: true as const,
-        arroto: {
-          id: 'arroto-1', perfilId: 'eu', autorId: 'eu', autorHandle: 'gio', autorApelido: 'Gio',
-          duracaoSegundos: 1.2, criadoEm: '2026-10-20T12:00:00Z', meu: true, possoOcultar: true,
-          enderecoDoAudio: vi.fn(async () => 'https://audio.test/arroto-1'),
-        },
-      })),
-      listarArrotos: vi.fn(async () => []),
-      ocultarArroto: vi.fn(async () => true),
-    };
-
-    render(
-      <MemoryRouter>
-        <InicioOpenDesign
-          portaForum={mockForum}
-          portaComunidade={mockComunidade}
-          portaArrotosDoPerfil={arrotos}
-          capturaDireta={captura}
-          autenticado
-        />
-      </MemoryRouter>,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'ARROTAR' }));
-    await waitFor(() => expect(captura.comecar).toHaveBeenCalledOnce());
-    fireEvent.click(screen.getByRole('button', { name: /Parar gravação/ }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Enviar' }));
-
-    await waitFor(() => {
-      expect(arrotos.prepararArroto).toHaveBeenCalledWith();
-      expect(arrotos.publicarArroto).toHaveBeenCalledWith(
-        expect.objectContaining({ perfilDestinoHandle: 'gio' }), expect.any(Blob), 1.2,
-      );
-    });
+    expect(screen.getByRole('dialog', { name: 'Novo post' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Categoria do post' })).toBeTruthy();
   });
 
   it('mostra o atalho de arroto só no perfil próprio e o trava nesse destino', async () => {
@@ -1071,7 +1008,8 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     );
     fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'teste@example.com' } });
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'senha-de-teste' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+    const submitLogin = screen.getAllByRole('button', { name: 'Entrar' }).find((b) => b.getAttribute('type') === 'submit');
+    fireEvent.click(submitLogin!);
     expect(await screen.findByText('Destino: /feed?gravar=1')).toBeTruthy();
   });
 
@@ -1096,13 +1034,12 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
       </MemoryRouter>,
     );
 
-    // Painel Login 1:1
-    expect(screen.getByRole('heading', { level: 1, name: 'Entrar' })).toBeTruthy();
-    expect(screen.queryByLabelText('Navegação lateral')).toBeNull();
+    // Painel Login na casca clara
+    expect(screen.getByRole('heading', { level: 1, name: 'Entrar no Auê' })).toBeTruthy();
     expect(screen.queryByLabelText('Painel complementar')).toBeNull();
     expect(screen.getByLabelText('E-mail')).toBeTruthy();
     expect(screen.getByLabelText('Senha')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Entrar' })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Entrar' }).length).toBeGreaterThan(0);
 
     // Alterna para Esqueci minha senha (recover)
     const btnEsqueci = screen.getByRole('button', { name: 'Esqueci minha senha' });

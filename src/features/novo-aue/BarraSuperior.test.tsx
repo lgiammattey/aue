@@ -13,25 +13,32 @@ const montar = (extra: Partial<React.ComponentProps<typeof BarraSuperior>> = {})
     </MemoryRouter>,
   );
 
-describe('BarraSuperior mobile enxuta', () => {
-  it('renderiza marca mobile, atalhos diretos para Ranking e Grupos, e sem busca ou chat', () => {
-    montar();
-    expect(screen.getByRole('link', { name: 'Auê mobile' }).getAttribute('href')).toBe('/');
-    expect(screen.getByRole('link', { name: 'Ranking' }).getAttribute('href')).toBe('/ranking-de-arrotos');
-    expect(screen.getByRole('link', { name: 'Grupos' }).getAttribute('href')).toBe('/grupos');
-    expect(screen.queryByRole('search')).toBeNull();
-    expect(screen.queryByLabelText('Campo de busca')).toBeNull();
-    expect(screen.queryByRole('button', { name: /chat|mensagem/i })).toBeNull();
+describe('BarraSuperior unificada (Desktop + Mobile)', () => {
+  it('renderiza título da seção, busca em pílula e botão + Postar arroto', () => {
+    const aoAbrirCompositor = vi.fn();
+    const aoBuscar = vi.fn();
+    montar({ tituloSecao: 'Início', aoAbrirCompositor, aoBuscar });
+
+    expect(screen.getAllByText('Início').length).toBeGreaterThan(0);
+    expect(screen.getByRole('search')).toBeTruthy();
+
+    const campoBusca = screen.getByLabelText('Buscar no Auê');
+    fireEvent.change(campoBusca, { target: { value: 'trovão' } });
+    expect(aoBuscar).toHaveBeenCalledWith('trovão');
+
+    fireEvent.click(screen.getByRole('button', { name: '+ Postar arroto' }));
+    expect(aoAbrirCompositor).toHaveBeenCalledOnce();
   });
 
-  it('mostra Entrar para visitante e dispara aoEntrar; mostra Perfil quando autenticado', () => {
+  it('abre a gaveta mobile com FEED, GUIAS e CONTA', () => {
     const aoEntrar = vi.fn();
     montar({ estaAutenticado: false, aoEntrar });
-    fireEvent.click(screen.getByRole('button', { name: 'Fazer login' }));
-    expect(aoEntrar).toHaveBeenCalledOnce();
 
-    cleanup();
-    montar({ estaAutenticado: true });
-    expect(screen.getByRole('link', { name: 'Abrir meu perfil' }).getAttribute('href')).toBe('/perfil');
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }));
+    expect(screen.getByRole('navigation', { name: 'Menu mobile' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Como arrotar' }).getAttribute('href')).toBe('/como-arrotar');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+    expect(aoEntrar).toHaveBeenCalledOnce();
   });
 });

@@ -24,7 +24,6 @@ const TelaPerfilOpenDesign = lazy(() => import('./features/novo-aue/TelaPerfilOp
 const TelaArenaEmBreveOpenDesign = lazy(() => import('./features/novo-aue/TelaArenaEmBreveOpenDesign').then((m) => ({ default: m.TelaArenaEmBreveOpenDesign })));
 const TelaRedefinirSenha = lazy(() => import('./features/conta/TelaRedefinirSenha').then((m) => ({ default: m.TelaRedefinirSenha })));
 const TelaGrupos = lazy(() => import('./features/grupos/TelaGrupos').then((m) => ({ default: m.TelaGrupos })));
-const ConteudoDaHome = lazy(() => import('./arena/v2/ConteudoDaHome').then((m) => ({ default: m.ConteudoDaHome })));
 const TelaAdministracao = lazy(() => import('./features/administracao/TelaAdministracao').then((m) => ({ default: m.TelaAdministracao })));
 const TelaHistoria = lazy(() => import('./features/comunidade/TelaHistoria').then((m) => ({ default: m.TelaHistoria })));
 import { FLAGS } from './shared/flags';
@@ -32,11 +31,11 @@ import { AvisoDeOffline } from './shared/components/AvisoDeOffline';
 import { AvisoMaioridade } from './shared/components/AvisoMaioridade';
 import { analyticsArenaV2Em } from './plataforma/web/analyticsArenaV2';
 import { definirIdiomaETitulo, marcarPaginaNaoIndexavel } from './plataforma/web/documento';
-import { InicioM05 } from './features/m05/InicioM05';
 import type { AnexoRascunho } from './features/novo-aue/ModalCompositor';
 import { AnuncioM05 } from './features/m05/AnuncioM05';
 import { areaDaNavegacaoM05 } from './features/m05/areaDaNavegacaoM05';
 import { MolduraM05, NavegacaoM05 } from './features/m05/NavegacaoM05';
+import './features/novo-aue/comunidadeLeve.css';
 import { Arena } from './arena/Arena';
 import { enderecoDoLoginComVolta } from './nucleo/comunidade/caminhoDeVolta';
 import { RastreadorDePaginas } from './features/telemetria/RastreadorDePaginas';
@@ -112,19 +111,15 @@ function EntradaInicial({ rascunho, aoFecharRascunho }: {
   );
 }
 
-function EntradaRaiz() {
+function EntradaRaiz({ rascunho, aoFecharRascunho }: {
+  readonly rascunho: RascunhoDaArena | null;
+  readonly aoFecharRascunho: () => void;
+}) {
   const { search } = useLocation();
   const parametros = new URLSearchParams(search);
-  if (parametros.get('gravar') === '1') return <Navigate to={`/feed${search}`} replace />;
   if (parametros.has('desafiar')) return <Navigate to={`/arena${search}`} replace />;
 
-  return (
-    <MolduraM05>
-      <InicioM05>
-        <Suspense fallback={null}><ConteudoDaHome comAnuncio={false} /></Suspense>
-      </InicioM05>
-    </MolduraM05>
-  );
+  return <EntradaInicial rascunho={rascunho} aoFecharRascunho={aoFecharRascunho} />;
 }
 
 function ArenaEmIngles({ aoPublicarAudio }: { readonly aoPublicarAudio: AoPublicarDaArena }) {
@@ -208,7 +203,8 @@ function RotasDoApp() {
   const [rascunho, setRascunho] = useState<RascunhoDaArena | null>(null);
   const caminho = pathname.replace(/\/+$/, '') || '/';
   const ingles = caminho === '/en' || (caminho === '/arena' && new URLSearchParams(search).get('lang') === 'en');
-  const temNavegacao = areaDaNavegacaoM05(caminho) !== null;
+  const areaM05 = areaDaNavegacaoM05(caminho);
+  const temNavegacao = areaM05 === 'arrotar' || areaM05 === 'disputas' || (areaM05 === 'inicio' && ingles);
 
   useEffect(() => {
     const params = new URLSearchParams(search);
@@ -228,13 +224,16 @@ function RotasDoApp() {
   };
 
   return (
-    <div className={temNavegacao ? 'm05-app' : 'app-rotas'}>
+    <div
+      className={temNavegacao ? 'm05-app' : 'app-rotas app-rotas--vertical'}
+      style={temNavegacao ? undefined : { display: 'flex', flexDirection: 'column', minHeight: '100svh', width: '100%' }}
+    >
       <AvisoMaioridade idioma={ingles ? 'en' : 'pt'} />
       <Suspense fallback={null}>
         <Routes>
-          <Route path="/" element={<EntradaRaiz />} />
+          <Route path="/" element={<EntradaRaiz rascunho={rascunho} aoFecharRascunho={fecharRascunho} />} />
           <Route path="/feed" element={<EntradaInicial rascunho={rascunho} aoFecharRascunho={fecharRascunho} />} />
-          <Route path="/em-alta" element={<Navigate to="/" replace />} />
+          <Route path="/em-alta" element={<Navigate to="/?modo=alta" replace />} />
           <Route path="/seguindo" element={<EntradaSeguindo />} />
 
           {/* Arena de Arrotos (modo foco) */}

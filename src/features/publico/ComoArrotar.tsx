@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { LayoutArenaPublica as LayoutPublico } from './LayoutArenaPublica';
+import { LayoutPublico } from './LayoutPublico';
 import './ComoArrotar.css';
 
 interface Tecnica {
@@ -12,32 +12,28 @@ interface Tecnica {
   readonly arte?: { readonly src: string; readonly alt: string };
 }
 
-/* Técnicas em seção chapada, sem card (DESIGN §4.1). O texto também vive no <noscript> de paginas/como-arrotar.html. */
+/* Técnicas em blocos limpos na casca clara. O texto também vive no <noscript> de paginas/como-arrotar.html. */
 const TECNICAS: readonly Tecnica[] = [
   {
     titulo: 'Como arrotar de propósito: engolir ar no seco',
-    intro: 'É o método que mais se repete nos guias, e funciona porque você manda o ar pro lugar certo. Pra não depender da sorte depois do almoço, começa por aqui.',
+    intro: 'O método mais direto pra mandar o ar pro alto do estômago sem depender de refri.',
     passos: [
-      'Senta com a coluna reta. Em pé também vale, mas sentado o ar junta no alto do estômago e sai melhor.',
-      'Solta todo o ar dos pulmões.',
-      'Puxa o ar pela boca e segura um instante.',
-      'Solta, puxa de novo e engole esse ar como se fosse um gole de água, só que de ar.',
-      'Sente o ar parar no alto da garganta, relaxa e deixa subir de boca aberta.',
+      'Senta com a coluna reta.',
+      'Solta o ar dos pulmões, puxa pela boca e engole como se fosse um gole de água.',
+      'Relaxa a garganta e deixa subir de boca aberta.',
     ],
-    erro: 'Puxar o peito pra cima em vez de engolir. O movimento é de engolir, não de inflar.',
-    sinal: 'O ar sobe e a barriga não estufa. No começo sai só um arroto baixinho. Com treino, precisa de menos ar pra sair mais som.',
+    erro: 'Inflar o peito em vez de engolir o ar.',
+    sinal: 'O ar sobe leve sem estufar a barriga.',
   },
   {
     titulo: 'Bebida com gás: o combustível certo',
-    intro: 'Água com gás, refri ou cerveja gelada dão pressão no estômago na hora.',
+    intro: 'Água com gás, refri ou cerveja gelada dão pressão na hora.',
     passos: [
-      'Pega a bebida bem gelada.',
-      'Manda dois ou três goles rápidos. Golinho devagar não resolve.',
-      'Fica cinco segundos de coluna reta, sem se encolher.',
-      'Solta com a garganta aberta.',
+      'Toma dois ou três goles rápidos da bebida gelada.',
+      'Fica cinco segundos de coluna reta e solta com a garganta aberta.',
     ],
-    erro: 'Virar a garrafa inteira de uma vez. Isso não é técnica, é aposta, e a barriga cobra.',
-    sinal: 'Arroto limpo em poucos segundos, sem a barriga pesada.',
+    erro: 'Virar a garrafa inteira de uma vez.',
+    sinal: 'Arroto limpo em segundos, sem barriga pesada.',
     arte: {
       src: '/ilustracoes/como-arrotar-gas-codex.png',
       alt: 'Ilustração estilizada de amigo em postura reta com garrafa de bebida com gás soltando bolhas laranja',
@@ -45,24 +41,20 @@ const TECNICAS: readonly Tecnica[] = [
   },
   {
     titulo: 'Chiclete e bala: o ar que entra sem você ver',
-    intro: 'Mascar chiclete ou chupar bala faz você engolir mais vezes, e junto vai ar. Serve de aquecimento, não de técnica principal.',
+    intro: 'Mascar chiclete faz você engolir mais vezes e acumular ar aos poucos. Bom como aquecimento.',
     passos: [
-      'Masca ou chupa por alguns minutos antes.',
-      'Engole devagar, sem forçar.',
-      'Quando sentir o ar subir, deixa sair.',
+      'Masca por alguns minutos, engole devagar e deixa subir quando sentir o ar.',
     ],
-    sinal: 'Um arroto baixinho que veio quase sozinho.',
+    sinal: 'Um arroto curto que veio quase sozinho.',
   },
   {
     titulo: 'Arroto alto: postura e garganta solta',
-    intro: 'Esse é pra quando você quer que o outro lado da sala escute.',
+    intro: 'Pra fazer a sala inteira escutar.',
     passos: [
-      'Coluna reta e peito aberto.',
-      'Estica o pescoço levemente pra frente.',
-      'Relaxa a garganta. Garganta dura abafa o som.',
-      'Empurra com a barriga e abre a boca.',
+      'Coluna reta, peito aberto e pescoço leve pra frente.',
+      'Relaxa a garganta, empurra com a barriga e abre bem a boca.',
     ],
-    erro: 'Fechar a garganta e tentar compensar na força.',
+    erro: 'Fechar a garganta e forçar na voz.',
     sinal: 'Alguém pergunta “quem foi?”.',
     arte: {
       src: '/ilustracoes/como-arrotar-postura-codex.png',
@@ -71,47 +63,37 @@ const TECNICAS: readonly Tecnica[] = [
   },
   {
     titulo: 'Arroto longo: segurar e dosar o ar',
-    intro: 'Aqui não pode soltar tudo num estouro só. A saída tem que ser aos poucos.',
+    intro: 'Em vez de soltar tudo num estouro só, controla a saída aos poucos.',
     passos: [
-      'Junta bastante ar, do jeito da primeira técnica.',
-      'Mantém a garganta aberta.',
-      'Vai dosando a saída com a barriga, devagar.',
-      'Para antes de ficar sem ar. O som precisa acabar, não engasgar.',
+      'Junta bastante ar, mantém a garganta aberta e dosa a saída com a barriga.',
     ],
-    erro: 'Soltar tudo no começo. Sobra silêncio no resto.',
+    erro: 'Soltar tudo no primeiro segundo.',
     sinal: 'A galera começa a rir antes de você terminar.',
   },
   {
     titulo: 'Arroto explosivo: curto e grosso',
-    intro: 'Sem enrolação. É um RÁ seco e acabou.',
+    intro: 'Sem enrolação: um RÁ seco e acabou.',
     passos: [
-      'Junta o ar na garganta.',
-      'Segura meio segundo.',
-      'Solta tudo de uma pancada só.',
+      'Junta o ar na garganta, segura meio segundo e solta de uma vez.',
     ],
-    sinal: 'Você se assusta junto com o resto da mesa.',
+    sinal: 'Você assusta a mesa inteira.',
   },
   {
     titulo: 'Arroto grave: o trovão de dentro',
-    intro: 'Pra puxar o grave, o fundo da garganta vira caixa de som.',
+    intro: 'O fundo da garganta vira caixa de som.',
     passos: [
-      'Abaixa um pouco o queixo.',
-      'Deixa a boca menos aberta.',
-      'Solta o ar usando o fundo da garganta, sem forçar a voz.',
+      'Abaixa um pouco o queixo, deixa a boca menos aberta e solta usando o fundo da garganta, sem forçar a voz.',
     ],
-    erro: 'Forçar a voz pra fingir grave. Isso machuca a garganta e não adianta.',
-    sinal: 'Alguém olha em volta procurando de onde veio o barulho.',
+    erro: 'Forçar a voz pra fingir grave.',
+    sinal: 'Todo mundo procura de onde veio o trovão.',
   },
   {
     titulo: 'Como arrotar o alfabeto',
-    intro: 'O truque clássico. Exige muito ar e controle, então deixa por último.',
+    intro: 'O clássico que exige fôlego e controle.',
     passos: [
-      'Junta bastante ar, ou manda uns goles de bebida com gás.',
-      'Solta um arroto contínuo, sem cortar.',
-      'Mexe lábios e língua pra formar as letras enquanto o ar sai.',
-      'Começa pelas primeiras letras. O alfabeto inteiro vem com treino.',
+      'Solta um arroto contínuo e mexe lábios e língua pra formar as letras.',
     ],
-    erro: 'Querer o alfabeto inteiro na primeira tentativa. Passar do G já é uma obra.',
+    erro: 'Tentar o alfabeto inteiro de primeira. Passar do G já é vitória.',
     sinal: 'Passou do G sem perder o fôlego.',
   },
 ];
@@ -119,23 +101,23 @@ const TECNICAS: readonly Tecnica[] = [
 const LENDAS: readonly { readonly titulo: string; readonly texto: string }[] = [
   {
     titulo: 'Apertar um ponto na perna e arrotar na hora',
-    texto: 'Lenda. Um vídeo viral promete arrotar e desinchar em segundos tocando uma área da perna. A gente só achou o relato de quem postou, sem teste nenhum. Fica como lenda até alguém provar.',
+    texto: 'Lenda. Vídeo viral sem teste ou comprovação.',
   },
   {
     titulo: 'Sacudir o corpo e arrotar toda vez',
-    texto: 'Lenda. Outro vídeo garante arroto “toda vez” sacudindo o corpo. É relato de uma pessoa, sem evidência. “Toda vez” não existe: corpo não é botão.',
+    texto: 'Lenda. Corpo não é botão.',
   },
   {
     titulo: 'Respirar fundo, engolir o ar e soltar',
-    texto: 'Verdade, com limite. É o método do ar engolido lá em cima, o único dessa lista que se repete nos guias de saúde que a gente leu. Funciona melhor com treino e não é mágica.',
+    texto: 'Verdade. É o método do ar engolido lá em cima e funciona com treino.',
   },
   {
     titulo: 'Beber uma garrafa inteira de refri de uma vez',
-    texto: 'Meia verdade. Entra mais gás, mas entra também barriga estufada e desconforto. Mais ar não quer dizer arroto melhor.',
+    texto: 'Meia verdade. Entra gás, mas também dá estufamento e cólica.',
   },
   {
     titulo: 'O desafio do refrigerante: beber a garrafa sem arrotar',
-    texto: 'Isso é desafio, não técnica. E teve gente que descobriu por causa dele que não consegue arrotar, e um médico explicou que pode ser uma condição de saúde. Se você nunca consegue arrotar e isso incomoda, fala com um médico.',
+    texto: 'É desafio, não técnica. Quem nunca consegue arrotar pode ter uma condição médica e vale falar com um médico.',
   },
 ];
 
@@ -145,8 +127,6 @@ const FONTES: readonly { readonly nome: string; readonly url: string }[] = [
   { nome: 'Healthdirect: arroto', url: 'https://www.healthdirect.gov.au/amp/article/burping' },
   { nome: 'Guts UK: distúrbios do arroto', url: 'https://gutscharity.org.uk/advice-and-information/conditions/belching-disorders/' },
   { nome: 'Cleveland Clinic: arroto', url: 'https://my.clevelandclinic.org/health/symptoms/belching' },
-  { nome: 'Dexerto: o desafio do Sprite no TikTok', url: 'https://dexerto.com/entertainment/what-is-tiktoks-viral-sprite-challenge-1806382' },
-  { nome: 'BroBible: o vídeo do arroto pela perna', url: 'https://brobible.com/culture/article/burp-debloat-acupuncture-legs/' },
 ];
 
 export const ComoArrotar: React.FC = () => (
@@ -163,11 +143,16 @@ export const ComoArrotar: React.FC = () => (
         <h1>Como arrotar</h1>
         <p>
           <strong>Todo mundo arrota. Alguns fazem no comando e com técnica.</strong>{' '}
-          Aqui tem oito técnicas passo a passo, o que é lenda de internet e a hora de parar. Depois testa direto no microfone.
+          Oito técnicas diretas, o que é lenda de internet e a hora de parar. Depois manda o seu no feed.
         </p>
-        <Link className="como-arrotar-hero__cta" to="/">
-          Testar no microfone
-        </Link>
+        <div className="publico-links">
+          <Link className="como-arrotar-hero__cta" to="/?postar=1">
+            Postar / Gravar arroto
+          </Link>
+          <Link className="publico-pilula publico-pilula-clara" to="/">
+            Ir pro feed
+          </Link>
+        </div>
       </div>
       <div className="como-arrotar-hero__arte">
         <img
@@ -182,8 +167,7 @@ export const ComoArrotar: React.FC = () => (
         <span className="como-arrotar-rotulo">Antes de começar</span>
         <div className="como-arrotar-tecnica">
           <h2>Arrotar é pra dar risada, não pra se machucar</h2>
-          <p>Arroto é ar que sobe do estômago ou da garganta. Todas as técnicas daqui jogam com isso: deixar entrar um pouco de ar, esperar ele subir e soltar com controle.</p>
-          <p>Se doer, estufar ou der enjoo, para. Engolir ar demais deixa a barriga inchada e dá cólica. Isso aqui é brincadeira entre amigos, não orientação médica.</p>
+          <p>Se doer, estufar ou der enjoo, para. Isso aqui é brincadeira entre amigos, não orientação médica.</p>
         </div>
       </section>
 
@@ -214,7 +198,7 @@ export const ComoArrotar: React.FC = () => (
         <span className="como-arrotar-rotulo">Clickbait</span>
         <div className="como-arrotar-tecnica">
           <h2>Os truques de clickbait: o que é verdade e o que é lenda</h2>
-          <p>Todo mês aparece um vídeo prometendo arroto na hora, em segundos, garantido. A gente olhou o que circula e separou. Onde não achamos prova, dizemos que não achamos.</p>
+          <p>Separamos o que circula em vídeo viral do que realmente funciona.</p>
           {LENDAS.map((lenda) => (
             <div className="como-arrotar-lenda" key={lenda.titulo}>
               <h3>{lenda.titulo}</h3>
@@ -228,8 +212,7 @@ export const ComoArrotar: React.FC = () => (
         <span className="como-arrotar-rotulo">Saúde</span>
         <div className="como-arrotar-tecnica">
           <h2>Quando parar e falar com um médico</h2>
-          <p>Arrotar de vez em quando é normal. Sem outros sintomas e sem atrapalhar o seu dia, em geral não precisa de médico.</p>
-          <p>Procura atendimento se você arrota bem mais que o normal, se dói, ou se vem junto dor forte e que não passa na barriga, febre, desconforto no peito, diarreia, sensação de estar cheio rápido ou perda de peso sem querer. Dor forte no peito ou sintoma grave, vai direto pra emergência. Isso também não é orientação médica.</p>
+          <p>Procura atendimento se arrotar vier com dor forte, febre, desconforto no peito, diarreia ou perda de peso sem querer. Isso também não é orientação médica.</p>
         </div>
       </section>
 
@@ -237,8 +220,7 @@ export const ComoArrotar: React.FC = () => (
         <span className="como-arrotar-rotulo">Regras de convivência</span>
         <div className="como-arrotar-tecnica">
           <h2>Como perder a vergonha de arrotar em público</h2>
-          <p>Escapou um entre amigos que entram na zoeira? Assume na hora: um “esse veio sincero” já resolve. Vergonha é não assumir uma obra quando ela sai.</p>
-          <p>Num jantar formal, reunião ou perto de quem claramente não curte, segura a onda. E se ainda trava, começa na sua turma: todo mundo que manda bem já teve primeira plateia.</p>
+          <p>Entre amigos que entram na zoeira, assume na hora. Em jantar formal ou reunião, segura a onda.</p>
         </div>
       </section>
 
@@ -246,7 +228,7 @@ export const ComoArrotar: React.FC = () => (
         <span className="como-arrotar-rotulo">Fontes</span>
         <div className="como-arrotar-tecnica">
           <h2>De onde veio esse conteúdo</h2>
-          <p>Resumimos guias de saúde e relatos de vídeos virais. Os links estão aqui pra você conferir.</p>
+          <p>Guias de saúde usados como referência:</p>
           <ul className="como-arrotar-fontes">
             {FONTES.map((fonte) => (
               <li key={fonte.url}><a href={fonte.url} target="_blank" rel="noopener noreferrer">{fonte.nome}</a></li>
@@ -255,11 +237,17 @@ export const ComoArrotar: React.FC = () => (
         </div>
       </section>
 
-      <section className="guia-arena__cta">
-        <h2>Treinou? Testa agora no microfone.</h2>
-        <p>Não precisa baixar app nem criar conta. Abre a Arena direto no navegador, grava seu arroto, ouve o replay e confere a medição experimental na hora.</p>
-        <p>Se a obra merecer plateia, manda pra galera.</p>
-        <Link to="/">Gravar meu arroto</Link>
+      <section className="publico-cta">
+        <h2>Treinou? Manda no feed.</h2>
+        <p>Grava direto no navegador e joga na resenha com a galera.</p>
+        <div className="publico-links">
+          <Link className="publico-pilula publico-pilula-accent publico-pilula-grande" to="/?postar=1">
+            Gravar meu arroto
+          </Link>
+          <Link className="publico-pilula publico-pilula-clara publico-pilula-grande" to="/como-jogar">
+            Como funciona
+          </Link>
+        </div>
       </section>
     </div>
   </LayoutPublico>

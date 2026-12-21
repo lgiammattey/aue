@@ -5,6 +5,7 @@ import type { GravacaoLivreDoForum } from '../../portas/forum';
 import type { ItemComentario, ItemDoFeed } from './tipos';
 import type { AnexoRascunho } from './ModalCompositor';
 import { VideoDaResposta } from './VideoDaResposta';
+import { PlayerAudioComentario } from './PlayerAudioComentario';
 import './PlayerDoArroto.css';
 import { PreviaDeVideoNoCompositor } from './PreviaDeVideoNoCompositor';
 import { useCicloDeGravacaoLivre } from './useCicloDeGravacaoLivre';
@@ -325,7 +326,7 @@ export function ModalComentarios({
 
                     {c.anexo?.tipo === 'audio' && c.anexo.url && (
                       <div className="comment-audio audio-com-nota">
-                        <div className="audio-com-nota__player"><audio aria-label={`Áudio de ${c.autorNome}`} controls src={c.anexo.url} preload="metadata" /></div>
+                        <div className="audio-com-nota__player"><PlayerAudioComentario url={c.anexo.url} duracaoMs={c.anexo.duracaoMs} /></div>
                         {c.notaRetrospectiva !== undefined && <span className="audio-com-nota__nota" role="img" aria-label={`Nota: ${c.notaRetrospectiva} de 100`}>{c.notaRetrospectiva}</span>}
                       </div>
                     )}

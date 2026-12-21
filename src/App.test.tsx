@@ -28,11 +28,14 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
     localStorage.clear();
   });
 
-  it('abre o Início ilustrado para o primeiro visitante e oferece o gravador', async () => {
+  it('abre o Feed da comunidade diretamente na raiz "/" para o visitante', async () => {
     render(<App />);
-    expect(await screen.findByRole('heading', { level: 1, name: /solta o arroto/i })).toBeTruthy();
-    expect(screen.getAllByRole('link', { name: /^arrotar/i }).some((link) => link.getAttribute('href') === '/arena')).toBe(true);
-    expect(screen.getByAltText(/quatro amigos à mesa num churrasco/i)).toBeTruthy();
+    expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: '+ Postar arroto' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Arroto' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'História' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Dúvida' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Zoeira' })).toBeTruthy();
   });
 
   it('endereço que o Auê não conhece mostra a página não encontrada, sem mandar para a home calado', async () => {
@@ -52,12 +55,12 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
     expect(window.location.pathname).toBe('/');
   });
 
-  it('mantém o visitante no Hub na raiz "/" sem forçar outra rota', async () => {
+  it('mantém o visitante no Feed na raiz "/" sem forçar outra rota', async () => {
     localStorage.setItem('aue.visitou', 'true');
     render(<App />);
 
     expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
-    expect(screen.getByRole('heading', { level: 1, name: /solta o arroto/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '+ Postar arroto' })).toBeTruthy();
   });
 
   it('mantém "/feed" na nova casca unificada, sem ressuscitar o feed legado', async () => {
@@ -69,12 +72,12 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
     expect(window.location.pathname).toBe('/feed');
   });
 
-  it('preserva a intenção do link antigo de gravar ao pedir login', async () => {
+  it('preserva a intenção do link antigo de gravar ao abrir o Feed na raiz "/"', async () => {
     window.history.pushState({}, 'Gravar', '/?gravar=1');
     render(<App />);
 
-    await waitFor(() => expect(window.location.pathname).toBe('/login'));
-    expect(new URLSearchParams(window.location.search).get('volta')).toBe('/feed?gravar=1');
+    expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
+    expect(screen.getByRole('dialog')).toBeTruthy();
   });
 
   it('leva a Arena para a apresentação de em breve, sem montar a casca legada do feed', async () => {
@@ -93,13 +96,12 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
     expect(screen.queryByText(/convite pronto/i)).toBeNull();
   });
 
-  it('abre a Resenha em /feed e dá acesso à Arena pela navegação', async () => {
+  it('abre o Feed da comunidade em /feed com a casca clara', async () => {
     FLAGS.arenaV2 = true;
     window.history.pushState({}, 'Feed', '/feed');
     render(<App />);
-    expect(await screen.findByRole('heading', { level: 1, name: 'Resenha' })).toBeTruthy();
-    expect(screen.getAllByRole('link', { name: 'Arrotar' }).some((link) => link.getAttribute('href') === '/arena')).toBe(true);
-    expect(screen.queryByRole('button', { name: 'Gravar agora' })).toBeNull();
+    expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: '+ Postar arroto' })).toBeTruthy();
   });
 
   it('não abre o duelo com a flag desligada', async () => {
@@ -119,21 +121,20 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
     expect(screen.getByText('O link está incompleto ou é inválido. Peça um novo convite.')).toBeTruthy();
   });
 
-  it('com as duas flags mostra Início, guia e atalho para Disputas', async () => {
+  it('com as duas flags abre o Feed da comunidade e guias na barra lateral', async () => {
     FLAGS.arenaV2 = true;
     FLAGS.dueloV2 = true;
     render(<App />);
-    expect(await screen.findByRole('heading', { level: 1, name: /solta o arroto/i })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Ver Disputas' }).getAttribute('href')).toBe('/disputas');
-    expect(await screen.findByRole('heading', { level: 2, name: 'Como arrotar' })).toBeTruthy();
+    expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: 'Como arrotar' }).getAttribute('href')).toBe('/como-arrotar');
   });
 
-  it('com flag opt-in preserva a intenção do link de gravação no Mural "/feed?gravar=1"', async () => {
+  it('com flag opt-in abre o compositor ao acessar "/feed?gravar=1"', async () => {
     FLAGS.arenaV2 = true;
     window.history.pushState({}, 'Gravar', '/feed?gravar=1');
     render(<App />);
-    await waitFor(() => expect(window.location.pathname).toBe('/login'));
-    expect(new URLSearchParams(window.location.search).get('volta')).toBe('/feed?gravar=1');
+    expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
+    expect(screen.getByRole('dialog')).toBeTruthy();
   });
 
   it('abre o desafio X1 diretamente pela rota "/x1/:code" na Arena', async () => {
@@ -160,7 +161,7 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
       const { unmount } = render(<App />);
 
       await waitFor(() => expect(window.location.pathname).toBe('/'));
-      expect(await screen.findByRole('heading', { level: 1, name: /solta o arroto/i })).toBeTruthy();
+      expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
       expect(screen.queryByRole('heading', { level: 1, name: 'Encontre sua comunidade.' })).toBeNull();
       unmount();
     }

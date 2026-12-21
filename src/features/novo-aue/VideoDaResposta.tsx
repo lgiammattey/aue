@@ -1,4 +1,5 @@
 import { detectarLinkDeVideo } from '../../nucleo/midia/embeds';
+import { PlayerVideoExterno } from './PlayerVideoExterno';
 
 interface Props {
   readonly conteudo: string;
@@ -14,13 +15,10 @@ export function VideoDaResposta({ conteudo, urlDoAnexo }: Props) {
   if (!video) return null;
 
   return (
-    <iframe
-      className="reply-video"
-      src={video.embedUrl}
-      title={`Vídeo ${video.tipo === 'youtube' ? 'do YouTube' : 'do TikTok'} na resposta`}
-      loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowFullScreen
+    <PlayerVideoExterno
+      video={video}
+      titulo={`Vídeo ${video.tipo === 'youtube' ? 'do YouTube' : 'do TikTok'} na resposta`}
+      classNameIframe="reply-video"
     />
   );
 }

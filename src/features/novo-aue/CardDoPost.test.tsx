@@ -44,7 +44,7 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     expect(imgAvatar).toBeTruthy();
     expect(imgAvatar.getAttribute('src')).toBe('https://cdn.test/avatar-mestre.jpg');
     expect(screen.getByText('Mestre do Eco')).toBeTruthy();
-    expect(screen.getByText('@mestre_eco')).toBeTruthy();
+    expect(screen.getAllByText('@mestre_eco').length).toBeGreaterThan(0);
     const metadadosDoAutor = document.querySelector('.post-meta-details');
     expect(metadadosDoAutor?.querySelector('.post-meta-handle')?.textContent).toBe('@mestre_eco');
     expect(metadadosDoAutor?.querySelector('time')).toBeTruthy();
@@ -208,25 +208,25 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
   });
 
   it('botão sem ação fica desabilitado e explica, em vez de não fazer nada', () => {
-    mostrar({ aoCurtir: undefined, aoReagir: undefined, aoAlternarSalvar: undefined, salvo: false });
-    for (const nome of ['Curtir', '👎', '🖕', '🤙', '🤘', '🍺', '🥤', 'Salvar']) {
+    mostrar({ aoCurtir: undefined, aoAlternarSalvar: undefined, salvo: false });
+    for (const nome of ['Curtir', 'Salvar']) {
       const botao = screen.getByRole('button', { name: nome });
       expect(botao.hasAttribute('disabled'), nome).toBe(true);
-      expect(botao.getAttribute('title'), nome).toMatch(/não está disponível/);
+      expect(botao.getAttribute('title'), nome).toMatch(/não está disponível|indisponível/i);
     }
   });
 
-  it('organiza reações competitivas e ações da jogada nas 2 faixas da ficha', () => {
-    mostrar({ salvo: false, aoCurtir: vi.fn(), aoReagir: vi.fn(), aoAlternarSalvar: vi.fn() });
-    const reacoesBar = screen.getByRole('group', { name: 'Reações competitivas' });
+  it('organiza curtida simples, comentários, tag e autor no rodapé limpo do card', () => {
+    mostrar({ salvo: false, aoCurtir: vi.fn(), aoAlternarSalvar: vi.fn() });
     const toolbar = screen.getByRole('toolbar', { name: 'Ações do post' });
 
-    for (const nome of [/7 comentários/i, 'Curtir', '👎', '🖕', '🤙', '🤘', '🍺', '🥤', 'Salvar', 'Compartilhar']) {
+    for (const nome of ['Curtir', /7 comentários/i, 'Salvar', 'Compartilhar']) {
       expect(screen.getByRole('button', { name: nome })).toBeTruthy();
     }
 
-    expect(reacoesBar.querySelectorAll('button')).toHaveLength(7);
-    expect(toolbar.querySelectorAll('button')).toHaveLength(3);
+    expect(toolbar.querySelector('.post-tag-pill')?.textContent).toBe('Zoeira');
+    expect(toolbar.querySelector('.post-footer-author')).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Reações competitivas' })).toBeNull();
   });
 
   it('exibe botão Desafiar quando aoDesafiar é informado e dispara ao clicar', () => {
@@ -239,32 +239,20 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
 
   it('mostra contagens e marca o que a conta já fez; os cliques chegam aos handlers', () => {
     const aoCurtir = vi.fn();
-    const aoReagir = vi.fn();
     const aoAlternarSalvar = vi.fn();
     mostrar({
-      reacoes: { like: 3, dislike: 2, dedo: 0, hangloose: 1, rock: 4, cerveja: 5, refrigerante: 0, fogo: 0, nojo: 0, trofeu: 0 },
-      minhas: ['like', 'dislike', 'rock'],
+      reacoes: { like: 3, fogo: 0, nojo: 0, trofeu: 0 },
+      minhas: ['like'],
       salvo: true,
       aoCurtir,
-      aoReagir,
       aoAlternarSalvar,
     });
     expect(screen.getByRole('button', { name: 'Curtir' }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: '👎' }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: '🖕' }).getAttribute('aria-pressed')).toBe('false');
-    expect(screen.getByRole('button', { name: '👎' }).textContent).toContain('2');
-    expect(screen.getByRole('button', { name: '🤙' }).textContent).toContain('1');
-    expect(screen.getByRole('button', { name: '🤘' }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: '🤘' }).textContent).toContain('4');
-    expect(screen.getByRole('button', { name: '🍺' }).textContent).toContain('5');
+    expect(screen.getByRole('button', { name: 'Curtir' }).textContent).toContain('3');
     expect(screen.getByRole('button', { name: 'Salvo' }).getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(screen.getByRole('button', { name: 'Curtir' }));
-    fireEvent.click(screen.getByRole('button', { name: '🖕' }));
-    fireEvent.click(screen.getByRole('button', { name: '🥤' }));
     fireEvent.click(screen.getByRole('button', { name: 'Salvo' }));
     expect(aoCurtir).toHaveBeenCalledOnce();
-    expect(aoReagir).toHaveBeenNthCalledWith(1, 'dedo');
-    expect(aoReagir).toHaveBeenNthCalledWith(2, 'refrigerante');
     expect(aoAlternarSalvar).toHaveBeenCalledOnce();
   });
 
@@ -296,8 +284,10 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
       );
     const iframe = () => document.querySelector('iframe.post-video');
 
-    it('tópico espelhado do acervo (link no texto, sem anexo) ganha o player', () => {
+    it('tópico espelhado do acervo (link no texto, sem anexo) ganha o player clicável', () => {
       renderizar({ ...postExemplo, corpo: 'Concurso de Rap em Arrotos.\nhttps://youtu.be/nXazacLACYw' });
+      expect(iframe()).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: /Reproduzir/i }));
       expect(iframe()?.getAttribute('src')).toContain('youtube-nocookie.com/embed/nXazacLACYw');
     });
 
@@ -307,6 +297,7 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
         corpo: 'veja https://youtu.be/aaaaaaaaaaa',
         anexo: { tipo: 'videoExterno', url: 'https://www.youtube.com/watch?v=bbbbbbbbbbb' },
       });
+      fireEvent.click(screen.getByRole('button', { name: /Reproduzir/i }));
       expect(iframe()?.getAttribute('src')).toContain('/embed/bbbbbbbbbbb');
     });
 

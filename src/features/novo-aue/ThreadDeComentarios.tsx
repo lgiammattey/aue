@@ -15,6 +15,7 @@ import { detectarLinkDeVideo } from '../../nucleo/midia/embeds';
 import { LIMITE_RESPOSTA as LIMITE_RESPOSTA_FORUM } from '../../nucleo/comunidade/limites';
 import { CardDoPost } from './CardDoPost';
 import { VideoDaResposta } from './VideoDaResposta';
+import { PlayerAudioComentario } from './PlayerAudioComentario';
 import './PlayerDoArroto.css';
 import { useCicloDeGravacaoLivre } from './useCicloDeGravacaoLivre';
 
@@ -593,7 +594,7 @@ export const ThreadDeComentarios = memo(function ThreadDeComentarios({
 
                   {c.anexo?.tipo === 'audio' && c.anexo.url && (
                     <div className="comment-audio audio-com-nota">
-                      <div className="audio-com-nota__player"><audio aria-label={`Áudio de ${c.autorNome}`} controls src={c.anexo.url} preload="metadata" /></div>
+                      <div className="audio-com-nota__player"><PlayerAudioComentario url={c.anexo.url} duracaoMs={c.anexo.duracaoMs} /></div>
                       {c.notaRetrospectiva !== undefined && <span className="audio-com-nota__nota" role="img" aria-label={`Nota: ${c.notaRetrospectiva} de 100`}>{c.notaRetrospectiva}</span>}
                     </div>
                   )}

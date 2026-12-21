@@ -67,6 +67,7 @@ export function CascaInformativaOpenDesign({ children, titulo }: { readonly chil
           estaAutenticado={autenticado}
           meuPerfil={meuPerfil}
           aoBuscar={setBusca}
+          mostrarFaixaRapida={false}
           aoAbrirCompositor={() => navigate('/?postar=1')}
           aoEntrar={() => navigate('/login?modo=entrar')}
           aoSair={() => void sair()}

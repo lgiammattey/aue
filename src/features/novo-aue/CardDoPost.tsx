@@ -10,6 +10,7 @@ import type { EngajamentoDoPost, ItemComentario, ItemDoFeed, ReacaoDeAtitude } f
 import type { AnexoRascunho } from './ModalCompositor';
 import type { GravacaoLivreDoForum } from '../../portas/forum';
 import { PlayerDoArroto } from './PlayerDoArroto';
+import { PlayerVideoExterno } from './PlayerVideoExterno';
 import { detectarLinkDeVideo } from '../../nucleo/midia/embeds';
 import './CardDoPost.css';
 
@@ -277,16 +278,7 @@ export const CardDoPost = memo(function CardDoPost({
         )}
 
         {video && (
-          <div className="post-media-video">
-            <iframe
-              className="post-video"
-              src={video.embedUrl}
-              title={`Vídeo do post ${post.titulo}`}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
+          <PlayerVideoExterno video={video} titulo={`Vídeo do post ${post.titulo}`} />
         )}
 
         <footer className="post-footer-ficha" aria-label="Interações da jogada">
@@ -323,14 +315,6 @@ export const CardDoPost = memo(function CardDoPost({
             </button>
 
             <span className="post-tag-pill">{tagDoPost}</span>
-
-            {post.autorHandle ? (
-              <Link to={`/u/${post.autorHandle}`} className="post-footer-author">
-                @{post.autorHandle}
-              </Link>
-            ) : (
-              <span className="post-footer-author">{post.autorNome}</span>
-            )}
 
             {salvo !== undefined && (
               <button

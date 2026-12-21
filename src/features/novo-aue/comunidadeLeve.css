@@ -348,10 +348,18 @@ body {
 }
 
 .card-do-post .post-avatar-img,
-.card-do-post .post-avatar-fallback {
+.card-do-post .post-avatar-fallback,
+.od-profile__avatar,
+.conversation-preview__avatar,
+.conversation-preview__avatar img {
   width: 40px;
   height: 40px;
-  border-radius: 999px;
+  border-radius: 999px !important;
+}
+
+.card-do-post--thread .post-avatar-col::after,
+.app--perfil-arena .card-do-post--perfil .post-avatar-col::after {
+  display: none !important;
 }
 
 .card-do-post .post-avatar-fallback {
@@ -500,6 +508,67 @@ body {
 .comments-submit-btn {
   background: #FF5500;
   color: #FFFFFF;
+}
+
+.comments-submit-btn:disabled {
+  background: #E5E7EB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.modal-comentarios-overlay {
+  z-index: 120;
+}
+
+/* ==================== PLAYER VIDEO EXTERNO (THUMB CLICAVEL) ==================== */
+.post-media-video {
+  isolation: isolate;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-top: 8px;
+  background: #111827;
+}
+
+.post-video-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #111827;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.post-video-thumb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-video-play-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.85);
+  color: #FFFFFF;
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid #FFFFFF;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.post-video-thumb-btn:hover .post-video-play-badge {
+  background: #FF5500;
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
 /* ==================== PÁGINAS PÚBLICAS NA CASCA CLARA ==================== */
@@ -687,6 +756,25 @@ body {
   font-size: 24px;
   font-weight: 800;
   color: #111827;
+}
+
+.od-profile__bio {
+  color: #374151;
+}
+
+.od-profile__dashboard {
+  min-height: 88px;
+}
+
+.od-profile__score,
+.od-profile__best-score,
+.od-profile__stat-value {
+  color: #C2410C !important;
+}
+
+.od-informativo .como-arrotar-hero__cta {
+  background: #FF5500;
+  color: #FFFFFF !important;
 }
 
 .od-informativo .publico-secao {

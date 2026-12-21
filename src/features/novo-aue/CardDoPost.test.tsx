@@ -225,7 +225,7 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     }
 
     expect(toolbar.querySelector('.post-tag-pill')?.textContent).toBe('Zoeira');
-    expect(toolbar.querySelector('.post-footer-author')?.textContent).toBe('@mestre_eco');
+    expect(toolbar.querySelector('.post-footer-author')).toBeNull();
     expect(screen.queryByRole('group', { name: 'Reações competitivas' })).toBeNull();
   });
 
@@ -284,8 +284,10 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
       );
     const iframe = () => document.querySelector('iframe.post-video');
 
-    it('tópico espelhado do acervo (link no texto, sem anexo) ganha o player', () => {
+    it('tópico espelhado do acervo (link no texto, sem anexo) ganha o player clicável', () => {
       renderizar({ ...postExemplo, corpo: 'Concurso de Rap em Arrotos.\nhttps://youtu.be/nXazacLACYw' });
+      expect(iframe()).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: /Reproduzir/i }));
       expect(iframe()?.getAttribute('src')).toContain('youtube-nocookie.com/embed/nXazacLACYw');
     });
 
@@ -295,6 +297,7 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
         corpo: 'veja https://youtu.be/aaaaaaaaaaa',
         anexo: { tipo: 'videoExterno', url: 'https://www.youtube.com/watch?v=bbbbbbbbbbb' },
       });
+      fireEvent.click(screen.getByRole('button', { name: /Reproduzir/i }));
       expect(iframe()?.getAttribute('src')).toContain('/embed/bbbbbbbbbbb');
     });
 

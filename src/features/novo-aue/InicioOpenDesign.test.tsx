@@ -242,7 +242,8 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     const conversa = screen.getByLabelText('Conversa: 12 respostas');
     expect(conversa.textContent).toContain('Pedro Som');
     expect(conversa.textContent).not.toContain('@pedro_som');
-    expect(screen.getByTitle('Vídeo do YouTube na resposta').getAttribute('src')).toBe(
+    fireEvent.click(screen.getByRole('button', { name: /Reproduzir Vídeo do YouTube na resposta/i }));
+    expect(screen.getByTitle('Vídeo do YouTube na resposta').getAttribute('src')).toContain(
       'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&playsinline=1',
     );
 

@@ -19,6 +19,7 @@ interface Props {
   readonly notificacoesDeMencao?: readonly NotificacaoDeMencao[];
   readonly aoAbrirNotificacoes?: () => void;
   readonly mostrarBusca?: boolean;
+  readonly mostrarFaixaRapida?: boolean;
 }
 
 /** Topo unificado da área principal (Desktop: título + busca + postar; Mobile: marca + menu/gaveta + postar + faixa rápida). */
@@ -34,6 +35,7 @@ export const BarraSuperior = memo(function BarraSuperior({
   aoEntrar,
   aoSair,
   mostrarBusca = true,
+  mostrarFaixaRapida = true,
 }: Props) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -134,30 +136,32 @@ export const BarraSuperior = memo(function BarraSuperior({
         </div>
       </header>
 
-      {/* Mobile: faixa rápida (Início, Em alta, Arrotos) */}
-      <nav className="topbar-quick-strip" aria-label="Navegação rápida">
-        <button
-          type="button"
-          className={`topbar-quick-pill${(caminho === '/' || caminho === '/feed') && modoFeed === 'inicio' ? ' is-active' : ''}`}
-          onClick={() => selecionarModo('inicio')}
-        >
-          Início
-        </button>
-        <button
-          type="button"
-          className={`topbar-quick-pill${(caminho === '/' || caminho === '/feed') && modoFeed === 'alta' ? ' is-active' : ''}`}
-          onClick={() => selecionarModo('alta')}
-        >
-          Em alta
-        </button>
-        <button
-          type="button"
-          className={`topbar-quick-pill${(caminho === '/' || caminho === '/feed') && modoFeed === 'arrotos' ? ' is-active' : ''}`}
-          onClick={() => selecionarModo('arrotos')}
-        >
-          Arrotos
-        </button>
-      </nav>
+      {/* Mobile: faixa rápida (Início, Em alta, Arrotos) apenas nas rotas de feed */}
+      {mostrarFaixaRapida && (caminho === '/' || caminho === '/feed') && (
+        <nav className="topbar-quick-strip" aria-label="Navegação rápida">
+          <button
+            type="button"
+            className={`topbar-quick-pill${modoFeed === 'inicio' ? ' is-active' : ''}`}
+            onClick={() => selecionarModo('inicio')}
+          >
+            Início
+          </button>
+          <button
+            type="button"
+            className={`topbar-quick-pill${modoFeed === 'alta' ? ' is-active' : ''}`}
+            onClick={() => selecionarModo('alta')}
+          >
+            Em alta
+          </button>
+          <button
+            type="button"
+            className={`topbar-quick-pill${modoFeed === 'arrotos' ? ' is-active' : ''}`}
+            onClick={() => selecionarModo('arrotos')}
+          >
+            Arrotos
+          </button>
+        </nav>
+      )}
 
       {/* Mobile: gaveta com FEED / GUIAS / CONTA */}
       {menuAberto && (
@@ -167,6 +171,17 @@ export const BarraSuperior = memo(function BarraSuperior({
             aria-label="Menu mobile"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="topbar-drawer-head">
+              <span className="topbar-drawer-brand">Auê!</span>
+              <button
+                type="button"
+                className="topbar-drawer-close"
+                aria-label="Fechar menu"
+                onClick={() => setMenuAberto(false)}
+              >
+                ×
+              </button>
+            </div>
             <div className="topbar-drawer-section">
               <p className="topbar-drawer-title">CONTA</p>
               {estaAutenticado ? (
@@ -249,6 +264,11 @@ export const BarraSuperior = memo(function BarraSuperior({
               <Link to="/como-jogar" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>
                 Como funciona
               </Link>
+            </div>
+
+            <div className="topbar-drawer-footer">
+              <Link to="/privacidade" onClick={() => setMenuAberto(false)}>Privacidade</Link>
+              <Link to="/termos" onClick={() => setMenuAberto(false)}>Termos</Link>
             </div>
           </nav>
         </div>

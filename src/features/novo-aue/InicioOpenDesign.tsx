@@ -2287,7 +2287,7 @@ export function InicioOpenDesign({
             viewAtual === 'auth'
               ? (painelAuth === 'signup' ? 'Criar conta' : painelAuth === 'recover' ? 'Recuperar senha' : 'Entrar')
               : viewAtual === 'perfil'
-                ? 'Meu perfil'
+                ? (donoDoPerfil ? 'Meu perfil' : (perfilExibido?.handle ? `@${perfilExibido.handle}` : (handleParam ? `@${handleParam}` : (perfilExibido?.apelido ?? 'Perfil'))))
                 : viewAtual === 'seguindo'
                   ? 'Seguindo'
                   : modoFeed === 'alta'
@@ -2297,6 +2297,7 @@ export function InicioOpenDesign({
                       : 'Início'
           }
           modoFeed={modoFeed}
+          mostrarFaixaRapida={viewAtual === 'feed'}
           estaAutenticado={estaAutenticado}
           meuPerfil={meuPerfil}
           aoBuscar={setBusca}
@@ -2475,7 +2476,7 @@ export function InicioOpenDesign({
                   </div>
                 );
               })}
-              {estadoFeed === 'pronto' && (temMaisFeed || erroMaisFeed) && <div className="feed-mais" ref={fimDoFeed}>
+              {estadoFeed === 'pronto' && itensDoFeedFiltrados.length > 0 && (temMaisFeed || erroMaisFeed) && <div className="feed-mais" ref={fimDoFeed}>
                 {erroMaisFeed && <p role="alert">Não foi possível carregar mais publicações.</p>}
                 <button type="button" onClick={() => carregarMaisFeed.current()} disabled={carregandoMaisFeed}>
                   {carregandoMaisFeed ? 'Carregando…' : erroMaisFeed ? 'Tentar novamente' : 'Carregar mais'}
@@ -3039,9 +3040,10 @@ export function InicioOpenDesign({
                         </button>
                       )}
                     </div>
-                    {estadoPublicacoesPessoais === 'carregando' && <p className="od-profile__muted">Carregando posts do perfil…</p>}
+                    {(estadoPublicacoesPessoais === 'carregando' || estadoTopicosDoPerfil === 'carregando') && postsDoPerfil.length === 0 && (
+                      <p className="od-profile__muted">Carregando posts…</p>
+                    )}
                     {estadoPublicacoesPessoais === 'erro' && <p className="od-profile__error" role="alert">Não deu para carregar os posts do perfil agora.</p>}
-                    {estadoTopicosDoPerfil === 'carregando' && <p className="od-profile__muted">Carregando posts…</p>}
                     {estadoTopicosDoPerfil === 'erro' && <p className="od-profile__error" role="alert">Não deu para carregar os posts agora.</p>}
                     {postsDoPerfil.map((post, indice) => (
                       <div key={post.id}>

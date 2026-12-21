@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { ItemComentario, ItemDoFeed } from './tipos';
 import { VideoDaResposta } from './VideoDaResposta';
+import { PlayerAudioComentario } from './PlayerAudioComentario';
 import './PlayerDoArroto.css';
 
 interface Props {
@@ -82,7 +83,7 @@ export function PreviaDaConversa({
                 <p>{comentario.conteudo}</p>
                 {comentario.anexo?.tipo === 'audio' && comentario.anexo.url && (
                   <div className="comment-audio conversation-preview__audio audio-com-nota">
-                    <div className="audio-com-nota__player"><audio aria-label={`Áudio de ${comentario.autorNome}`} controls src={comentario.anexo.url} preload="metadata" /></div>
+                    <div className="audio-com-nota__player"><PlayerAudioComentario url={comentario.anexo.url} duracaoMs={comentario.anexo.duracaoMs} /></div>
                     {comentario.notaRetrospectiva !== undefined && <span className="audio-com-nota__nota" role="img" aria-label={`Nota: ${comentario.notaRetrospectiva} de 100`}>{comentario.notaRetrospectiva}</span>}
                   </div>
                 )}

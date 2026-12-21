@@ -5,7 +5,7 @@
 header.topbar {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 40;
   width: 100%;
   box-sizing: border-box;
   display: flex;
@@ -119,7 +119,7 @@ header.topbar {
 .topbar-drawer-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 100;
   background: rgba(17, 24, 39, 0.45);
   display: flex;
 }
@@ -129,12 +129,62 @@ header.topbar {
   height: 100%;
   background: #FFFFFF;
   border-right: 1px solid #E5E7EB;
-  padding: 20px 16px;
+  padding: 16px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   box-sizing: border-box;
+}
+
+.topbar-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.topbar-drawer-brand {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 26px;
+  line-height: 1;
+  color: #FF5500;
+}
+
+.topbar-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #111827;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.topbar-drawer-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #E5E7EB;
+  display: flex;
+  gap: 16px;
+}
+
+.topbar-drawer-footer a {
+  color: #4B5563;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topbar-drawer-footer a:hover {
+  color: #111827;
+  text-decoration: underline;
 }
 
 .topbar-drawer-section {

@@ -2397,10 +2397,17 @@ export function InicioOpenDesign({
           <>
             {/* ==================== VIEW: FEED UNIFICADO ==================== */}
             {viewAtual === 'feed' && (
-          <section aria-label="Feed principal">
+          <section className="feed-comunidade" aria-label="Feed principal">
             {slotArena}
 
             <div className="mural-controles">
+              <label className="feed-filter-mobile">
+                Categoria
+                <select value={tagAtiva} onChange={(evento) => setTagAtiva(evento.target.value as 'Todas' | TagDoFeed)} aria-label="Filtrar publicações por categoria">
+                  <option value="Todas">Tudo</option>
+                  {TAGS_DO_FEED.map((tag) => <option key={tag} value={tag}>{tag}</option>)}
+                </select>
+              </label>
               <div className="feed-filters" role="group" aria-label="Filtrar publicações por categoria">
                 <button type="button" className="feed-filter" aria-pressed={tagAtiva === 'Todas'} onClick={() => setTagAtiva('Todas')}>Tudo</button>
                 {TAGS_DO_FEED.map((tag) => (
@@ -2446,7 +2453,7 @@ export function InicioOpenDesign({
               )}
               {itensDoFeedFiltrados.map((post, indice) => {
                 return (
-                  <div key={post.id}>
+                  <div key={post.id} className="feed-conversation">
                     <CardDoPost
                       compacto={experienciaM05}
                       post={post}

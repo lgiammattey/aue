@@ -224,15 +224,17 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
       expect(screen.getByRole('button', { name: nome })).toBeTruthy();
     }
 
-    expect(toolbar.querySelector('.post-tag-pill')?.textContent).toBe('Zoeira');
+    expect(screen.getByText('Zoeira').classList.contains('post-category')).toBe(true);
     expect(toolbar.querySelector('.post-footer-author')).toBeNull();
     expect(screen.queryByRole('group', { name: 'Reações competitivas' })).toBeNull();
   });
 
-  it('exibe botão Desafiar quando aoDesafiar é informado e dispara ao clicar', () => {
+  it('oferece Desafiar no menu sem competir com Comentar', () => {
     const aoDesafiar = vi.fn();
     mostrar({ aoDesafiar });
-    const botao = screen.getByRole('button', { name: 'Desafiar @mestre_eco' });
+    fireEvent.click(screen.getByRole('button', { name: 'Mais ações' }));
+    const botao = screen.getByRole('menuitem', { name: 'Desafiar @mestre_eco' });
+    expect(screen.queryByRole('button', { name: 'Puxar X1' })).toBeNull();
     fireEvent.click(botao);
     expect(aoDesafiar).toHaveBeenCalledOnce();
   });

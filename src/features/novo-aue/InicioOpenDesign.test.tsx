@@ -163,7 +163,7 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     expect(screen.getByRole('button', { name: 'História' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Dúvida' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Zoeira' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '+ Postar arroto' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Criar post' })).toBeTruthy();
 
     // Feed com tópico real carregado da porta
     expect(await screen.findByText('Arroto que quebrou a taça da sala')).toBeTruthy();
@@ -500,7 +500,7 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Curtir' }));
     await waitFor(() => expect(alternarReacaoDoTopico).toHaveBeenCalledWith('post-original', 'like'));
 
-    fireEvent.click(screen.getByRole('button', { name: '2 comentários' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Comentar, 2 comentários' }));
     expect(await screen.findByRole('dialog', { name: 'Resenha na roda' })).toBeTruthy();
     expect(await screen.findByText('Eu vi esse copo pular.')).toBeTruthy();
     expect(listarRespostasDoTopico).toHaveBeenCalledWith('post-original');
@@ -833,7 +833,7 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
       </MemoryRouter>,
     );
 
-    const btnPostar = screen.getByRole('button', { name: '+ Postar arroto' });
+    const btnPostar = screen.getByRole('button', { name: 'Criar post' });
     fireEvent.click(btnPostar);
 
     expect(screen.getByRole('dialog', { name: 'Novo post' })).toBeTruthy();
@@ -1301,7 +1301,8 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
       </MemoryRouter>,
     );
 
-    const botaoDesafiar = await screen.findByRole('button', { name: 'Desafiar @ze_do_eco' });
+    fireEvent.click((await screen.findAllByRole('button', { name: 'Mais ações' }))[0]);
+    const botaoDesafiar = await screen.findByRole('menuitem', { name: 'Desafiar @ze_do_eco' });
     fireEvent.click(botaoDesafiar);
 
     expect(await screen.findByRole('heading', { level: 2, name: 'Desafiar @ze_do_eco' })).toBeTruthy();

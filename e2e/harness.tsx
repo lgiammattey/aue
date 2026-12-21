@@ -9,6 +9,7 @@ import { ThreadDeComentarios } from '../src/features/novo-aue/ThreadDeComentario
 import { PautaAbertaDaComunidade } from '../src/features/novo-aue/PautaDaComunidade';
 import { TelaAdministracao } from '../src/features/administracao/TelaAdministracao';
 import { HarnessPerfilResumo } from './HarnessPerfilResumo';
+import { FeedComunidadeFixture } from './FeedComunidadeFixture';
 import { criarControleDeDialogoWeb } from '../src/plataforma/web/controleDeDialogo';
 import { criarGravacaoLivreDoForum } from '../src/plataforma/web/gravacaoLivreDoForum';
 import type { ItemDoFeed } from '../src/features/novo-aue/tipos';
@@ -117,5 +118,5 @@ function HarnessAdministracao() {
 
 const parametrosDoHarness = new URLSearchParams(window.location.search);
 createRoot(document.getElementById('root')!).render(
-  parametrosDoHarness.has('perfil-resumo') ? <HarnessPerfilResumo /> : parametrosDoHarness.has('nota-retrospectiva') ? <BrowserRouter><div className="app app--mural"><main><section aria-label="Feed principal"><div className="mural-hero"><h1>Mural.</h1><p>Prévia local com nota de exemplo.</p></div><div className="feed"><CardDoPost post={{ ...postComTituloAutoral, tipo: 'topico', corpo: 'Um arroto publicado antes da Arena.', nota: 73, notaRetrospectiva: true, temAudio: true, anexo: undefined }} audioTocando={false} tempoAtualDoAudio={0} duracaoDoAudio={null} /></div></section></main></div></BrowserRouter> : parametrosDoHarness.has('microfone') ? <HarnessMicrofoneCompositor /> : parametrosDoHarness.has('admin') ? <HarnessAdministracao /> : parametrosDoHarness.has('pauta') ? <HarnessPauta /> : parametrosDoHarness.has('quebras') ? <HarnessQuebras /> : <Harness />,
+  parametrosDoHarness.has('feed-comunidade') ? <BrowserRouter><FeedComunidadeFixture /></BrowserRouter> : parametrosDoHarness.has('perfil-resumo') ? <HarnessPerfilResumo /> : parametrosDoHarness.has('nota-retrospectiva') ? <BrowserRouter><div className="app app--mural"><main><section aria-label="Feed principal"><div className="mural-hero"><h1>Mural.</h1><p>Prévia local com nota de exemplo.</p></div><div className="feed"><CardDoPost post={{ ...postComTituloAutoral, tipo: 'topico', corpo: 'Um arroto publicado antes da Arena.', nota: 73, notaRetrospectiva: true, temAudio: true, anexo: undefined }} audioTocando={false} tempoAtualDoAudio={0} duracaoDoAudio={null} /></div></section></main></div></BrowserRouter> : parametrosDoHarness.has('microfone') ? <HarnessMicrofoneCompositor /> : parametrosDoHarness.has('admin') ? <HarnessAdministracao /> : parametrosDoHarness.has('pauta') ? <HarnessPauta /> : parametrosDoHarness.has('quebras') ? <HarnessQuebras /> : <Harness />,
 );

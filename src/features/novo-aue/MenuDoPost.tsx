@@ -1,21 +1,23 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { espacoEmVolta } from '../../plataforma/web/espacoDoElemento';
 
-/** Altura do menu (dois itens de 44px mais respiro) e o que a barra de cima e a de baixo cobrem. */
-const ALTURA_DO_MENU = 108;
+/** Altura do menu (até três itens de 44px mais respiro) e o que as barras cobrem. */
+const ALTURA_DO_MENU = 160;
 const RESERVA_DA_BARRA_DE_CIMA = 64;
 const RESERVA_DA_BARRA_DE_BAIXO = 112;
 
 interface Props {
   readonly aoDenunciar?: () => void;
   readonly aoApagar?: () => void;
+  readonly aoDesafiar?: () => void;
+  readonly alvoDesafio?: string;
 }
 
 /**
- * "⋯" do post: Apagar (só do autor) e Denunciar (de quem não é o autor). Sem ação, não aparece.
+ * "⋯" do post: Apagar, Denunciar e, quando disponível, Desafiar autor. Sem ação, não aparece.
  * Vive no canto de cima do card. Abre para baixo; perto da barra inferior abre para cima.
  */
-export function MenuDoPost({ aoDenunciar, aoApagar }: Props) {
+export function MenuDoPost({ aoDenunciar, aoApagar, aoDesafiar, alvoDesafio }: Props) {
   const [aberto, setAberto] = useState(false);
   const raiz = useRef<HTMLDivElement>(null);
   const botao = useRef<HTMLButtonElement>(null);
@@ -41,7 +43,7 @@ export function MenuDoPost({ aoDenunciar, aoApagar }: Props) {
     };
   }, [aberto]);
 
-  if (!aoDenunciar && !aoApagar) return null;
+  if (!aoDenunciar && !aoApagar && !aoDesafiar) return null;
 
   const escolher = (acao: () => void) => {
     setAberto(false);
@@ -96,6 +98,11 @@ export function MenuDoPost({ aoDenunciar, aoApagar }: Props) {
           {aoDenunciar && (
             <button type="button" role="menuitem" className="action-btn" style={{ width: '100%', justifyContent: 'flex-start', minHeight: 44 }} onClick={() => escolher(aoDenunciar)}>
               Denunciar
+            </button>
+          )}
+          {aoDesafiar && (
+            <button type="button" role="menuitem" aria-label={alvoDesafio ? `Desafiar @${alvoDesafio}` : 'Desafiar autor'} className="action-btn" style={{ width: '100%', justifyContent: 'flex-start', minHeight: 44 }} onClick={() => escolher(aoDesafiar)}>
+              Desafiar autor
             </button>
           )}
         </div>

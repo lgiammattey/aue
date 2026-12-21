@@ -67,7 +67,7 @@ export function PreviaDaConversa({
           const perfil = comentario.autorHandle ? `/u/${comentario.autorHandle}` : null;
 
           return (
-            <article className="conversation-preview__reply" key={comentario.id}>
+            <article className="conversation-preview__reply" data-nivel={comentario.nivel ?? 0} key={comentario.id} style={{ marginLeft: `${Math.min(Math.max(comentario.nivel ?? 0, 0), 2) * 18}px` }}>
               {perfil ? (
                 <Link className="conversation-preview__avatar" to={perfil} aria-label={`Abrir perfil de ${comentario.autorNome}`}>
                   {comentario.autorAvatarUrl ? <img src={comentario.autorAvatarUrl} alt="" /> : inicial}
@@ -84,7 +84,7 @@ export function PreviaDaConversa({
                 {comentario.anexo?.tipo === 'audio' && comentario.anexo.url && (
                   <div className="comment-audio conversation-preview__audio audio-com-nota">
                     <div className="audio-com-nota__player"><PlayerAudioComentario url={comentario.anexo.url} duracaoMs={comentario.anexo.duracaoMs} /></div>
-                    {comentario.notaRetrospectiva !== undefined && <span className="audio-com-nota__nota" role="img" aria-label={`Nota: ${comentario.notaRetrospectiva} de 100`}>{comentario.notaRetrospectiva}</span>}
+                    {comentario.notaRetrospectiva !== undefined && <span className="audio-com-nota__nota" role="img" aria-label={`Nota: ${comentario.notaRetrospectiva} de 100`}><small aria-hidden="true">Nota</small>{comentario.notaRetrospectiva}</span>}
                   </div>
                 )}
                 <VideoDaResposta

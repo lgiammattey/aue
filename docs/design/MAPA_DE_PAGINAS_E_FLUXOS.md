@@ -60,8 +60,8 @@ O repositório passou pela evolução para a arquitetura **Auê 3.0 (OpenDesign)
 
 | Rota URL | Componente Renderizado | Status / Papel | Descrição e Comportamento |
 |---|---|---|---|
-| `/` | `InicioOpenDesign` | **CANÔNICO ATIVO** | Entrada da rede social (3 colunas desktop, webapp mobile). Mostra conversas em comunidades, busca e Rodas para explorar. |
-| `/feed` | `EntradaInicial` → `InicioOpenDesign` | **ALIAS ATIVO** | Link antigo que usa a mesma entrada social canônica da raiz. |
+| `/` | `InicioOpenDesign` | **CANÔNICO ATIVO** | Entrada comunitária (3 colunas desktop, webapp mobile). Feed e conversas conduzem a home; busca, criação e Arena permanecem acessíveis. |
+| `/feed` | `EntradaInicial` → `InicioOpenDesign` | **ALIAS ATIVO** | Link antigo que usa a mesma entrada comunitária canônica da raiz. |
 | `/em-alta` | redireciona para `/` | **ALIAS** | Atalho antigo; cai na home. |
 | `/seguindo` | `InicioOpenDesign` (`view="seguindo"`) | **CANÔNICO ATIVO** | Sua Tropa: feed exclusivo das pessoas seguidas por quem está conectado. |
 | `/arena` e `/arena/em-breve` | `TelaArenaEmBreveOpenDesign` | **CANÔNICO ATIVO — EM BREVE** | A entrada mostra a indisponibilidade da Arena; não promete gravação, nota ou duelo ativos. |
@@ -108,7 +108,7 @@ Decisão do Luiz em 22/10/2026: restaurar o visual anterior do login e das pági
 
 | Rotas | Família e componentes ativos | O que preservar |
 |---|---|---|
-| `/`, `/feed`, `/seguindo`, perfis e comunidades | Casca social OpenDesign e componentes ativos da tabela de rotas | Tema da aplicação, navegação e tokens sociais; não transformar a raiz em landing. |
+| `/`, `/feed`, `/seguindo`, perfis e comunidades | Casca social OpenDesign e componentes ativos da tabela de rotas | Tema da aplicação, navegação e tokens sociais; home de conversa com laranja da marca, sem transformar a raiz em landing. |
 | `/login` | `InicioOpenDesign`, view `auth`, com `.app--auth` | Padrão anterior do app, wordmark e título em Anton, cores herdadas dos tokens sociais. Não editar `TelaLogin` legado nem forçar outra paleta no formulário. |
 | `/como-jogar`, `/como-arrotar`, `/tipos-de-arroto`, `/ranking-de-arrotos`, `/grupos`, `/privacidade`, `/termos` | `MolduraPublica` → `CascaInformativaOpenDesign` | Navegação e moldura OpenDesign; tema herdado da aplicação; títulos em Anton e interface em Archivo. Uma rota pública não implica tema claro fixo. |
 | `/landing` | `TelaLanding`, apoio | Visual escuro próprio da rota (fundo `rgb(10, 11, 14)`, `color-scheme: dark`), com suas próprias fontes e tokens, protegido por `contrato-visual.spec.ts`. Não aplicar essa exceção à raiz ou ao login. |

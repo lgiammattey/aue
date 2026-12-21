@@ -14,7 +14,7 @@ const montar = (extra: Partial<React.ComponentProps<typeof BarraSuperior>> = {})
   );
 
 describe('BarraSuperior unificada (Desktop + Mobile)', () => {
-  it('renderiza título da seção, busca em pílula e botão + Postar arroto', () => {
+  it('renderiza título da seção, busca em pílula e botão Criar post', () => {
     const aoAbrirCompositor = vi.fn();
     const aoBuscar = vi.fn();
     montar({ tituloSecao: 'Início', aoAbrirCompositor, aoBuscar });
@@ -26,7 +26,7 @@ describe('BarraSuperior unificada (Desktop + Mobile)', () => {
     fireEvent.change(campoBusca, { target: { value: 'trovão' } });
     expect(aoBuscar).toHaveBeenCalledWith('trovão');
 
-    fireEvent.click(screen.getByRole('button', { name: '+ Postar arroto' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Criar post' }));
     expect(aoAbrirCompositor).toHaveBeenCalledOnce();
   });
 

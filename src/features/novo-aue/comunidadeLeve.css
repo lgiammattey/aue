@@ -868,3 +868,187 @@ body {
     height: 36px;
   }
 }
+
+/* Feed comunitário: a conversa é uma sequência, não uma coleção de cartões. */
+.feed-comunidade {
+  max-width: 720px;
+  margin-inline: auto;
+  background: #fff;
+  min-width: 0;
+}
+
+.feed-comunidade .mural-controles {
+  margin: 0;
+  padding: 6px 14px 8px;
+  border-bottom: 1px solid var(--aue-line);
+}
+
+.feed-comunidade .feed-filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.feed-comunidade .feed-filters::-webkit-scrollbar { display: none; }
+.feed-comunidade .feed-filter {
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+}
+.feed-comunidade .feed-filter[aria-pressed='true'] {
+  background: #fff3ec;
+  color: #b43b00;
+}
+.feed-filter-mobile { display: none; }
+
+.feed-comunidade .feed { gap: 0; }
+.feed-comunidade .feed-conversation {
+  border-bottom: 1px solid #d8dce2;
+  padding: 0 14px 6px;
+}
+.feed-comunidade .feed-post.card-do-post,
+.feed-comunidade .feed-post.card-do-post:hover {
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.feed-comunidade .post-avatar-img,
+.feed-comunidade .post-avatar-fallback { width: 32px; height: 32px; }
+/* A coluna e o link herdam 44px/40px de outras folhas e invadiam o nome. */
+.feed-comunidade .card-do-post .post-avatar-col,
+.feed-comunidade .card-do-post .post-avatar-link,
+.feed-comunidade .card-do-post .post-avatar-static { width: 32px; height: 32px; min-height: 32px; }
+.feed-comunidade .post-meta-header { min-height: 28px; }
+.feed-comunidade .post-meta-ident,
+.feed-comunidade .post-meta-details { flex-wrap: wrap; column-gap: 5px; row-gap: 0; }
+.feed-comunidade .post-meta-ident { flex-direction: row; align-items: center; height: auto; }
+.feed-comunidade .post-meta-details { width: auto; height: auto; flex: 0 1 auto; }
+.feed-comunidade .post-meta-time,
+.feed-comunidade .post-meta-handle,
+.feed-comunidade .post-category { color: #596471; font: 500 12px/1.3 var(--font-body, 'Archivo', sans-serif); }
+.feed-comunidade .post-category { white-space: nowrap; }
+.feed-comunidade .post-topic-tag { margin: 2px 0; }
+.app .feed-comunidade .card-do-post .post-body {
+  margin: 5px 0 7px;
+  font-size: 16px;
+  line-height: 1.42;
+  color: #1c2732;
+}
+.feed-comunidade .post-audio-wrapper.audio-com-nota {
+  max-width: 540px;
+  min-width: 0;
+  margin: 6px 0;
+  border: 0;
+  background: #f5f6f8;
+}
+.feed-comunidade .audio-com-nota__player { min-width: 0; flex: 1 1 auto; }
+.feed-comunidade .player-arroto { min-height: 48px; padding-block: 2px; }
+.feed-comunidade .audio-com-nota__placar {
+  min-width: 52px;
+  padding: 4px 9px;
+  border-left: 1px solid var(--aue-line);
+  background: transparent;
+}
+.feed-comunidade .audio-com-nota__rotulo { font-size: 9px; }
+.feed-comunidade .audio-com-nota__nota { font-size: 21px; }
+.feed-comunidade .post-footer-ficha { margin: 0; padding: 0; border: 0; }
+.feed-comunidade .post-actions--twitter { gap: 4px; flex-wrap: nowrap; min-width: 0; }
+.feed-comunidade .action-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 6px;
+  color: #596471;
+  font-size: 12px;
+}
+.feed-comunidade .action-btn--reply { order: -1; color: #24313c; }
+.feed-comunidade .post-media-video { max-width: 520px; }
+.feed-comunidade .conversation-preview {
+  margin: 0 0 0 40px;
+  padding: 0 0 2px 12px;
+  border-left: 2px solid #cbd2d9;
+  border-bottom: 0;
+}
+.feed-comunidade .conversation-preview::before,
+.feed-comunidade .conversation-preview__reply::before { display: none; }
+.feed-comunidade .conversation-preview__reply {
+  padding: 5px 0;
+  gap: 7px;
+}
+.feed-comunidade .conversation-preview__reply[data-nivel='1'],
+.feed-comunidade .conversation-preview__reply[data-nivel='2'] {
+  border-left: 2px solid #cbd2d9;
+  padding-left: 8px;
+}
+.feed-comunidade .conversation-preview__reply-action,
+.feed-comunidade .conversation-preview__more { min-height: 44px; }
+.feed-comunidade .conversation-preview__audio { max-width: 360px; }
+.feed-comunidade .conversation-preview__audio.audio-com-nota {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+.feed-comunidade .conversation-preview__audio .audio-com-nota__player {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.feed-comunidade .conversation-preview__audio audio {
+  width: 100%;
+  min-width: 0;
+}
+.feed-comunidade .conversation-preview__audio .audio-com-nota__nota {
+  flex: none;
+  min-width: 2ch;
+  text-align: right;
+}
+.feed-comunidade .conversation-preview__audio .audio-com-nota__nota small {
+  display: block;
+  color: #596471;
+  font: 700 9px/1 var(--font-body, 'Archivo', sans-serif);
+  text-transform: uppercase;
+}
+.feed-comunidade .conversation-preview__audio .audio-com-nota__nota { font-size: 18px; }
+
+@media (max-width: 760px) {
+  .feed-comunidade { margin-inline: -12px; }
+  .feed-comunidade .mural-controles { padding: 0 12px; }
+  .feed-comunidade .feed-filters { display: none; }
+  .feed-filter-mobile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #596471;
+    font-size: 12px;
+  }
+  .feed-filter-mobile select {
+    min-height: 44px;
+    max-width: 160px;
+    padding: 0 26px 0 10px;
+    border: 1px solid var(--aue-line);
+    border-radius: 6px;
+    background: #fff;
+    color: #1c2732;
+    font: 700 12px var(--font-body, 'Archivo', sans-serif);
+  }
+  .feed-comunidade .feed-conversation { padding-inline: 12px; }
+  .feed-comunidade .feed-post.card-do-post { grid-template-columns: 28px minmax(0, 1fr); gap: 7px; padding: 10px 0 2px; }
+  .feed-comunidade .post-avatar-img,
+  .feed-comunidade .post-avatar-fallback { width: 28px; height: 28px; }
+  .feed-comunidade .card-do-post .post-avatar-col,
+  .feed-comunidade .card-do-post .post-avatar-link,
+  .feed-comunidade .card-do-post .post-avatar-static { width: 28px; height: 28px; min-height: 28px; }
+  .feed-comunidade .post-meta-handle { display: none; }
+  .feed-comunidade .post-body { font-size: 15px; }
+  .feed-comunidade .conversation-preview { margin-left: 35px; }
+  .feed-comunidade .post-actions--twitter { gap: 0; }
+}

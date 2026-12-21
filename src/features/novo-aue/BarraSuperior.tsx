@@ -41,6 +41,7 @@ export const BarraSuperior = memo(function BarraSuperior({
   const location = useLocation();
   const caminho = location.pathname.replace(/\/+$/, '') || '/';
   const [menuAberto, setMenuAberto] = useState(false);
+  const [buscaMobileAberta, setBuscaMobileAberta] = useState(false);
 
   const nomeExibicao = meuPerfil?.apelido ?? meuPerfil?.handle ?? 'Você';
   const handleExibicao = meuPerfil?.handle ? `@${meuPerfil.handle}` : nomeExibicao;
@@ -126,15 +127,17 @@ export const BarraSuperior = memo(function BarraSuperior({
 
         {/* Ação principal à direita */}
         <div className={`top-actions${estaAutenticado ? ' top-actions--authenticated' : ''}`}>
+          {mostrarBusca && <button type="button" className="topbar-search-mobile-button" aria-label="Buscar na comunidade" aria-expanded={buscaMobileAberta} onClick={() => setBuscaMobileAberta((aberta) => !aberta)}>⌕</button>}
           <button
             type="button"
             className="topbar-post-btn"
             onClick={acionarCompositor}
           >
-            + Postar arroto
+            Criar post
           </button>
         </div>
       </header>
+      {mostrarBusca && buscaMobileAberta && <div className="topbar-mobile-search" role="search"><input type="search" aria-label="Buscar no Auê" placeholder="Buscar na comunidade" value={busca} onChange={(evento) => aoBuscar?.(evento.target.value)} /></div>}
 
       {/* Mobile: faixa rápida (Início, Em alta, Arrotos) apenas nas rotas de feed */}
       {mostrarFaixaRapida && (caminho === '/' || caminho === '/feed') && (
@@ -152,13 +155,6 @@ export const BarraSuperior = memo(function BarraSuperior({
             onClick={() => selecionarModo('alta')}
           >
             Em alta
-          </button>
-          <button
-            type="button"
-            className={`topbar-quick-pill${modoFeed === 'arrotos' ? ' is-active' : ''}`}
-            onClick={() => selecionarModo('arrotos')}
-          >
-            Arrotos
           </button>
         </nav>
       )}
@@ -255,6 +251,7 @@ export const BarraSuperior = memo(function BarraSuperior({
 
             <div className="topbar-drawer-section">
               <p className="topbar-drawer-title">GUIAS</p>
+              <Link to="/arena" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>Arena</Link>
               <Link to="/como-arrotar" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>
                 Como arrotar
               </Link>

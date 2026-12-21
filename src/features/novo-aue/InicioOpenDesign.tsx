@@ -6,7 +6,7 @@
  * Orquestra o layout de 3 colunas (desktop) e webapp mobile (o mesmo componente, responsivo).
  * Gerencia as views centrais: 'feed', 'seguindo', 'comunidade', 'comunidades', 'perfil' e 'auth'.
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode, type MouseEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { criarComunidadeWeb } from '../../plataforma/web/comunidade';
 import { criarContaWeb } from '../../plataforma/web/conta';
@@ -33,6 +33,8 @@ import { CardDoPost } from './CardDoPost';
 import { ListaDeTopicos } from './ListaDeTopicos';
 import { PautaAbertaDaComunidade } from './PautaDaComunidade';
 import { SlotPatrocinadoDoFeed } from './SlotPatrocinadoDoFeed';
+import { AnuncioDoFeed, ColunaDePublicidade, useColunaDePublicidade } from './AnunciosDoFeed';
+import { posicaoDaRolagem, rolarDepoisDaTroca } from '../../plataforma/web/rolagem';
 import { AnuncioM05 } from '../m05/AnuncioM05';
 import { FLAGS } from '../../shared/flags';
 import { PreviaDaConversa } from './PreviaDaConversa';
@@ -63,6 +65,8 @@ import './muralArena.css';
 import './perfilArena.css';
 import './authArena.css';
 import './comunidadeLeve.css';
+import './feedV4.css';
+import { EsqueletoDoFeed, LateralDoFeed } from './LateralDoFeed';
 
 interface Props {
   readonly experienciaM05?: boolean;
@@ -1014,7 +1018,6 @@ export function InicioOpenDesign({
         pagina.confirmar();
         setItensFeed((anteriores) => adicionar ? [...anteriores, ...itens.filter((item) => !anteriores.some((a) => a.id === item.id))] : itens);
         setTemMaisFeed(pagina.temMais);
-        void carregarPreviasDasConversas(itens);
         setEstadoFeed('pronto');
       } catch {
         if (!ativo) return;
@@ -1440,6 +1443,18 @@ export function InicioOpenDesign({
     } finally {
       setCarregandoComentarios(false);
     }
+  };
+
+  const posicaoNoFeed = useRef(0);
+  const colunaDePublicidade = useColunaDePublicidade();
+
+  /** Tocar no post abre a conversa; controle dentro dele continua sendo controle. */
+  const abrirPeloPost = (evento: MouseEvent<HTMLDivElement>, post: ItemDoFeed) => {
+    const alvo = evento.target as HTMLElement;
+    if (alvo.closest('a, button, input, select, textarea, label, video, audio, iframe, [role="menu"], .post-footer-ficha, .post-audio-wrapper, .post-media-video, .anuncio-feed')) return;
+    posicaoNoFeed.current = posicaoDaRolagem();
+    rolarDepoisDaTroca(0);
+    void abrirComentarios(post, undefined, true);
   };
 
   const prepararAnexo = async (rascunho: AnexoRascunho | null): Promise<AnexoParaPublicar | null> => {
@@ -2247,7 +2262,7 @@ export function InicioOpenDesign({
   }, [experienciaM05, falhaNoAudio]);
 
   return (
-    <div className={`app${experienciaM05 ? ' app--m05' : ''}${viewAtual === 'auth' ? ' app--auth' : ''}${viewAtual === 'comunidades' ? ' app--diretorio' : ''}${viewAtual === 'feed' ? ' app--mural' : ''}${viewAtual === 'perfil' ? ' app--perfil-arena' : ''}`}>
+    <div className={`app${experienciaM05 ? ' app--m05' : ''}${viewAtual === 'auth' ? ' app--auth' : ''}${viewAtual === 'comunidades' ? ' app--diretorio' : ''}${viewAtual === 'feed' ? ' app--mural' : ''}${viewAtual === 'perfil' ? ' app--perfil-arena' : ''}${viewAtual === 'feed' ? ' app--com-coluna' : ''}`}>
       <BarraLateral
         experienciaM05={experienciaM05}
         viewAtual={viewAtual}
@@ -2373,6 +2388,8 @@ export function InicioOpenDesign({
           />
         ) : postComentariosAtivo && !modalComentariosAberto ? (
           <ThreadDeComentarios
+            anuncioAposPost={<AnuncioDoFeed formato="nativo" />}
+            anuncioFinal={<AnuncioDoFeed formato="quadrado" />}
             post={postComentariosAtivo}
             comentarios={listaComentarios}
             carregando={carregandoComentarios}
@@ -2383,6 +2400,7 @@ export function InicioOpenDesign({
               setPostComentariosAtivo(null);
               setComentarioInicialParaResponder(null);
               setListaComentarios([]);
+              rolarDepoisDaTroca(posicaoNoFeed.current);
               if (conversaDaHome) navigate('/feed', { replace: true });
               else if (topicoIdParam) navigate('/');
             }}
@@ -2401,6 +2419,10 @@ export function InicioOpenDesign({
             {slotArena}
 
             <div className="mural-controles">
+              <div className="feed-ordem" role="group" aria-label="Ordenar publicações">
+                <button type="button" className="feed-filter" aria-pressed={modoFeed !== 'alta'} onClick={() => setModoFeed('inicio')}>Recentes</button>
+                <button type="button" className="feed-filter" aria-pressed={modoFeed === 'alta'} onClick={() => setModoFeed('alta')}>Em alta</button>
+              </div>
               <label className="feed-filter-mobile">
                 Categoria
                 <select value={tagAtiva} onChange={(evento) => setTagAtiva(evento.target.value as 'Todas' | TagDoFeed)} aria-label="Filtrar publicações por categoria">
@@ -2429,9 +2451,7 @@ export function InicioOpenDesign({
                 <p className="m05-conversa-ausente" role="status">A publicação não está nesta página da Resenha.</p>
               )}
               {estadoFeed === 'carregando' && (
-                <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--aue-muted)' }}>
-                  <p>Carregando conversas…</p>
-                </div>
+                <EsqueletoDoFeed />
               )}
               {estadoFeed === 'erro' && (
                 <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--aue-muted)' }}>
@@ -2453,7 +2473,7 @@ export function InicioOpenDesign({
               )}
               {itensDoFeedFiltrados.map((post, indice) => {
                 return (
-                  <div key={post.id} className="feed-conversation">
+                  <div key={post.id} className="feed-conversation" onClick={(evento) => abrirPeloPost(evento, post)}>
                     <CardDoPost
                       compacto={experienciaM05}
                       post={post}
@@ -2462,24 +2482,14 @@ export function InicioOpenDesign({
                       tempoAtualDoAudio={audioSelecionadoId === post.id ? tempoAtualDoAudio : 0}
                       duracaoDoAudio={audioSelecionadoId === post.id ? duracaoDoAudio : null}
                       aoTocarAudio={(fonte) => void alternarAudio(fonte, post.id)}
-                      aoAbrirComentarios={() => void abrirComentarios(post)}
+                      aoAbrirComentarios={() => {
+                        posicaoNoFeed.current = posicaoDaRolagem();
+                        rolarDepoisDaTroca(0);
+                        void abrirComentarios(post);
+                      }}
                       {...propsDeComentariosDoPost(post)}
                     />
-                    <PreviaDaConversa
-                      post={post}
-                      comentarios={previasDasConversas.get(post.id) ?? []}
-                      carregando={previasEmCarregamento.has(post.id)}
-                      expandida={conversasExpandidas.has(post.id)}
-                      carregandoMais={respostasEmExpansao.has(post.id)}
-                      temMais={conversasExpandidas.has(post.id)
-                        ? cursoresDasConversas.get(post.id) !== null
-                        : (previasDasConversas.get(post.id)?.length ?? 0) < post.respostasTotal}
-                      aoCarregarMais={() => void carregarMaisRespostasNaPrevia(post)}
-                      aoResponder={(comentario) => void abrirComentarios(post, comentario)}
-                    />
-                    {experienciaM05 ? <AnuncioM05 area="resenha" aposItem={indice + 1} /> : ((indice + 1) % 3 === 0 || (itensDoFeedFiltrados.length < 3 && indice === itensDoFeedFiltrados.length - 1)) && (
-                      <SlotPatrocinadoDoFeed indiceDoSlot={(indice + 1) % 3 === 0 ? Math.floor((indice + 1) / 3) - 1 : 0} />
-                    )}
+                    <AnuncioDoFeed formato={indice % 2 === 0 ? 'nativo' : 'quadrado'} />
                   </div>
                 );
               })}
@@ -2516,7 +2526,7 @@ export function InicioOpenDesign({
             {estadoSeguindo === 'carregando' && <p className="od-profile__muted">Carregando seu feed…</p>}
             {estadoSeguindo === 'erro' && <section className="od-profile__state"><h2>Não deu para abrir seu feed agora.</h2><p>Tenta de novo quando a conexão voltar.</p><button className="tab" type="button" onClick={() => setViewAtual('feed')}>Voltar ao início</button></section>}
             {estadoSeguindo === 'pronto' && postsSeguindo.length === 0 && <section className="od-profile__state"><h2>Quem você segue ainda está quieto.</h2><p>Siga alguns perfis pelo Mural para ver os posts deles aqui.</p><button className="tab" type="button" onClick={() => { setViewAtual('feed'); navigate('/'); }}>Ir para o Mural</button></section>}
-            {estadoSeguindo === 'pronto' && postsSeguindo.length > 0 && <div className="feed">{postsSeguindo.map((post, indice) => <div key={post.id}><CardDoPost compacto={experienciaM05} post={post} {...propsDeEngajamento(post)} {...propsDeModeracao(post)} {...propsDeDesafio(post)} audioTocando={audioTocandoId === post.id} tempoAtualDoAudio={audioSelecionadoId === post.id ? tempoAtualDoAudio : 0} duracaoDoAudio={audioSelecionadoId === post.id ? duracaoDoAudio : null} aoTocarAudio={(fonte) => void alternarAudio(fonte, post.id)} aoAbrirComentarios={() => void abrirComentarios(post)} {...propsDeComentariosDoPost(post)} /><PreviaDaConversa post={post} comentarios={previasDasConversas.get(post.id) ?? []} carregando={previasEmCarregamento.has(post.id)} expandida={conversasExpandidas.has(post.id)} carregandoMais={respostasEmExpansao.has(post.id)} temMais={conversasExpandidas.has(post.id) ? cursoresDasConversas.get(post.id) !== null : (previasDasConversas.get(post.id)?.length ?? 0) < post.respostasTotal} aoCarregarMais={() => void carregarMaisRespostasNaPrevia(post)} aoResponder={(comentario) => void abrirComentarios(post, comentario)} />{experienciaM05 ? <AnuncioM05 area="resenha" aposItem={indice + 1} /> : ((indice + 1) % 3 === 0 || (postsSeguindo.length < 3 && indice === postsSeguindo.length - 1)) && <SlotPatrocinadoDoFeed indiceDoSlot={(indice + 1) % 3 === 0 ? Math.floor((indice + 1) / 3) - 1 : 0} />}</div>)}</div>}
+            {estadoSeguindo === 'pronto' && postsSeguindo.length > 0 && <div className="feed feed-comunidade">{postsSeguindo.map((post, indice) => <div key={post.id} className="feed-conversation" onClick={(evento) => abrirPeloPost(evento, post)}><CardDoPost compacto={experienciaM05} post={post} {...propsDeEngajamento(post)} {...propsDeModeracao(post)} {...propsDeDesafio(post)} audioTocando={audioTocandoId === post.id} tempoAtualDoAudio={audioSelecionadoId === post.id ? tempoAtualDoAudio : 0} duracaoDoAudio={audioSelecionadoId === post.id ? duracaoDoAudio : null} aoTocarAudio={(fonte) => void alternarAudio(fonte, post.id)} aoAbrirComentarios={() => void abrirComentarios(post)} {...propsDeComentariosDoPost(post)} /><AnuncioDoFeed formato={indice % 2 === 0 ? 'nativo' : 'quadrado'} /></div>)}</div>}
           </section>
         )}
 
@@ -3344,6 +3354,11 @@ export function InicioOpenDesign({
           </section>
         )}
       </main>
+      {viewAtual === 'feed' && (
+        <LateralDoFeed posts={itensFeed} aoAbrir={(post) => { void abrirComentarios(post, undefined, true); }}>
+          {colunaDePublicidade && <ColunaDePublicidade />}
+        </LateralDoFeed>
+      )}
 
       {/* ==================== MODAIS ==================== */}
       <ModalCompositor

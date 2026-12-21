@@ -136,7 +136,7 @@ Base no grid de 8px:
 
 Fundo chapado vale para a página inteira, não só para o `body`. A tela é uma superfície contínua; a hierarquia vem de espaço, tamanho, peso e, no máximo, uma linha de 1px (`--border`) entre blocos.
 
-Na home comunitária, a lista de posts é uma coluna de leitura contínua: texto e áudio comuns usam divisores finos; prévia de mídia e resultado de X1 podem receber moldura funcional. Respostas pertencem visualmente ao post, com recuo e guia que respeitam a relação real de pai e filho. A ação de comentar precede ações de jogo em posts comuns.
+Na home comunitária, a lista de posts é uma coluna de leitura contínua: texto e áudio comuns usam divisores finos; prévia de mídia e resultado de X1 podem receber moldura funcional. A lista mostra só os posts; tocar no post abre a conversa, onde ficam as respostas. No feed e na conversa a interface usa Archivo, linha fina no lugar de moldura e ações em pílula. A ação de comentar precede ações de jogo em posts comuns.
 
 **Pode ser card** (borda + `--surface` + raio):
 - item discreto e repetível de uma lista: post/resenha, resultado de X1, comunidade numa grade;

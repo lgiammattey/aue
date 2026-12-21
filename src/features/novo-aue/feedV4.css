@@ -1,0 +1,187 @@
+/*
+  feedV4.css — acabamento do feed e da conversa (mockup aprovado em 21/12/2026).
+  Carrega depois das outras folhas. Uma tipografia só (Archivo), fundo branco,
+  linha fina no lugar de moldura e pílulas nas ações.
+*/
+.app.app--mural { --v4-ink: #111827; --v4-mut: #5b6472; --v4-line: #e5e7eb; --v4-pill: #eef0f3; --v4-font: 'Archivo', system-ui, sans-serif; background: #fff; grid-template-columns: 230px minmax(0, 1fr); }
+.app.app--mural.app--com-coluna { grid-template-columns: 230px minmax(0, 1fr) 340px; }
+.app.app--mural > main { background: #fff; max-width: 740px; padding-inline: 16px; }
+.app.app--mural .sidebar { background: #fff; border-right: 1px solid var(--v4-line); }
+.app.app--mural .topbar { background: #fff; }
+.app.app--mural .topbar-desktop-title { display: none; }
+.app.app--mural .topbar-search-wrap { flex: 1; max-width: none; }
+.app.app--mural .topbar-search-input { background: var(--v4-pill); border-color: transparent; border-radius: 999px; }
+
+.app.app--mural main :is(.feed-comunidade, .thread-view) :is(button, time, span, p, a, strong, textarea, select, small) { font-family: var(--v4-font); letter-spacing: 0; }
+
+/* ordenação e categorias: pílulas em caixa normal */
+.app.app--mural .feed-comunidade .mural-controles { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 0; background: #fff; border: 0; border-bottom: 1px solid var(--v4-line); border-radius: 0; box-shadow: none; }
+.app.app--mural .feed-comunidade :is(.feed-ordem, .feed-filters) { display: flex; gap: 2px; margin: 0; padding: 0; border: 0; background: none; }
+.app.app--mural .feed-comunidade .feed-ordem { flex: none; padding-right: 12px; border-right: 1px solid var(--v4-line); }
+.app.app--mural .feed-comunidade .feed-filters { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.app.app--mural .feed-comunidade .feed-filter { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: none; box-shadow: none; color: var(--v4-mut); font-size: 13px; font-weight: 600; text-transform: none; }
+.app.app--mural .feed-comunidade .feed-filter::after { display: none; }
+.app.app--mural .feed-comunidade .feed-filter[aria-pressed='true'] { background: var(--v4-pill); color: var(--v4-ink); }
+
+/* post na lista e no topo da conversa */
+.app.app--mural .feed-comunidade .feed { gap: 0; }
+.app.app--mural .feed-comunidade .feed-conversation { padding: 0; border: 0; border-bottom: 1px solid var(--v4-line); background: #fff; cursor: pointer; }
+.app.app--mural main :is(.feed-comunidade .feed-conversation, .thread-original-post) .card-do-post { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; row-gap: 0; align-items: center; margin: 0; padding: 12px 8px 8px; border: 0; border-radius: 8px; background: transparent; box-shadow: none; }
+.app.app--mural .feed-comunidade .feed-conversation:hover .card-do-post { background: #f7f8fa; }
+.app.app--mural .thread-original-post { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.app.app--mural main .card-do-post .post-avatar-col { grid-column: 1; grid-row: 1; width: 24px; height: 24px; min-height: 24px; }
+.app.app--mural main .card-do-post .post-avatar-col::after { display: none; }
+.app.app--mural main .card-do-post :is(.post-avatar-link, .post-avatar-static, .post-avatar-img, .post-avatar-fallback) { width: 24px; height: 24px; min-height: 24px; border-radius: 50%; font-size: 11px; }
+.app.app--mural main .card-do-post .post-main-content { display: contents; }
+.app.app--mural main .card-do-post .post-main-content > * { grid-column: 1 / -1; min-width: 0; }
+.app.app--mural main .card-do-post .post-main-content > .post-meta-header { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin: 0; }
+.app.app--mural main .card-do-post .post-meta-ident { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 6px; height: auto; }
+.app.app--mural main .card-do-post .post-meta-details { display: contents; }
+.app.app--mural main .card-do-post .post-meta-handle { display: none; }
+.app.app--mural main .card-do-post :is(.post-meta-ident .author-profile-link, .post-meta-ident .author-name, .post-meta-time, .post-meta-dot) { align-self: center; position: static; margin: 0; padding: 0; min-height: 0; height: auto; color: var(--v4-mut); font: 500 12px/1.4 var(--v4-font); text-transform: none; }
+.app.app--mural main .card-do-post .post-category { order: -2; margin: 0; padding: 0; border: 0; background: none; color: var(--v4-ink); font: 700 12px/1.4 var(--v4-font); text-transform: none; }
+.app.app--mural main .card-do-post .post-meta-time + .post-meta-dot { order: -1; }
+.app.app--mural main .card-do-post .post-meta-handle + .post-meta-dot { order: 1; }
+.app.app--mural main .card-do-post .post-meta-time { order: 2; }
+
+.app.app--mural main .card-do-post :is(.post-body, .post-topic-tag__label) { margin: 6px 0 2px; padding: 0; border: 0; background: none; color: var(--v4-ink); font: 700 18px/1.35 var(--v4-font); text-transform: none; }
+.app.app--mural main .card-do-post .post-topic-tag + .post-body { font-size: 15px; font-weight: 400; }
+.app.app--mural main .card-do-post .post-topic-tag { margin: 0; }
+
+/* áudio: uma barra só, play redondo e nota à direita */
+.app.app--mural main .card-do-post .post-audio-wrapper { display: flex; align-items: center; width: 100%; max-width: none; margin: 8px 0 2px; padding: 6px 14px 6px 6px; border: 0; border-radius: 16px; background: var(--v4-pill); }
+.app.app--mural main .card-do-post .audio-com-nota__player { flex: 1 1 auto; min-width: 0; }
+.app.app--mural main .card-do-post .player-arroto { min-height: 44px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; gap: 12px; }
+.app.app--mural main .card-do-post .player-arroto__play { flex: none; width: 40px; height: 40px; min-width: 40px; border: 0; border-radius: 50%; background: #ff5500; color: #fff; }
+.app.app--mural main .card-do-post .player-arroto__onda { flex: 1 1 auto; min-width: 0; }
+.app.app--mural main .card-do-post .audio-com-nota__placar { flex: none; min-width: 52px; margin-left: 12px; padding: 0 0 0 12px; border: 0; border-left: 1px solid #d1d5db; border-radius: 0; background: none; text-align: center; }
+
+.app.app--mural main .card-do-post :is(.post-media-video, .post-media-image) { width: 100%; max-width: 100%; margin: 8px 0 2px; border-radius: 16px; overflow: hidden; box-shadow: none; }
+
+/* ações em pílula */
+.app.app--mural main .card-do-post .post-footer-ficha { margin: 0; padding: 0; border: 0; }
+.app.app--mural main .card-do-post .post-actions-bar { display: flex; flex-wrap: nowrap; gap: 8px; width: auto; max-width: none; margin: 0; padding: 8px 0 0; border: 0; }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 44px; min-height: 36px; margin: 0; padding: 0 14px; border: 0; border-radius: 999px; background: var(--v4-pill); color: #374151; font: 700 13px/1 var(--v4-font); }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn:hover { background: #e2e5ea; }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn--like { order: -2; }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn--like.is-active { background: #fff1e8; color: #c2410c; }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn--reply { order: -1; }
+.app.app--mural main .card-do-post .action-btn__count { font: inherit; }
+.app.app--mural main .card-do-post .action-btn--share .sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: nowrap; }
+
+/* anúncios: discretos, na largura real do formato */
+.app.app--mural .anuncio-feed { min-width: 0; margin: 0 auto; padding: 8px 0; cursor: auto; }
+.app.app--mural .anuncio-feed:empty { display: none; }
+.app.app--mural .anuncio-feed[data-formato='nativo'] { width: 100%; max-width: 576px; }
+.app.app--mural .anuncio-feed > aside { margin: 0 auto; padding: 0; border: 0; background: none; box-shadow: none; }
+.app.app--mural .anuncio-feed--simulado { display: grid; place-items: center; padding: 0; margin-block: 8px; border-radius: 12px; background: #f7f8fa; color: #8a919e; font: 500 12px var(--v4-font); }
+.app.app--mural .anuncio-feed--simulado[data-formato='nativo'] { aspect-ratio: 4 / 1; }
+.app.app--mural .anuncio-feed--simulado[data-formato='quadrado'] { width: 300px; max-width: 100%; height: 250px; }
+.app.app--mural .coluna-publicidade { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px 20px; }
+
+/* conversa */
+.app.app--mural .thread-view { margin: 0; padding: 8px 0 40px; border: 0; background: #fff; }
+.app.app--mural .thread-view-header { margin: 0; padding: 0; border: 0; background: none; }
+.app.app--mural .thread-view-title { display: none; }
+.app.app--mural .thread-back-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--v4-pill); font: 700 13px var(--v4-font); }
+.app.app--mural .thread-composer-box { margin: 8px 0; padding: 4px 12px; border: 1px solid var(--v4-line); border-radius: 20px; background: #fff; box-shadow: none; }
+.app.app--mural .thread-composer-box textarea { min-height: 40px; padding: 8px 4px; border: 0; background: transparent; resize: none; font: 400 14px/1.4 var(--v4-font); }
+.app.app--mural .thread-composer-box .comments-composer-footer { margin: 0; padding: 2px 0; border: 0; }
+.app.app--mural .thread-stream { margin: 0; padding: 0; border: 0; background: none; }
+.app.app--mural .thread-reply-item { gap: 10px; margin: 0; padding: 10px 8px; border: 0; background: none; }
+.app.app--mural .thread-reply-avatar, .app.app--mural .thread-reply-avatar > * { width: 28px; height: 28px; min-width: 28px; font-size: 11px; }
+.app.app--mural .thread-reply-meta { display: flex; align-items: center; gap: 6px; color: var(--v4-mut); font-size: 12px; }
+.app.app--mural .thread-reply-meta strong { color: var(--v4-ink); }
+.app.app--mural .thread-reply-meta span { display: none; }
+.app.app--mural .thread-reply-text { margin: 4px 0; color: var(--v4-ink); font-size: 14px; line-height: 1.45; }
+.app.app--mural .thread-reply-btn { min-height: 32px; padding: 0; border: 0; background: none; color: var(--v4-mut); font-size: 12px; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .app.app--mural, .app.app--mural.app--com-coluna { grid-template-columns: minmax(0, 1fr); }
+  .app.app--mural > main { padding-inline: 12px; }
+  .app.app--mural .feed-comunidade { margin-inline: 0; }
+  .app.app--mural .feed-comunidade .mural-controles { padding: 4px 0; }
+  .app.app--mural .feed-comunidade :is(.feed-ordem, .feed-filters) { display: none; }
+  .app.app--mural main .card-do-post :is(.post-body, .post-topic-tag__label) { font-size: 17px; }
+  .app.app--mural main .card-do-post .action-btn--share .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* inicial de quem não tem foto, centrada no círculo */
+.app.app--mural .thread-reply-avatar { display: grid; place-items: center; border-radius: 50%; overflow: hidden; }
+.app.app--mural .thread-reply-avatar > span { display: grid; place-items: center; margin: 0; padding: 0; position: static; line-height: 1; }
+.app.app--mural .thread-reply-item + .thread-reply-item { padding-top: 6px; }
+.app.app--mural .thread-reply-actions { margin: 0; }
+
+/* ---------- largura, cor e movimento ---------- */
+.app.app--mural { --v4-canvas: #f2f3f5; }
+.app.app--mural, .app.app--mural.app--com-coluna { justify-content: center; }
+.app.app--mural > main { width: 100%; justify-self: center; }
+.app.app--mural .lateral-feed { position: sticky; top: 0; align-self: start; max-height: 100svh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 16px 20px 32px; min-width: 0; }
+.app.app--mural .lateral-feed .coluna-publicidade { position: static; padding: 8px 0 0; }
+.app.app--mural .lateral-lista { margin: 0 0 20px; padding: 14px 8px 8px; border-radius: 16px; background: var(--v4-canvas); }
+.app.app--mural .lateral-lista h2 { margin: 0 8px 6px; font: 800 12px/1.3 var(--v4-font); letter-spacing: .06em; text-transform: uppercase; color: var(--v4-mut); }
+.app.app--mural .lateral-lista ol { margin: 0; padding: 0; list-style: none; }
+.app.app--mural .lateral-lista button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer; font-family: var(--v4-font); }
+.app.app--mural .lateral-lista button:hover { background: #fff; }
+.app.app--mural .lateral-lista__texto { display: grid; flex: 1; min-width: 0; }
+.app.app--mural .lateral-lista__texto strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--v4-ink); font-size: 14px; font-weight: 600; }
+.app.app--mural .lateral-lista__texto small { color: var(--v4-mut); font-size: 12px; }
+.app.app--mural .lateral-lista__valor { flex: none; min-width: 34px; padding: 3px 8px; border-radius: 999px; background: #ff5500; color: #fff; text-align: center; font-weight: 800; font-size: 13px; }
+
+.app.app--mural main .card-do-post .post-category[data-categoria='Arroto'] { color: #c2410c; }
+.app.app--mural main .card-do-post .post-category[data-categoria='História'] { color: #6d28d9; }
+.app.app--mural main .card-do-post .post-category[data-categoria='Dúvida'] { color: #1d4ed8; }
+.app.app--mural main .card-do-post .post-category[data-categoria='Zoeira'] { color: #15803d; }
+.app.app--mural main .card-do-post .post-audio-wrapper { background: #fff1e8; }
+.app.app--mural main .card-do-post .player-arroto__onda i { background: #ff8a4c; }
+.app.app--mural main .card-do-post .audio-com-nota__placar { border-left-color: #ffc9a8; }
+.app.app--mural main .card-do-post .audio-com-nota__nota { color: #c2410c; font-weight: 800; }
+
+.app.app--mural .action-btn, .app.app--mural .lateral-lista button, .app.app--mural .feed-filter { transition: background-color .15s, color .15s, transform .12s; }
+.app.app--mural .action-btn:active, .app.app--mural .lateral-lista button:active { transform: scale(.95); }
+.app.app--mural .feed-comunidade .feed-conversation { animation: v4-entra .28s ease-out both; }
+@keyframes v4-entra { from { opacity: 0; transform: translateY(6px); } }
+
+/* carregamento no formato do post */
+.app.app--mural .esqueleto-post { display: grid; gap: 10px; padding: 16px 8px; border-bottom: 1px solid var(--v4-line); }
+.app.app--mural .esqueleto-post i { height: 14px; border-radius: 999px; background: linear-gradient(100deg, #eef0f3 40%, #f8f9fa 50%, #eef0f3 60%) 0 0 / 300% 100%; animation: v4-brilho 1.4s linear infinite; }
+.app.app--mural .esqueleto-post i:nth-child(1) { width: 30%; height: 12px; }
+.app.app--mural .esqueleto-post i:nth-child(2) { width: 82%; height: 20px; }
+.app.app--mural .esqueleto-post i:nth-child(3) { width: 100%; height: 56px; border-radius: 16px; }
+.app.app--mural .esqueleto-post i:nth-child(4) { width: 44%; height: 36px; }
+@keyframes v4-brilho { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+@media (max-width: 1179px) { .app.app--mural .lateral-feed { display: none; } .app.app--mural.app--com-coluna { grid-template-columns: 230px minmax(0, 1fr); } }
+@media (min-width: 1180px) { .app.app--mural.app--com-coluna { grid-template-columns: 240px minmax(0, 780px) 380px; } }
+@media (min-width: 1700px) {
+  .app.app--mural.app--com-coluna { grid-template-columns: 280px minmax(0, 940px) 440px; column-gap: 24px; }
+  .app.app--mural > main { max-width: 940px; }
+  .app.app--mural main .card-do-post :is(.post-body, .post-topic-tag__label) { font-size: 21px; }
+  .app.app--mural main .thread-reply-text { font-size: 16px; }
+}
+@media (max-width: 760px) { .app.app--mural.app--com-coluna { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .app.app--mural .feed-comunidade .feed-conversation, .app.app--mural .esqueleto-post i { animation: none; }
+}
+
+/* fundo cinza e coluna branca: dá profundidade e usa as sobras da tela */
+.app.app--mural { background: var(--v4-canvas); }
+.app.app--mural > main { min-height: 100svh; }
+.app.app--mural .sidebar { background: transparent; border: 0; }
+.app.app--mural .lateral-lista { background: #fff; border: 1px solid var(--v4-line); }
+.app.app--mural .lateral-lista button:hover { background: var(--v4-canvas); }
+.app.app--mural .anuncio-feed--simulado { background: #f7f8fa; }
+.app.app--mural .lateral-feed .anuncio-feed--simulado { background: #fff; }
+.app.app--mural .esqueleto-post--resposta i:nth-child(2) { width: 70%; height: 16px; }
+
+/* monitor grande: a interface inteira cresce junto */
+@media (min-width: 2100px) {
+  .app.app--mural { zoom: 1.25; min-height: 80svh; }
+  .app.app--mural > main { min-height: 80svh; }
+  .app.app--mural .sidebar { height: 80svh; min-height: 80svh; }
+  .app.app--mural .lateral-feed { max-height: 80svh; }
+  .app.app--mural.app--com-coluna { grid-template-columns: 250px minmax(0, 940px) 420px; }
+}
+
+/* a coluna rola pela roda do mouse, sem desenhar uma segunda barra ao lado da página */
+.app.app--mural .lateral-feed { scrollbar-width: none; }

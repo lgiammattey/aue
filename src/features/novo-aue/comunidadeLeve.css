@@ -34,7 +34,8 @@
 body {
   background-color: #F5F6F8;
   color: #111827;
-  overflow-x: hidden;
+  /* clip, e não hidden: hidden transforma o body em área de rolagem e solta as colunas fixas */
+  overflow-x: clip;
 }
 
 .app-rotas--vertical {

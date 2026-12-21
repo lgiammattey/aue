@@ -223,7 +223,7 @@ export const CardDoPost = memo(function CardDoPost({
                 {formatarTempoRelativo(post.criadoEm, idioma)}
               </time>
               <span className="post-meta-dot" aria-hidden="true">·</span>
-              <span className="post-category">{tagDoPost}</span>
+              <span className="post-category" data-categoria={tagDoPost}>{tagDoPost}</span>
             </div>
           </div>
 

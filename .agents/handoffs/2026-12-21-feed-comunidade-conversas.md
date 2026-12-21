@@ -64,3 +64,22 @@ O Auê é, neste corte, uma comunidade de resenha sobre arrotos. Feed e conversa
 
 - **Lucas:** pendente.
 - **Luiz:** execução autorizada; visual aprovado e commit autorizado em 21/12/2026, a partir da página de teste com posts de exemplo. Publicação não autorizada.
+
+## Recorte v4 (aprovado pelo Luiz em 21/12/2026, sobre mockup)
+
+Substitui o critério "respostas visíveis seguem o post" no feed.
+
+- **Feed:** só os posts; tocar no post abre a conversa. Linha miúda (categoria, autor, data), texto do post em destaque, ações em pílula, ordenação "Recentes / Em alta".
+- **Anúncios Adsterra:** pedido do Luiz, "o máximo que puder". Um bloco depois de cada post (nativo e 300x250 alternados), coluna à direita no desktop largo e dois blocos na conversa. Sem teto por página.
+- **Fora:** 728x90, 468x60, 160x600, 160x300 e 320x50 (não há zona criada no Adsterra); pop-under, barra flutuante e Smartlink.
+- **Mantido:** confirmação de 18+, chave remota de desligamento e iframes isolados.
+- **Risco aceito pelo Luiz:** densidade alta de anúncio, sobretudo no celular.
+
+### Verificação do recorte v4
+
+- `typecheck`, `lint` e `build`: passam.
+- `npm test`: 2579 passam, 10 falham, 9 ignorados. As falhas já existiam na main.
+- `e2e/feed-comunidade.spec.ts`: 2 de 2 (1440px e 390px).
+- Prévia local com posts reais conferida no computador e em 375px. Anúncios simulados; rede real `NOT VERIFIED`.
+- Depois da bateria entrou só um ajuste de CSS nos avatares das respostas.
+- Revisão por agente distinto: não houve. Aceite do Luiz: pendente.

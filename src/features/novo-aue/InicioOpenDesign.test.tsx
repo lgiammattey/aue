@@ -174,95 +174,39 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
 
   });
 
-  it('mostra no feed uma prévia real da conversa sem exigir clique no balão', async () => {
-    const listarPrevias = vi.fn(async () => ({
+  it('não abre respostas na lista e abre a conversa ao tocar no post', async () => {
+    const listarPrevias = vi.fn(async () => ({ ok: true as const, valor: [] }));
+    const listarRespostas = vi.fn(async () => ({
       ok: true as const,
-      valor: [
-        {
-          topicoId: 'topico-1',
-          resposta: {
-            id: 'resposta-previa-1',
-            topicoId: 'topico-1',
-            paiId: null,
-            nivel: 0 as const,
-            autor: { id: 'autor-2', handle: 'pedro_som', apelido: 'Pedro Som', avatarUrl: null },
-            corpo: 'Esse som foi histórico na firma! https://youtu.be/dQw4w9WgXcQ',
-            status: 'visivel' as const,
-            criadoEm: '2026-10-19T11:00:00Z',
-            editadoEm: null,
-            souAutor: false,
-          },
-          anexo: null,
-        },
-      ],
+      valor: {
+        itens: [{
+          id: 'resposta-1', topicoId: 'topico-1', paiId: null, nivel: 0 as const,
+          autor: { id: 'autor-2', handle: 'pedro_som', apelido: 'Pedro Som', avatarUrl: null },
+          corpo: 'Esse som foi histórico na firma!', status: 'visivel' as const,
+          criadoEm: '2026-10-19T11:00:00Z', editadoEm: null, souAutor: false,
+        }],
+        proximo: null,
+      },
     }));
-    const resposta = (id: string, corpo: string) => ({
-      id,
-      topicoId: 'topico-1',
-      paiId: null,
-      nivel: 0 as const,
-      autor: { id: `autor-${id}`, handle: `pessoa_${id}`, apelido: `Pessoa ${id}`, avatarUrl: null },
-      corpo,
-      status: 'visivel' as const,
-      criadoEm: '2026-10-19T11:00:00Z',
-      editadoEm: null,
-      souAutor: false,
-    });
-    const primeiraPagina = [
-      resposta('1', 'Primeira resposta'),
-      resposta('2', 'Segunda resposta'),
-      resposta('3', 'Terceira resposta'),
-    ];
-    const segundaPagina = [
-      resposta('4', 'Quarta resposta'),
-      resposta('5', 'Quinta resposta'),
-      resposta('6', 'Sexta resposta'),
-    ];
-    const listarEmPaginas = vi.fn(async (_topicoId: string, opcoes?: { limite?: number; cursor?: { valor: string; id: string } | null }) => ({
-      ok: true as const,
-      valor: opcoes?.cursor
-        ? { itens: segundaPagina, proximo: null }
-        : { itens: primeiraPagina, proximo: { valor: '2026-10-19T11:00:00Z', id: '3' } },
-    }));
-    const forumComPrevia: PortaDeForum = {
-      ...mockForum,
-      listarPreviaRespostasDosTopicos: listarPrevias,
-      listarRespostasDoTopico: listarEmPaginas,
-    };
 
-    render(
+    const { container } = render(
       <MemoryRouter>
-        <InicioOpenDesign portaForum={forumComPrevia} portaComunidade={mockComunidade} autenticado={false} />
+        <InicioOpenDesign
+          portaForum={{ ...mockForum, listarPreviaRespostasDosTopicos: listarPrevias, listarRespostasDoTopico: listarRespostas }}
+          portaComunidade={mockComunidade}
+          autenticado={false}
+        />
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText(/Esse som foi histórico na firma!/)).toBeTruthy();
-    expect(listarPrevias).toHaveBeenCalledWith(['topico-1']);
-    const botaoDeRespostas = screen.getByRole('button', { name: 'Ver 3 respostas' });
-    const conversa = screen.getByLabelText('Conversa: 12 respostas');
-    expect(conversa.textContent).toContain('Pedro Som');
-    expect(conversa.textContent).not.toContain('@pedro_som');
-    fireEvent.click(screen.getByRole('button', { name: /Reproduzir Vídeo do YouTube na resposta/i }));
-    expect(screen.getByTitle('Vídeo do YouTube na resposta').getAttribute('src')).toContain(
-      'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&playsinline=1',
-    );
+    await screen.findByRole('button', { name: /12 comentários/i });
+    expect(listarPrevias).not.toHaveBeenCalled();
+    expect(screen.queryByText('Esse som foi histórico na firma!')).toBeNull();
 
-    fireEvent.click(botaoDeRespostas);
-    expect(await screen.findByText('Terceira resposta')).toBeTruthy();
-    expect(listarEmPaginas).toHaveBeenCalledWith('topico-1', { limite: 3 });
+    fireEvent.click(container.querySelector('.feed-conversation .post-meta-time') as Element);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Ver mais 3 respostas' }));
-    expect(await screen.findByText('Sexta resposta')).toBeTruthy();
-    expect(listarEmPaginas).toHaveBeenLastCalledWith('topico-1', {
-      limite: 3,
-      cursor: { valor: '2026-10-19T11:00:00Z', id: '3' },
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: 'Responder a Pessoa 1' }));
-
-    expect(await screen.findByRole('dialog')).toBeTruthy();
-    expect(screen.getByPlaceholderText('Responder a Pessoa 1…')).toBeTruthy();
-    expect(screen.getAllByText('Início').length).toBeGreaterThan(0);
+    expect(await screen.findByText('Esse som foi histórico na firma!')).toBeTruthy();
+    expect(listarRespostas).toHaveBeenCalledWith('topico-1');
   });
 
   it('ordena a Resenha por publicação e filtra arrotos e links pelos anexos reais', async () => {
@@ -1207,7 +1151,7 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     expect(comunidadeDoVisitante.entrarComunidade).not.toHaveBeenCalled();
   });
 
-  it('assina áudio e exibe nota nas respostas em prévia e ao enviar resposta com áudio', async () => {
+  it('assina áudio e exibe nota nas respostas na conversa e ao enviar resposta com áudio', async () => {
     const audioResposta = new Blob(['arroto-resposta'], { type: 'audio/webm' });
     const listarNotasRetrospectivas = vi.fn(async (_topicos: readonly string[], respostas?: readonly string[]) => ({
       ok: true as const,
@@ -1216,7 +1160,7 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
         : [],
     }));
     const assinarAnexoDoForum = vi.fn(async () => ({ ok: true as const, valor: 'https://cdn.aue.test/resposta-audio-1.webm' }));
-    const listarPreviaRespostasDosTopicos = vi.fn(async () => ({
+    const itemDaPrevia = () => ({
       ok: true as const,
       valor: [{
         topicoId: 'topico-1',
@@ -1243,10 +1187,12 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
           urlVideo: null,
         },
       }],
-    }));
+    });
+    const { resposta, anexo } = itemDaPrevia().valor[0];
     const forumComPreviaDeAudio: PortaDeForum = {
       ...mockForum,
-      listarPreviaRespostasDosTopicos,
+      listarRespostasDoTopico: vi.fn(async () => ({ ok: true as const, valor: { itens: [resposta], proximo: null } })),
+      listarAnexosDoForum: vi.fn(async () => ({ ok: true as const, valor: [anexo] })),
       assinarAnexoDoForum,
       listarNotasRetrospectivas,
       enviarAnexoDoForum: vi.fn(async () => ({
@@ -1275,12 +1221,12 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
       </MemoryRouter>,
     );
 
+    fireEvent.click(await screen.findByRole('button', { name: /12 comentários/i }));
     expect(await screen.findByText('Toma a resposta.')).toBeTruthy();
     expect(assinarAnexoDoForum).toHaveBeenCalledWith('autor-2/forum/resposta.webm');
     expect(listarNotasRetrospectivas).toHaveBeenCalledWith([], ['resposta-audio-1']);
     expect(await screen.findByRole('img', { name: 'Nota: 84 de 100' })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: /12 comentários/i }));
     fireEvent.click(await screen.findByRole('button', { name: 'Gravar áudio' }));
     await screen.findByText(/Áudio de 2s anexado/);
     fireEvent.click(screen.getByRole('button', { name: 'Responder' }));

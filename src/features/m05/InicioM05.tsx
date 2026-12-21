@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import { Suspense, lazy, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { FLAGS } from '../../shared/flags';
@@ -57,7 +58,7 @@ export function InicioM05({ idioma = 'pt', comResenha = true, children }: {
   return (
     <main className="m05-home" lang={ingles ? 'en' : 'pt-BR'}>
       <header className="m05-home__topo">
-        <Link className="m05-marca m05-home__marca" to={ingles ? '/en' : '/'} aria-label={ingles ? 'Auê home' : 'Auê, página inicial'}>AUÊ<span>!</span></Link>
+        <Link className="m05-marca m05-home__marca" to={ingles ? '/en' : '/'} aria-label={ingles ? 'Auê home' : 'Auê, página inicial'}><Marca /></Link>
         <nav className="m05-home__idioma" aria-label={ingles ? 'Language' : 'Idioma'}>
           <Link to="/" hrefLang="pt-BR" lang="pt-BR" aria-label="Português" aria-current={!ingles ? 'page' : undefined}>PT</Link>
           <Link to="/en" hrefLang="en" lang="en" aria-label="English" aria-current={ingles ? 'page' : undefined}>EN</Link>

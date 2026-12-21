@@ -6,6 +6,7 @@
  * Orquestra o layout de 3 colunas (desktop) e webapp mobile (o mesmo componente, responsivo).
  * Gerencia as views centrais: 'feed', 'seguindo', 'comunidade', 'comunidades', 'perfil' e 'auth'.
  */
+import { Marca } from '../../shared/components/Marca';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode, type MouseEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { criarComunidadeWeb } from '../../plataforma/web/comunidade';
@@ -66,6 +67,7 @@ import './perfilArena.css';
 import './authArena.css';
 import './comunidadeLeve.css';
 import './feedV4.css';
+import './tipografiaComunidade.css';
 import './moldura.css';
 import { EsqueletoDoFeed, LateralDoFeed } from './LateralDoFeed';
 
@@ -2766,7 +2768,7 @@ export function InicioOpenDesign({
         {viewAtual === 'comunidades' && (
           <section className="od-groups" aria-label="Grupos do Auê">
             <nav className="diretorio-nav" aria-label="Navegação principal">
-              <Link className="diretorio-nav__marca" to="/" aria-label="Auê, voltar à Arena">AUÊ<span>!</span></Link>
+              <Link className="diretorio-nav__marca" to="/" aria-label="Auê, voltar à Arena"><Marca /></Link>
               <div><Link to="/feed">Mural</Link><Link to="/perfil">Perfil</Link><Link to="/">Ir pra Arena ↗</Link></div>
             </nav>
             <header className="od-groups__head">

@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -60,9 +61,7 @@ export const TelaLanding: React.FC<TelaLandingProps> = ({ onEntrarSemConta, onAr
   return (
     <div className="publico-site landing">
       <header className="landing-topo">
-        <span className="publico-marca" aria-label="Auê!">
-          auê<span>!</span>
-        </span>
+        <span className="publico-marca" aria-label="Auê!"><Marca /></span>
         <Link className="landing-olhada" to="/" onClick={() => onEntrarSemConta?.()}>
           Só quero ouvir
         </Link>

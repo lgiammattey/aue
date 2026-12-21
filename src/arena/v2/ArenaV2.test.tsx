@@ -117,7 +117,7 @@ describe('Arena v2', () => {
     const duble = aparelho();
     render(<ArenaV2 captura={duble.captura} />);
     const selo = screen.getByText('BETA');
-    expect(selo.previousElementSibling?.textContent).toBe('AUÊ!');
+    expect(selo.previousElementSibling?.getAttribute('aria-label')).toBe('Auê, página inicial');
     expect(screen.getByRole('button', { name: 'Gravar agora' })).toBeTruthy();
   });
 

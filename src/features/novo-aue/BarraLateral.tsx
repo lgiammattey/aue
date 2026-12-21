@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import { memo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { PerfilPublico } from '../../portas/perfil';
@@ -104,7 +105,7 @@ export const BarraLateral = memo(function BarraLateral({
         onClick={() => selecionarFeed('inicio')}
       >
         <span className="brand-full">
-          Auê<span className="brand-bang">!</span>
+          <Marca />
         </span>
       </Link>
 

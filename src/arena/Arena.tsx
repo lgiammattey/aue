@@ -1,3 +1,4 @@
+import { Marca } from '../shared/components/Marca';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { CHAVES } from '../portas/armazenamento';
@@ -2715,9 +2716,7 @@ export function Arena({
         não está na tela, no meio da gravação.
       */}
       <header className="hud" inert={hud === 'off'}>
-        <div className="wordmark">
-          Auê<i>!</i>
-        </div>
+        <div className="wordmark"><Marca rotulo="Auê" /></div>
         <button
           type="button"
           className="hud-botao"

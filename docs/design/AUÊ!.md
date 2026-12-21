@@ -1,5 +1,7 @@
 # AUÊ!
 
+> **Exceção decidida pelo Luiz em 21/12/2026:** a marca do Auê tem rosto (o Bocão arrotando). As proibições de rosto na marca e de mascote neste documento não se aplicam a ela. Ver `design-system/system/DESIGN.md` §3.2.
+
 > **Direção artística e versão publicada — 23/11/2026:** Este documento é referência de direção artística; telas, comunidades e componentes descritos não comprovam o que está publicado. Confira o mapa de páginas e o navegador antes de alterar a interface. Veja [Produção atual](../PRODUCAO_ATUAL.md).
 ## Art Bible
 

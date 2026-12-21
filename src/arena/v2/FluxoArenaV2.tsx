@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import { useState, type ReactNode } from 'react';
 import type { CapturaDeAudio } from '../../portas/captura';
 import type { CapturaPcmV2 } from '../../portas/capturaPcmV2';
@@ -87,7 +88,7 @@ export function FluxoArenaV2({
       )}
       <div className={`duelo-v2__pagina${experienciaM05 ? ' duelo-v2__pagina--m05' : ''}`} hidden={tela !== 'duelo'}>
         <header className="duelo-v2__cabecalho">
-          <a href="/">AUÊ<span>!</span></a>
+          <a href="/" aria-label="Auê, página inicial"><Marca /></a>
           <span>ARENA · DESAFIO</span>
         </header>
         {tela !== 'encerrado' && habilitado && duelo && modoAtual === 'responder' && (
@@ -121,7 +122,7 @@ export function FluxoArenaV2({
       {tela === 'meus' && duelo && compartilhar && origem && (
         <div className={`duelo-v2__pagina${experienciaM05 ? ' duelo-v2__pagina--m05' : ''}`}>
           <header className="duelo-v2__cabecalho">
-            <a href="/">AUÊ<span>!</span></a>
+            <a href="/" aria-label="Auê, página inicial"><Marca /></a>
             <span>ARENA · DESAFIOS</span>
           </header>
           <MeusDuelosV2

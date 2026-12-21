@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../../db/supabase';
@@ -59,7 +60,7 @@ export const TelaRedefinirSenha: React.FC<TelaRedefinirSenhaProps> = ({ portaCon
     <main className="auth-arena-reset">
       <div className="auth-shell">
         <header className="auth-header">
-          <Link to="/" className="auth-brand" aria-label="Auê, página inicial">AUÊ<span>!</span></Link>
+          <Link to="/" className="auth-brand" aria-label="Auê, página inicial"><Marca /></Link>
           <nav aria-label="Navegação principal"><Link to="/">Início</Link><Link to="/ranking-de-arrotos">Ranking</Link><Link to="/grupos">Grupos</Link></nav>
         </header>
         <div className="auth-arena__conteudo">

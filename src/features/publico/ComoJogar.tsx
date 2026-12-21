@@ -1,56 +1,47 @@
 import React from 'react';
-
-import { LayoutPublico, LinksPublicos, SecaoPublica } from './LayoutPublico';
+import { Link } from 'react-router-dom';
+import { Guia, ItemDoGuia } from './Guia';
 
 /**
- * `/como-jogar` — a página que explica o Auê por escrito. A URL fica (ela está
- * no sitemap e no canonical); o texto agora diz "como funciona", porque o Auê
- * é a comunidade de quem gosta de arrotar e a Arena é só uma parte dela.
- *
- * A ordem segue a jornada: comunidades, Arena, áudio, navegador.
- *
- * Ela não cria estado da Arena nem muda o loop. Também não usa o gate `ehDesktop`: quem chega por busca abre do
- * telefone.
- *
- * O QUE ESTÁ ESCRITO AQUI É SÓ O QUE O PRODUTO FAZ HOJE. Nada de "em breve",
- * nada de recurso desligado por flag.
+ * `/como-jogar`: explica o Auê por escrito. A URL fica (está no sitemap e no
+ * canonical). O que está escrito aqui é só o que o produto faz hoje.
  */
 export const ComoJogar: React.FC = () => (
-  <LayoutPublico
-    eyebrow="Guia rápido"
+  <Guia
+    rota="/como-jogar"
     titulo="Como funciona o Auê"
-    resumo="Seu arroto merece mais do que desaparecer no sofá. Grave, dê o play e decida se a obra vai ganhar plateia."
-  >
-    <SecaoPublica eyebrow="O mural" titulo="Toda lenda tem sua torcida">
-      <p>
-        No mural, dá pra acompanhar as publicações públicas da galera. Pra publicar ou responder, você precisa de uma conta.
-      </p>
-      <p>Quer levar a resenha pro zap? Os grupos de WhatsApp ficam fora do Auê.</p>
-      <LinksPublicos
-        links={[
-          { para: '/feed', rotulo: 'Abrir o mural' },
-          { para: '/grupos', rotulo: 'Grupos externos' },
-        ]}
-      />
-    </SecaoPublica>
-
-    <SecaoPublica eyebrow="A Arena" titulo="Microfone pronto. Solta o som.">
-      <p>
-        Toque pra gravar, solte o arroto e dê o play. O microfone só é pedido quando você decide gravar. Quando disponível, a medição de duração e potência relativa é experimental.
-      </p>
-    </SecaoPublica>
-
-    <SecaoPublica eyebrow="Seu áudio" titulo="Seu arroto, suas regras">
-      <p>
-        Ficou bom? Baixe ou compartilhe em aparelhos compatíveis. O áudio não é publicado automaticamente no mural.
-      </p>
-    </SecaoPublica>
-
-    <SecaoPublica eyebrow="Sem instalar" titulo="Sem download. Sem desculpa.">
-      <p>
-        A Arena funciona no navegador do celular ou computador, de graça e sem baixar um aplicativo. Pra gravar, nem precisa de cadastro.
-      </p>
-      <LinksPublicos links={[{ para: '/privacidade', rotulo: 'O que o Auê faz com o seu áudio' }]} />
-    </SecaoPublica>
-  </LayoutPublico>
+    resumo="Um site sério sobre arroto. Mentira. Entra, escuta a porcaria dos outros e solta a sua."
+    secoes={[
+      {
+        id: 'passos',
+        titulo: 'Até você entende',
+        conteudo: (
+          <>
+            <ItemDoGuia numero={1} titulo="Fuça o feed">
+              <p>Lê e ouve as publicações públicas dos porcos à vontade. Pra postar ou xingar o arroto alheio, precisa de conta. Os grupos de WhatsApp ficam fora do Auê.</p>
+              <div className="guia__links"><Link to="/feed">Abrir o feed</Link><Link to="/grupos">Ver grupos externos</Link></div>
+            </ItemDoGuia>
+            <ItemDoGuia numero={2} titulo="Arrota no microfone">
+              <p>Toque pra gravar, arrota e dá o play. O microfone só é pedido quando você manda gravar. Por enquanto, a medição de duração e potência relativa é experimental.</p>
+              <div className="guia__links"><Link to="/arena">Ir pra Arena</Link></div>
+            </ItemDoGuia>
+            <ItemDoGuia numero={3} titulo="Passar vergonha é opcional">
+              <p>Gravou, não postou. Nada vai sozinho pro feed. Saiu aquele lixo, morre com você. Saiu um monstro, baixa ou manda no grupo (se o aparelho deixar).</p>
+            </ItemDoGuia>
+          </>
+        ),
+      },
+      {
+        id: 'instalar',
+        titulo: 'Sem instalar nada',
+        conteudo: (
+          <>
+            <p>Roda no navegador, de graça, sem baixar um aplicativo. Pra gravar na Arena nem precisa de cadastro. Zero desculpa.</p>
+            <div className="guia__links"><Link to="/privacidade">O que fazemos com o seu arroto</Link></div>
+          </>
+        ),
+      },
+    ]}
+    fim={{ titulo: 'Vai ficar só lendo, cagão?', texto: 'Abre o refri e manda o primeiro.', botao: 'Soltar o monstro', para: '/?postar=1' }}
+  />
 );

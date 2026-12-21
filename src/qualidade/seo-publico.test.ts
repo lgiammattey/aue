@@ -483,7 +483,7 @@ describe('SEO público — Arena e mural de arrotos', () => {
     const html = comoJogar().toLowerCase();
     const noscript = /<noscript>([\s\S]*?)<\/noscript>/.exec(html)?.[1] ?? '';
 
-    expect(noscript).toContain('mural');
+    expect(noscript).toContain('feed');
     expect(noscript).toContain('gravar');
     expect(noscript).toContain('experimental');
     expect(noscript).not.toContain('arena está sendo preparada');
@@ -578,7 +578,7 @@ describe('SEO público — Arena e mural de arrotos', () => {
 
     expect(noscript, 'como-arrotar.html sem <noscript>').toBeTruthy();
     expect(ler('../paginas/como-arrotar.html')).not.toContain('\"@type\": \"HowTo\"');
-    for (const termo of ['arroto alto', 'arroto longo', 'arroto explosivo', 'arroto grave', 'arrotar em público', 'gravar meu arroto']) {
+    for (const termo of ['arroto alto', 'arroto longo', 'arroto explosivo', 'arroto grave', 'arrotar em público', 'soltar o monstro']) {
       expect(noscript, `sumiu do texto sem JavaScript: ${termo}`).toContain(termo);
     }
   });

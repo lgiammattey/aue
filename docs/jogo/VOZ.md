@@ -21,6 +21,14 @@ A fala da Arena (reações por estado e por faixa de nota) continua regida pelas
 seções abaixo até o Luiz decidir o contrário. Hoje essas falas têm palavrão, e
 o site não deve ter em excesso.
 
+## Guias (21/12/2026)
+
+Nos três guias (`/como-arrotar`, `/tipos-de-arroto`, `/como-jogar`) o Luiz pediu
+resenha de adolescente ogro, não texto de artigo médico. Ali vale palavrão e
+zoeira pesada com o arroto e com o leitor, sem atacar característica pessoal.
+Continuam valendo: aviso de saúde claro, nada de incentivar bebida alcoólica,
+nada de prometer o que o produto não faz e zero travessão.
+
 ## Posicionamento
 
 O Auê é a comunidade de quem gosta de arrotar. Arrotadores se encontram,

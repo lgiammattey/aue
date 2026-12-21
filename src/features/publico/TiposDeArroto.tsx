@@ -1,123 +1,64 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { Guia, ItemDoGuia } from './Guia';
 
-import { CartoesPublicos, LayoutPublico, LinksPublicos, ListaPublica, SecaoPublica } from './LayoutPublico';
-import type { ItemDaListaPublica } from './LayoutPublico';
-
-const tipos: readonly ItemDaListaPublica[] = [
-  {
-    numero: '01',
-    eyebrow: 'Impacto bruto',
-    titulo: 'O Trovão',
-    texto: [
-      'Volume absurdo, impacto seco e ressonância grave no peito. É o arroto clássico de quem bebeu meio copo de cerveja de uma vez e soltou tudo sem filtro.',
-      'Quando a Arena abrir, força e graves vão pesar bastante na nota.',
-    ],
-  },
-  {
-    numero: '02',
-    eyebrow: 'Resistência',
-    titulo: 'O Trator',
-    texto: [
-      'Vibração rítmica e contínua que parece um motor a diesel dando partida na subida. Não é o mais estridente, mas não acaba nunca.',
-      'Quando a Arena abrir, duração vai contar bastante. Manter o fluxo contínuo por mais de 3 segundos exige ar de estômago e garganta totalmente relaxada.',
-    ],
-  },
-  {
-    numero: '03',
-    eyebrow: 'Cadência',
-    titulo: 'A Rajada',
-    texto: [
-      'Uma sequência picotada de mini-arrotos em rajada, um colado atrás do outro sem respirar no meio. O famoso efeito metralhadora.',
-      'Quando a Arena abrir, a sequência contínua vai entrar na análise. Pra nota valer, não pode haver pausa pra respirar.',
-    ],
-  },
-  {
-    numero: '04',
-    eyebrow: 'Controle vocal',
-    titulo: 'O Fraseado',
-    texto: [
-      'A arte lendária de modular as cordas vocais para falar uma palavra inteira (ou o alfabeto) enquanto o gás sobe.',
-      'Quando a Arena abrir, a textura sonora vai entrar na análise. O juiz vai avaliar a clareza da frequência vocal sobreposta à turbulência do ar.',
-    ],
-  },
-  {
-    numero: '05',
-    eyebrow: 'O desastre',
-    titulo: 'O Sopro Oco',
-    texto: [
-      'Muito esforço pra quase nada. O ar sai como um vento fino, sem atrito nas cordas vocais e sem impacto na caixa torácica. O famoso arroto fantasma.',
-      'Quando a Arena abrir, só ar passando não vai virar nota. O motor nem vai validar como arroto.',
-    ],
-  },
+const TIPOS = [
+  { nome: 'O Trovão', som: 'Pancada seca. O pai levanta do sofá achando que caiu alguma coisa.', tentar: 'Refri gelado, coluna reta e bocão.' },
+  { nome: 'O Trator', som: 'Motor a diesel engasgado na ladeira. Não é alto, mas não acaba nunca, caralho.', tentar: 'Enche o tanque e economiza.' },
+  { nome: 'A Rajada', som: 'Metralhadora de porco. Um atrás do outro, sem pedir licença.', tentar: 'Engole vento e solta aos trancos.' },
+  { nome: 'O Fraseado', som: 'Falar arrotando. O ápice da sua educação.', tentar: 'Começa com o nome do amigo que você quer ofender de leve.' },
+  { nome: 'O Sopro Oco', som: 'Fez pose, chamou a galera, e saiu um suspiro de vó. Deprimente.', tentar: 'Não tenta. Some. (Brincadeira, tenta de novo.)' },
 ];
 
 /**
- * `/tipos-de-arroto` — Guia público de estilos e física acústica do arroto.
- *
- * Responde a buscas como "tipos de arroto", "nomes de arroto", "sons de arroto"
- * e "classificação de arroto", explicando o que a Arena vai avaliar quando abrir.
+ * `/tipos-de-arroto`: os nomes são da casa. A Arena mede só duração e potência
+ * relativa, então esta página não promete identificar tipo nenhum.
  */
 export const TiposDeArroto: React.FC = () => (
-  <LayoutPublico
-    eyebrow="Estilos & Acústica"
+  <Guia
+    rota="/tipos-de-arroto"
     titulo="Tipos de arroto"
-    resumo="Nem todo arroto é igual. Tem o que racha parede, o que parece trator e o sopro oco que não assusta ninguém. Conheça as cinco variantes que a Arena vai avaliar quando abrir."
-  >
-    <SecaoPublica eyebrow="Como o som se forma" titulo="O que separa um trovão de um sopro">
-      <p>
-        O som do arroto é o resultado do gás sob pressão passando pelo esfíncter esofágico superior,
-        fazendo a mucosa e as cordas vocais vibrarem.
-      </p>
-
-      <CartoesPublicos
-        cartoes={[
-          {
-            titulo: 'Arroto de ar engolido',
-            texto:
-              'Vem do ar atmosférico preso no esôfago. Sobe rápido e seco, perfeito para rajadas curtas e técnicas de velocidade.',
-          },
-          {
-            titulo: 'Arroto de fermentação',
-            texto:
-              'Gás carbônico concentrado no estômago (refrigerante ou cerveja). Pressão muito maior, gerando graves profundos e duração prolongada.',
-          },
-        ]}
-      />
-
-      <p>
-        Quando a Arena abrir, o algoritmo acústico vai julgar quatro métricas: <strong>duração</strong>{' '}
-        (tempo de sustentação), <strong>potência</strong> (amplitude do sinal),{' '}
-        <strong>profundidade</strong> (frequências sub-graves) e <strong>textura</strong>{' '}
-        (aspereza espectral).
-      </p>
-    </SecaoPublica>
-
-    <ListaPublica eyebrow="As cinco categorias" titulo="Os cinco estilos" itens={tipos} />
-
-    <SecaoPublica eyebrow="Dicas" titulo="Pra guardar pra Arena">
-      <p>
-        Quando a Arena abrir, três detalhes mecânicos vão fazer diferença:
-      </p>
-      <p>
-        <strong>1. Distância do microfone:</strong> Deixe o celular a cerca de 10 a 15 centímetros da
-        boca. Falar colado na cápsula distorce o som (clipping) e pode reduzir a nota de textura; longe
-        demais perde potência.
-      </p>
-      <p>
-        <strong>2. Não abafe a boca:</strong> Arroto com a mão na frente vira som oco. Solte com o
-        queixo erguido e a boca bem aberta para o som ressoar no ambiente.
-      </p>
-      <p>
-        <strong>3. Solte sem frear no meio:</strong> Qualquer hesitação quebra a onda sonora e
-        derruba o cálculo de duração contínua.
-      </p>
-      <p>Quer treinar a técnica antes de mandar ver?</p>
-      <LinksPublicos
-        links={[
-          { para: '/como-arrotar', rotulo: 'Guia passo a passo de como arrotar' },
-          { para: '/ranking-de-arrotos', rotulo: 'Entender as notas da Arena' },
-        ]}
-      />
-    </SecaoPublica>
-  </LayoutPublico>
+    resumo="Tem o que racha parede, o que parece caminhão velho e o que é só um bafo triste. Qual é o seu, hein?"
+    secoes={[
+      {
+        id: 'tipos',
+        titulo: 'Os cinco tipos',
+        conteudo: TIPOS.map((t, i) => (
+          <ItemDoGuia key={t.nome} numero={i + 1} titulo={t.nome}>
+            <p>{t.som}</p>
+            <p><strong>Pra tentar:</strong> {t.tentar}</p>
+          </ItemDoGuia>
+        )),
+      },
+      {
+        id: 'som',
+        titulo: 'De onde vem o som',
+        conteudo: (
+          <>
+            <p>O gás sobe do bucho e sacode uma portinha lá na altura da garganta. Essa tremedeira é a sua obra.</p>
+            <p>Vento engolido dá tiro curto. Refri dá munição pesada.</p>
+          </>
+        ),
+      },
+      {
+        id: 'gravar',
+        titulo: 'Na hora de gravar',
+        conteudo: (
+          <>
+            <p>A Arena mede duas coisas: a duração e a potência relativa ao barulho do lugar. É experimental e muda de celular pra celular, então não chora.</p>
+            <ul>
+              <li>Celular a um palmo da boca. Não é pra engolir o microfone.</li>
+              <li>Tira a mão da frente, seu educado.</li>
+              <li>Acha um canto quieto e solta sem frear.</li>
+            </ul>
+            <div className="guia__links">
+              <Link to="/como-arrotar">Como arrotar</Link>
+              <Link to="/ranking-de-arrotos">Como sai a nota</Link>
+            </div>
+          </>
+        ),
+      },
+    ]}
+    fim={{ titulo: 'E o seu, é o quê?', texto: 'Grava e descobre se você é trovão ou suspiro de vó.', botao: 'Arrotar na Arena', para: '/arena' }}
+  />
 );

@@ -66,19 +66,20 @@ describe('/como-arrotar com a moldura pública', () => {
 
   it('apresenta técnicas passo a passo, lendas e aviso de saúde sem incentivar forçar o corpo', () => {
     const html = montar(ComoArrotar);
-    expect(html).toContain('Como arrotar de propósito: engolir ar no seco');
-    expect(html).toContain('Bebida com gás: o combustível certo');
-    expect(html).toContain('Chiclete e bala: o ar que entra sem você ver');
-    expect(html).toContain('Arroto alto: postura e garganta solta');
-    expect(html).toContain('Arroto longo: segurar e dosar o ar');
-    expect(html).toContain('Arroto explosivo: curto e grosso');
-    expect(html).toContain('Arroto grave: o trovão de dentro');
-    expect(html).toContain('Como arrotar o alfabeto');
-    expect(html).toContain('Arrotar é pra dar risada, não pra se machucar');
-    expect(html).toContain('Os truques de clickbait: o que é verdade e o que é lenda');
-    expect(html).toContain('Quando parar e falar com um médico');
-    expect(html).toContain('não orientação médica');
-    expect(html).toContain('sem forçar a voz');
+    expect(html).toContain('Engole vento, campeão');
+    expect(html).toContain('Refri, o combustível do porco');
+    expect(html).toContain('Chiclete, a arma do sonso');
+    expect(html).toContain('O acorda vizinho');
+    expect(html).toContain('A sirene');
+    expect(html).toContain('O tiro de escopeta');
+    expect(html).toContain('Demônio do porão');
+    expect(html).toContain('Alfabeto, o chefão final');
+    expect(html).toContain('Aqui é resenha, não é médico');
+    expect(html).toContain('Migué da internet');
+    expect(html).toContain('Quando parar de graça');
+    expect(html).toContain('coisa de médico');
+    expect(html).toContain('Sem forçar a voz');
+    expect(html).not.toContain('cerveja');
   });
 
   it('não usa card nem caixa em volta das técnicas', () => {
@@ -170,8 +171,8 @@ describe('voz das páginas públicas', () => {
   it('a faixa final convida pra participar, sem falar em competição', () => {
     const html = montar(ComoArrotar);
 
-    expect(html).toContain('Treinou? Manda no feed.');
-    expect(html).toContain('Gravar meu arroto');
+    expect(html).toContain('Treinou? Então prova.');
+    expect(html).toContain('Soltar o monstro');
     expect(html).not.toContain('Bora fazer barulho?');
     expect(html).not.toContain('entra na competição');
   });

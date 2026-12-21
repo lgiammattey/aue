@@ -1,0 +1,64 @@
+/*
+  Tipografia da comunidade, direção A (aprovada em 21/12/2026).
+  Bricolage Grotesque nos títulos, Source Sans 3 na leitura e Anton só na nota.
+  Carrega depois de feedV4.css. Arena, X1 e cartão de compartilhamento não mudam.
+*/
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/source-sans-3-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.app.app--mural {
+  --font-titulo: 'Bricolage Grotesque', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', 'Archivo', system-ui, sans-serif;
+  --v4-font: var(--font-body);
+  font-family: var(--font-body);
+}
+
+/* título manda */
+.app.app--mural main .card-do-post :is(.post-body, .post-topic-tag__label) { margin: 8px 0 4px; font: 800 22px/1.15 var(--font-titulo); letter-spacing: -.01em; }
+.app.app--mural main .card-do-post .post-topic-tag + .post-body { font: 400 16px/1.45 var(--font-body); letter-spacing: 0; }
+.app.app--mural main .thread-original-post .card-do-post :is(.post-body, .post-topic-tag__label) { font-size: 26px; }
+.app.app--mural main .thread-original-post .card-do-post .post-topic-tag + .post-body { font-size: 16px; }
+
+/* meta recua */
+.app.app--mural main .card-do-post :is(.post-meta-ident .author-profile-link, .post-meta-ident .author-name) { font: 600 13px/1.4 var(--font-body); }
+.app.app--mural main .card-do-post :is(.post-meta-time, .post-meta-dot) { font: 400 13px/1.4 var(--font-body); font-variant-numeric: tabular-nums; }
+.app.app--mural main .card-do-post .post-category { font: 700 13px/1.4 var(--font-body); }
+
+/* nota grita */
+.app.app--mural main .card-do-post .audio-com-nota__nota { font: 400 36px/1 var(--font-display); }
+
+/* ações sem pílula cinza em repouso */
+.app.app--mural main .card-do-post .post-actions-bar { gap: 2px; margin-left: -10px; }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn { min-height: 44px; padding: 0 10px; background: transparent; color: var(--v4-mut); font: 600 14px/1 var(--font-body); }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn:hover { background: var(--v4-pill); color: var(--v4-ink); }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn--like.is-active { background: #fff1e8; color: #c2410c; }
+
+/* navegação, filtros e conversa */
+.app.app--mural .sidebar :is(a, button):not(:has(.brand-full)) { font-family: var(--font-body); font-size: 15px; }
+.app.app--mural .feed-comunidade .feed-filter { font-size: 15px; }
+.app.app--mural .thread-reply-text { font-size: 16px; }
+.app.app--mural .thread-reply-meta { font-size: 13px; }
+
+/* blocos laterais */
+.app.app--mural .lateral-lista h2 { font: 700 17px/1.25 var(--font-titulo); letter-spacing: 0; text-transform: none; color: var(--v4-ink); }
+.app.app--mural .lateral-lista__texto small { font-size: 13px; }
+
+@media (min-width: 1700px) {
+  .app.app--mural main .card-do-post :is(.post-body, .post-topic-tag__label) { font-size: 24px; }
+  .app.app--mural main .card-do-post .post-topic-tag + .post-body { font-size: 17px; }
+}

@@ -12,7 +12,7 @@
     "elenco:backfill": "node scripts/elenco-burpzilla/aplicar.ts",
     "squad:contas": "node scripts/agentes-da-squad/aplicar.ts",
     "squad:rodada": "node scripts/rodada-da-squad/aplicar.ts",
-    "assets:marca": "node docs/design/design-system/system/scripts/gerar-marca.mjs && python docs/design/design-system/system/scripts/build-favicons.py",
+    "assets:marca": "node docs/design/design-system/system/scripts/gerar-marca.mjs && python docs/design/design-system/system/scripts/gerar-bocao.py",
     "typecheck": "tsc -b && tsc -p tsconfig.test.json",
     "test": "node --no-experimental-webstorage ./node_modules/vitest/vitest.mjs run",
     "preview": "vite preview",

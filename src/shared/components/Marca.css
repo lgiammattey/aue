@@ -1,0 +1,2 @@
+/* Altura pelo tamanho de fonte de quem envolve, como o wordmark de texto que ela substitui. */
+.marca-aue { display: inline-block; flex: none; height: 1.25em; width: auto; vertical-align: middle; overflow: visible; }

@@ -107,6 +107,32 @@ A hierarquia tipográfica une brutalismo esportivo e legibilidade social:
 3. **Monospaçada:** `ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace`.
    - Uso restrito: Eyebrows técnicos, timestamps (`2min`, `1h`), duração de áudio (`0:07`; no player do card e do perfil é sans, exceção do Luiz de 21/10/2026), links curtos (`aue.gg/x1/9f2a`), posições numéricas de ranking.
 
+### 3.1 Casca da comunidade (decisão do Luiz, 21/12/2026)
+
+No feed, na conversa, na navegação e nos blocos laterais (`.app--mural`) vale esta seção, e não os itens acima nem a escala abaixo. Arena, X1, cartão de compartilhamento e páginas públicas seguem em Anton e Archivo.
+
+| Papel | Família e peso | Tamanho |
+|---|---|---|
+| Título do post | Bricolage Grotesque 800 | 22px (26px dentro da conversa, 24px a partir de 1700px) |
+| Corpo e resposta | Source Sans 3 400 | 16px |
+| Autor | Source Sans 3 600 | 13px |
+| Tempo | Source Sans 3 400, números tabulares | 13px |
+| Categoria | Source Sans 3 700 | 13px |
+| Nota | Anton 400 | 36px |
+| Navegação e filtros | Source Sans 3 600 ou 700 | 15px |
+| Ações | Source Sans 3 600, sem fundo em repouso, alvo de 44px | 14px |
+| Título de bloco lateral | Bricolage Grotesque 700, sem caixa alta | 17px |
+
+Fontes auto-hospedadas em `public/fonts/` (licença OFL). Estilo em `src/features/novo-aue/tipografiaComunidade.css`.
+
+### 3.2 Marca (decisão do Luiz, 21/12/2026)
+
+A marca é o **Bocão arrotando**: balão `#ff5500` com cara marrenta e boca aberta, ao lado de "auê" em Bricolage Grotesque 800 convertida em curvas. Substitui o wordmark `AUÊ!` e o ícone `A!`; onde os itens abaixo falam em wordmark em Anton, vale esta seção. A Bolha da Arena não muda.
+
+- No app, use o componente `<Marca />` (`src/shared/components/Marca.tsx`). O nome herda a cor do texto; o balão não muda de cor.
+- Ícones e og-image saem de `npm run assets:marca` (`scripts/gerar-bocao.py`). Não edite os arquivos gerados.
+- Em 16px e no `favicon.svg` vai a versão simplificada, sem olhos nem riscos.
+
 ### Escala de Tamanhos
 - `Display 2xl`: `clamp(60px, 19vw, 92px)` — Score revelado
 - `Display xl`: `clamp(48px, 15vw, 64px)` — Score em repouso / Card compartilhado
@@ -136,7 +162,7 @@ Base no grid de 8px:
 
 Fundo chapado vale para a página inteira, não só para o `body`. A tela é uma superfície contínua; a hierarquia vem de espaço, tamanho, peso e, no máximo, uma linha de 1px (`--border`) entre blocos.
 
-Na home comunitária, a lista de posts é uma coluna de leitura contínua: texto e áudio comuns usam divisores finos; prévia de mídia e resultado de X1 podem receber moldura funcional. A lista mostra só os posts; tocar no post abre a conversa, onde ficam as respostas. No feed e na conversa a interface usa Archivo, linha fina no lugar de moldura e ações em pílula. A ação de comentar precede ações de jogo em posts comuns.
+Na home comunitária, a lista de posts é uma coluna de leitura contínua: texto e áudio comuns usam divisores finos; prévia de mídia e resultado de X1 podem receber moldura funcional. A lista mostra só os posts; tocar no post abre a conversa, onde ficam as respostas. No feed e na conversa a interface segue a tipografia do §3.1, linha fina no lugar de moldura e ações sem fundo em repouso. A ação de comentar precede ações de jogo em posts comuns.
 
 **Pode ser card** (borda + `--surface` + raio):
 - item discreto e repetível de uma lista: post/resenha, resultado de X1, comunidade numa grade;

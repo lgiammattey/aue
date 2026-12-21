@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# APOSENTADO em 21/12/2026: desenha o antigo "A!" e sobrescreveria a marca. Use gerar-bocao.py.
 # -*- coding: utf-8 -*-
 """
 Gerador do conjunto de ícones do Auê! — favicon, iOS, Android e prévia de link.

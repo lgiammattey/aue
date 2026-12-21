@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auê · proposta de tipografia e logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..900&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px; background: #e9eaee; color: #111827; font-family: Archivo, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  .nota-pagina { margin: 0 0 20px; font-size: 14px; color: #4b5563; max-width: 760px; }
+  .colunas { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  figure { margin: 0; width: 375px; }
+  figcaption { margin-bottom: 8px; font-weight: 800; font-size: 14px; }
+  .tela { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #d1d5db; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #e5e7eb; }
+  header svg.lockup { height: 30px; width: auto; }
+  .criar { margin-left: auto; border: 0; border-radius: 999px; padding: 11px 16px; background: #ff5500; color: #fff; font: inherit; font-size: 14px; font-weight: 700; }
+  .abas { display: flex; gap: 20px; padding: 0 16px; border-bottom: 1px solid #e5e7eb; }
+  .abas span { padding: 12px 0 10px; font-size: 14px; font-weight: 700; color: #4b5563; }
+  .abas span.on { color: #111827; border-bottom: 3px solid #ff5500; }
+  article { padding: 14px 16px; border-bottom: 1px solid #e5e7eb; }
+  .meta { display: flex; gap: 6px; align-items: center; font-size: 12px; color: #5b6472; }
+  .av { width: 22px; height: 22px; border-radius: 50%; background: #e5e7eb; }
+  .cat { font-weight: 700; color: #c2410c; }
+  .zoeira { color: #15803d; }
+  h2 { margin: 8px 0 4px; font-size: 18px; line-height: 1.3; font-weight: 700; }
+  p { margin: 4px 0 8px; font-size: 14px; line-height: 1.45; }
+  .audio { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 12px 8px 8px; background: #fff1e8; border-radius: 14px; }
+  .play { width: 40px; height: 40px; border-radius: 50%; background: #ff5500; color: #fff; display: grid; place-items: center; flex: none; }
+  .onda { flex: 1; height: 16px; background: repeating-linear-gradient(90deg, #f8a06c 0 3px, transparent 3px 7px); }
+  .dur { font-size: 12px; color: #6b7280; }
+  .nota { text-align: center; border-left: 1px solid #f6c3a3; padding-left: 12px; color: #c2410c; }
+  .nota small { display: block; font-size: 9px; font-weight: 700; color: #5b6472; }
+  .nota b { font-size: 26px; line-height: 1; }
+  .acoes { display: flex; gap: 8px; margin-top: 10px; }
+  .acoes span { padding: 9px 14px; border-radius: 999px; background: #eef0f3; font-size: 13px; font-weight: 700; color: #374151; }
+
+  /* A: Bricolage nos títulos, Source Sans 3 na leitura, Anton só na nota */
+  .a { font-family: 'Source Sans 3', sans-serif; color: #211a16; }
+  .a .criar, .a .abas span { font-family: 'Source Sans 3', sans-serif; font-size: 15px; }
+  .a .meta { font-size: 13px; }
+  .a .cat { color: #c2410c; } .a .zoeira { color: #15803d; }
+  .a h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; margin-top: 10px; }
+  .a p { font-size: 16px; }
+  .a .nota b { font-family: Anton, sans-serif; font-weight: 400; font-size: 36px; }
+  .a .nota small { font-size: 11px; }
+  .a .acoes { margin-left: -10px; gap: 2px; }
+  .a .acoes span { background: none; font-size: 14px; font-weight: 600; color: #5b6472; }
+
+  /* B: Anton + Archivo, só mexendo na hierarquia */
+  .b h2 { font-weight: 800; font-size: 21px; line-height: 1.18; letter-spacing: -.01em; }
+  .b p { font-size: 16px; }
+  .b .meta { font-size: 13px; font-weight: 500; }
+  .b .cat { font-weight: 800; }
+  .b .nota b { font-family: Anton, sans-serif; font-weight: 400; font-size: 34px; }
+  .b .acoes { margin-left: -10px; gap: 2px; }
+  .b .acoes span { background: none; color: #5b6472; }
+
+  .marca { font-family: Anton, sans-serif; font-size: 28px; color: #ff5500; }
+  .logos { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+  .logos > div { background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: center; font-size: 12px; }
+  .logos > div.escuro { background: #0a0b0e; color: #fff; }
+</style>
+</head>
+<body>
+<h1>Tipografia e logo: hoje e duas direções</h1>
+<p class="nota-pagina">Simulação da home no celular, com conteúdo de exemplo. A e B já usam a logo nova como veio no arquivo. Os ajustes que os especialistas pediram na logo ainda não foram desenhados.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="bocao" viewBox="0 0 128 128">
+    <path fill="#F9783F" d="M24 15Q49 8 88 11C107 12 121 23 121 42v23c0 20-10 31-29 34l-40 4-24 15c-3 2-6 0-6-4l2-15C12 96 7 86 7 71V40c0-14 6-22 17-25Z"/>
+    <path fill="#211A16" d="M27 47q12-1 26 2l-2 7-7-1-2 6h-7l1-6-8-1ZM72 44q10-7 24-8l1 8-9 3-2 7-7 2 1-6-4 1Z"/>
+    <path fill="#211A16" d="M43 76q19 1 33-3 11-3 20-10l5 6C90 79 70 86 43 83Z"/>
+  </symbol>
+  <symbol id="lockup" viewBox="0 0 365 108">
+    <use href="#bocao" x="3" y="1" width="106" height="106"/>
+    <g fill-rule="evenodd" fill="currentColor" transform="translate(126 2) scale(0.86)"><path d="M10 45C20 35 32 31 47 31C67 31 83 41 83 62V110H67V101C61 108 52 112 41 112C21 112 8 102 8 87C8 71 21 62 42 62H66V59C66 50 59 46 47 46C38 46 30 48 23 54ZM66 76H43C32 76 25 80 25 87C25 94 31 98 42 98C54 98 66 92 66 81Z"/><path d="M96 33H114V78C114 90 120 96 132 96C143 96 151 88 151 75V33H169V110H152V99C146 107 137 112 125 112C106 112 96 100 96 81Z"/><path d="M221 31C244 31 260 47 260 69V78H197C200 90 209 97 222 97C233 97 241 93 248 88L258 99C249 108 236 112 221 112C197 112 179 95 179 72C179 48 197 31 221 31ZM197 64H242C240 53 232 46 221 46C209 46 200 53 197 64Z"/><path d="M203 21L215 8H226L238 21H227L220.5 14L214 21Z"/></g>
+  </symbol>
+</svg>
+
+<div class="colunas"></div>
+
+<template id="posts">
+  <div class="abas"><span class="on">Início</span><span>Em alta</span></div>
+  <article>
+    <div class="meta"><i class="av"></i><span class="cat">Arroto</span>· <span>ze_do_refri</span> · <span>2 h</span></div>
+    <h2>Esse saiu depois de dois litro de guaraná</h2>
+    <div class="audio"><span class="play">▶</span><span class="onda"></span><span class="dur">0:07</span><span class="nota"><small>NOTA</small><b>88</b></span></div>
+    <div class="acoes"><span>♡ 12</span><span>Comentar 5</span><span>Compartilhar</span></div>
+  </article>
+  <article>
+    <div class="meta"><i class="av"></i><span class="cat zoeira">Zoeira</span>· <span>marcia.burp</span> · <span>1 d</span></div>
+    <h2>Alguém consegue gravar igual a esse cara? Desafio lançado</h2>
+    <p>Tentei três vezes aqui e o máximo foi um soluço. Manda o seu nos comentários que eu quero ver quem chega perto.</p>
+    <div class="acoes"><span>♡ 4</span><span>Comentar 2</span><span>Compartilhar</span></div>
+  </article>
+</template>
+
+<div class="logos">
+  <div><svg width="240" height="71" style="color:#211a16"><use href="#lockup"/></svg>Fundo claro</div>
+  <div class="escuro"><svg width="240" height="71" style="color:#fff8ee"><use href="#lockup"/></svg>Fundo escuro</div>
+  <div><svg width="128" height="128"><use href="#bocao"/></svg>Símbolo 128</div>
+  <div><svg width="32" height="32"><use href="#bocao"/></svg>32 px</div>
+  <div><svg width="16" height="16"><use href="#bocao"/></svg>16 px</div>
+</div>
+
+<script>
+  const variantes = [
+    ['', 'Hoje: Archivo em quase tudo', '<span class="marca">AUÊ!</span>'],
+    ['a', 'A (Davi recomenda): Bricolage + Source Sans', null],
+    ['b', 'B: Anton + Archivo, nova hierarquia', null],
+  ];
+  const posts = document.getElementById('posts').innerHTML;
+  document.querySelector('.colunas').innerHTML = variantes.map(([classe, titulo, marca]) =>
+    `<figure><figcaption>${titulo}</figcaption><div class="tela ${classe}"><header>${marca ?? '<svg class="lockup" viewBox="0 0 365 108" style="width:101px;color:#211a16"><use href="#lockup"/></svg>'}<button class="criar">Criar post</button></header>${posts}</div></figure>`
+  ).join('');
+</script>
+</body>
+</html>

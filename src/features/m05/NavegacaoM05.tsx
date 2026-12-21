@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import { Link, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { areaDaNavegacaoM05 } from './areaDaNavegacaoM05';
@@ -44,7 +45,7 @@ export function MolduraM05({ idioma = 'pt', children }: { readonly idioma?: Idio
   return (
     <div className="m05-moldura">
       <aside className="m05-moldura__lateral">
-        <Link className="m05-marca" to={idioma === 'en' ? '/en' : '/'} aria-label={idioma === 'en' ? 'Auê home' : 'Auê, página inicial'}>AUÊ<span>!</span></Link>
+        <Link className="m05-marca" to={idioma === 'en' ? '/en' : '/'} aria-label={idioma === 'en' ? 'Auê home' : 'Auê, página inicial'}><Marca /></Link>
         <NavegacaoM05 idioma={idioma} />
       </aside>
       <div className="m05-moldura__miolo">{children}</div>

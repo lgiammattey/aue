@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import { useCallback, useEffect, useRef, useState, type RefObject, type ReactNode } from 'react';
 import type { CapturaPcmV2, FalhaCapturaPcmV2 } from '../../portas/capturaPcmV2';
 import type { CapturaDeAudio } from '../../portas/captura';
@@ -583,7 +584,7 @@ export function ArenaV2({
     <main className={`arena-v2 arena-v2--${estado}${experienciaM05 ? ' arena-v2--m05' : ''}`}>
       <header className="arena-v2__cabecalho">
         <div className="arena-v2__identidade">
-          <a href="/" className="arena-v2__marca">AUÊ<span>!</span></a>
+          <a href="/" className="arena-v2__marca" aria-label="Auê, página inicial"><Marca /></a>
           <span className="arena-v2__beta">{t.beta}</span>
         </div>
         <nav aria-label={t.cabecalho.navegacaoAria}>

@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import {
   useCallback,
   useContext,
@@ -230,10 +231,8 @@ function Casca({ children }: { readonly children: ReactNode }) {
 
               <div className="forum-lateral">
                 <Link className="forum-marca" to="/" aria-label="Auê!, página inicial">
-                  <span className="forum-marca__cheia">AUÊ!</span>
-                  <span className="forum-marca__curta" aria-hidden="true">
-                    A!
-                  </span>
+                  <span className="forum-marca__cheia"><Marca /></span>
+                  <span className="forum-marca__curta" aria-hidden="true"><Marca soSimbolo /></span>
                 </Link>
                 <Navegacao ativo={itemAtivoDe(local.pathname)} papelEhVisitante={visitante} />
                 <div className="forum-lateral__rodape">

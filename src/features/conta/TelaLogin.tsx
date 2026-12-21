@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -63,7 +64,7 @@ export const TelaLogin: React.FC<TelaLoginProps> = ({ portaConta }) => {
       <div className="login-centro">
         <div className="login-cartao">
           <Link className="publico-marca" to="/" aria-label="Auê! início">
-            auê<span>!</span>
+            <Marca />
           </Link>
           <h1>{TITULOS[passo]}</h1>
           {passo === 'senha' ? (

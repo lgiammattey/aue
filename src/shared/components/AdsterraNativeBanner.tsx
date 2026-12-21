@@ -21,7 +21,7 @@ export const AdsterraNativeBanner = memo(function AdsterraNativeBanner({
         <iframe
           ref={observarFrame}
           title={rotulo}
-          sandbox="allow-scripts"
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
           allow="autoplay 'none'; microphone 'none'; camera 'none'"
           referrerPolicy="no-referrer"
           loading="lazy"

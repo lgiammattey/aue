@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auê · logo Bocão, rodada 2</title>
+<style>
+  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 700 800; src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2'), url('../../../public/fonts/bricolage-grotesque-latin.woff2') format('woff2'); }
+  body { margin: 0; padding: 20px; background: #e9eaee; color: #111827; font: 14px system-ui, sans-serif; }
+  h1 { margin: 0 0 12px; font-size: 19px; }
+  .linha { display: grid; grid-template-columns: 110px repeat(5, auto); justify-content: start; align-items: center; gap: 22px; background: #fff; border-radius: 14px; padding: 14px 20px; margin-bottom: 12px; }
+  .escuro { background: #0a0b0e; border-radius: 10px; padding: 10px 14px; color: #fff8ee; }
+  .claro { color: #211a16; }
+  .tam { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #6b7280; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<h1>Logo Bocão, rodada 2: laranja #ff5500, boca aberta e nome mais pesado</h1>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <path id="balao" fill="#ff5500" d="M24 15Q49 8 88 11C107 12 121 23 121 42v23c0 20-10 31-29 34l-40 4-24 15c-3 2-6 0-6-4l2-15C12 96 7 86 7 71V40c0-14 6-22 17-25Z"/>
+    <g id="cara-marra" fill="#211a16">
+      <path d="M25 33l32 10-3 10-32-10ZM103 30L71 43l4 10 31-12Z"/>
+      <circle cx="43" cy="58" r="5.5"/><circle cx="85" cy="57" r="5.5"/>
+    </g>
+  </defs>
+
+  <symbol id="s1" viewBox="0 0 128 128">
+    <use href="#balao"/><use href="#cara-marra"/>
+    <path fill="#211a16" d="M34 71Q66 76 101 65Q98 95 69 97Q41 98 34 71Z"/>
+    <path fill="#ff5500" d="M52 92Q67 79 85 89Q70 97 52 92Z"/>
+  </symbol>
+
+  <symbol id="s2" viewBox="0 0 128 128">
+    <use href="#balao"/><use href="#cara-marra"/>
+    <ellipse cx="64" cy="81" rx="21" ry="17" transform="rotate(-14 64 81)" fill="#211a16"/>
+    <ellipse cx="66" cy="90" rx="11" ry="5" transform="rotate(-14 66 90)" fill="#ff5500"/>
+    <path fill="none" stroke="#211a16" stroke-width="5.5" stroke-linecap="round" d="M92 72l15-7M95 83l17 0M91 93l13 7"/>
+  </symbol>
+
+  <symbol id="s3" viewBox="0 0 128 128">
+    <use href="#balao"/><use href="#cara-marra"/>
+    <path fill="#211a16" d="M31 73L103 63Q99 96 69 97Q42 98 31 73Z"/>
+    <path fill="#fff8ee" d="M50 71l13-2 1 12-12 1ZM72 68l12-2 1 10-12 2Z"/>
+  </symbol>
+
+  <symbol id="p16" viewBox="0 0 128 128">
+    <use href="#balao"/>
+    <path fill="#211a16" d="M20 30l40 14-5 17-40-14ZM108 27L68 44l6 16 39-15ZM34 70h62Q94 98 65 98Q36 98 34 70Z"/>
+  </symbol>
+
+  <!-- letras da proposta original, engrossadas; circunflexo mais grosso e mais perto do "e" -->
+  <symbol id="nome-peso" viewBox="0 0 270 118">
+    <g fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="8">
+      <path d="M10 45C20 35 32 31 47 31C67 31 83 41 83 62V110H67V101C61 108 52 112 41 112C21 112 8 102 8 87C8 71 21 62 42 62H66V59C66 50 59 46 47 46C38 46 30 48 23 54ZM66 76H43C32 76 25 80 25 87C25 94 31 98 42 98C54 98 66 92 66 81Z"/>
+      <path d="M96 33H114V78C114 90 120 96 132 96C143 96 151 88 151 75V33H169V110H152V99C146 107 137 112 125 112C106 112 96 100 96 81Z"/>
+      <path d="M221 31C244 31 260 47 260 69V78H197C200 90 209 97 222 97C233 97 241 93 248 88L258 99C249 108 236 112 221 112C197 112 179 95 179 72C179 48 197 31 221 31ZM197 64H242C240 53 232 46 221 46C209 46 200 53 197 64Z"/>
+    </g>
+    <path fill="currentColor" d="M192 24L209 2H233L250 24H233L221 14L209 24Z"/>
+  </symbol>
+</svg>
+<p style="margin:0 0 12px">Dois estilos de nome: no fundo claro, o seu desenho engrossado (letra A). No fundo escuro, o nome em Bricolage, a fonte dos títulos (letra B). Qualquer um funciona nos dois fundos.</p>
+<div id="linhas"></div>
+<script>
+  const nomePeso = (w) => `<svg width="${w}" height="${w * 118 / 270}"><use href="#nome-peso"/></svg>`;
+  const nomeBricolage = `<span style="font:800 62px/1 'Bricolage Grotesque';letter-spacing:-.03em">auê</span>`;
+  const sym = (id, t) => `<svg width="${t}" height="${t}"><use href="#${id}"/></svg>`;
+  const lockup = (id, nome, fundo) => `<div class="${fundo}" style="display:flex;align-items:center;gap:10px">${sym(id, 66)}${nome}</div>`;
+  const tam = (t, id, rotulo) => `<div class="tam">${sym(id, t)}${rotulo}</div>`;
+  document.getElementById('linhas').innerHTML = [['s1', '1 · Bocão'], ['s2', '2 · Arrotando'], ['s3', '3 · Deboche']].map(([id, titulo]) =>
+    `<div class="linha"><b>${titulo}</b>${sym(id, 112)}${lockup(id, nomePeso(132), 'claro')}${lockup(id, nomeBricolage, 'escuro')}${tam(32, id, '32 px')}${tam(16, 'p16', '16 px')}</div>`).join('');
+</script>
+</body>
+</html>

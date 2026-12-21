@@ -8,6 +8,13 @@
  * nada que o Auê não saiba: sem contagem de membros, sem "ativo agora".
  */
 
+import { CAIXA_DA_MARCA, CAMINHO_DO_NOME, DESENHO_DO_SIMBOLO } from '../marca/marcaCaminhos.ts';
+
+/** A mesma marca do app, desenhada na página; o nome segue a cor do texto. */
+const MARCA =
+  `<svg viewBox="${CAIXA_DA_MARCA.x} ${CAIXA_DA_MARCA.y} ${CAIXA_DA_MARCA.largura} ${CAIXA_DA_MARCA.altura}" height="36" aria-hidden="true">` +
+  `${DESENHO_DO_SIMBOLO}<path fill="currentColor" d="${CAMINHO_DO_NOME}"/></svg>`;
+
 export interface GrupoParaPagina {
   readonly slug: string;
   readonly nome: string;
@@ -125,7 +132,7 @@ export function montarPaginaDoGrupo(grupo: GrupoParaPagina, origem: string): str
       * { box-sizing: border-box; }
       body { margin:0; background:var(--bg); color:var(--fg); font-family:Archivo,system-ui,sans-serif; line-height:1.5; }
       main { max-width:640px; margin:0 auto; padding:24px 16px calc(48px + env(safe-area-inset-bottom)); }
-      a.marca { font-family:Anton,Impact,sans-serif; font-size:24px; color:var(--fg); text-decoration:none; }
+      a.marca { display:inline-flex; align-items:center; min-height:44px; color:var(--fg); }
       h1 { font-family:Anton,Impact,sans-serif; font-weight:400; font-size:40px; line-height:1.1; margin:24px 0 8px; overflow-wrap:anywhere; }
       .etiqueta { display:inline-block; font:12px ui-monospace,monospace; text-transform:uppercase; color:var(--muted); background:var(--surface); border:1px solid var(--border); padding:2px 8px; border-radius:6px; }
       img.capa { display:block; width:96px; height:96px; object-fit:cover; border-radius:20px; margin-top:16px; background:var(--surface); }
@@ -138,7 +145,7 @@ export function montarPaginaDoGrupo(grupo: GrupoParaPagina, origem: string): str
   </head>
   <body>
     <main>
-      <a class="marca" href="/" aria-label="Auê! início">AUÊ!</a>
+      <a class="marca" href="/" aria-label="Auê! início">${MARCA}</a>
       <h1>${escaparHtml(grupo.nome)}</h1>
       <span class="etiqueta">${ROTULO[grupo.plataforma]}</span>
 ${grupo.imagemUrl ? `      <img class="capa" src="${escaparHtml(grupo.imagemUrl)}" alt="" width="96" height="96" />\n` : ''}      <p class="texto">${escaparHtml(grupo.descricao)}</p>

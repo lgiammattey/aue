@@ -1,3 +1,4 @@
+import { Marca } from '../../shared/components/Marca';
 import { memo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { NotificacaoDeMencao } from '../../portas/forum';
@@ -106,7 +107,7 @@ export const BarraSuperior = memo(function BarraSuperior({
           </button>
 
           <Link to="/" className="topbar-brand-mobile" aria-label="Auê mobile" onClick={() => selecionarModo('inicio')}>
-            Auê<span className="topbar-brand-mobile__bang">!</span>
+            <Marca />
           </Link>
         </div>
 
@@ -172,7 +173,7 @@ export const BarraSuperior = memo(function BarraSuperior({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="topbar-drawer-head">
-              <span className="topbar-drawer-brand">Auê!</span>
+              <span className="topbar-drawer-brand"><Marca rotulo="Auê" /></span>
               <button
                 type="button"
                 className="topbar-drawer-close"

@@ -67,9 +67,6 @@
   .m05-app { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   .m05-moldura { display: block; }
   .m05-moldura__lateral { display: none; }
-  .m05-app .aviso-maioridade {
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-  }
 
   .m05-nav--mobile {
     display: grid;

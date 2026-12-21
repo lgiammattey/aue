@@ -4,8 +4,8 @@ import { CascaInformativaOpenDesign } from '../novo-aue/CascaInformativaOpenDesi
 
 import './LayoutPublico.css';
 
-export const MolduraPublica: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  return <CascaInformativaOpenDesign>{children}</CascaInformativaOpenDesign>;
+export const MolduraPublica: React.FC<{ children: React.ReactNode; lateral?: React.ReactNode }> = ({ children, lateral }) => {
+  return <CascaInformativaOpenDesign lateral={lateral}>{children}</CascaInformativaOpenDesign>;
 };
 
 export const LayoutPublico: React.FC<{
@@ -15,8 +15,9 @@ export const LayoutPublico: React.FC<{
   children: React.ReactNode;
   mostrarCta?: boolean;
   ocultarHeroPadrao?: boolean;
-}> = ({ eyebrow, titulo, resumo, children, mostrarCta = true, ocultarHeroPadrao = false }) => (
-  <MolduraPublica>
+  lateral?: React.ReactNode;
+}> = ({ eyebrow, titulo, resumo, children, mostrarCta = true, ocultarHeroPadrao = false, lateral }) => (
+  <MolduraPublica lateral={lateral}>
     <section className="publico-shell">
       {!ocultarHeroPadrao && (
         <section className="publico-hero">

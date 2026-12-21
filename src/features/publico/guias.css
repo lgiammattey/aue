@@ -1,12 +1,8 @@
 /* Guias públicos na mesma linha do feed: fundo cinza, coluna branca, linha fina no lugar de caixa. */
-.app.od-informativo:has(.guia) { background: #f2f3f5; }
-.app.od-informativo:has(.guia) .od-informativo__main { max-width: none; width: 100%; background: transparent; grid-column: 2 / -1; }
-.app.od-informativo:has(.guia) :is(.topbar-search-wrap, .topbar-search-mobile-button, .topbar-desktop-title) { display: none; }
-.app.od-informativo:has(.guia) .topbar { background: #f2f3f5; }
-.app.od-informativo .publico-shell:has(.guia) { max-width: none; margin: 0; padding: 0; }
+.app .publico-shell:has(.guia) { max-width: none; margin: 0; padding: 0; }
 
-.publico-site .guia { display: grid; grid-template-columns: minmax(0, 780px) 280px; justify-content: center; gap: 24px; align-items: start; color: #111827; font-family: var(--font-body, Archivo, sans-serif); }
-.publico-site .guia__corpo { min-width: 0; background: #fff; padding: 28px 36px 56px; }
+.publico-site .guia { color: #111827; font-family: var(--font-body, Archivo, sans-serif); }
+.publico-site .guia__corpo { min-width: 0; background: #fff; padding: 24px 8px 56px; }
 .publico-site .guia h1 { margin: 0; font: 400 clamp(36px, 6vw, 56px)/1.05 var(--font-display, Anton, sans-serif); text-transform: none; }
 .publico-site .guia h2 { margin: 0 0 8px; font: 800 24px/1.25 var(--font-body, Archivo, sans-serif); text-transform: none; }
 .publico-site .guia h3 { margin: 0; font: 800 18px/1.3 var(--font-body, Archivo, sans-serif); text-transform: none; }
@@ -39,30 +35,20 @@
 .publico-site .guia .guia__fim { margin-top: 36px; border-top: 1px solid #e5e7eb; }
 .publico-site .guia__fim > div { margin-top: 10px; }
 
-.publico-site .guia__lateral { position: sticky; top: 0; max-height: 100svh; overflow-y: auto; padding: 28px 0; scrollbar-width: none; }
-.publico-site .guia__lateral h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #5b6472; }
-.publico-site .guia__lateral a + h4 { margin-top: 24px; }
-.publico-site .guia__lateral a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
-.publico-site .guia__lateral a:hover { color: #c2410c; }
+.guia__lateral { color: #111827; font-family: var(--font-body, Archivo, sans-serif); }
+.guia__lateral h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #5b6472; }
+.guia__lateral a + h4 { margin-top: 24px; }
+.guia__lateral a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: inherit; text-decoration: none; }
+.guia__lateral a:hover { color: #c2410c; }
 .publico-site .guia__pilulas { display: none; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
 .publico-site .guia__pilulas a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #eef0f3; font-size: 13px; font-weight: 700; }
 
-@media (max-width: 1179px) {
-  .publico-site .guia { grid-template-columns: minmax(0, 780px); }
-  .publico-site .guia__lateral { display: none; }
-  .publico-site .guia__pilulas { display: flex; }
-}
+@media (min-width: 1180px) { .publico-site .guia__pilulas { display: none; } }
+@media (max-width: 1179px) { .publico-site .guia__pilulas { display: flex; } }
 @media (max-width: 760px) {
-  .publico-site .guia { grid-template-columns: minmax(0, 1fr); }
   .publico-site .guia__corpo { padding: 20px 16px 40px; }
   .publico-site .guia .guia-arena__hero { flex-direction: column; align-items: flex-start; }
   .publico-site .guia .guia-arena__hero img { width: 100%; max-width: 260px; align-self: center; }
   .publico-site .guia__texto--com-arte { flex-direction: column; }
   .publico-site .guia__texto > img { width: 100%; max-width: 240px; }
-}
-@media (min-width: 1700px) {
-  .publico-site .guia { grid-template-columns: minmax(0, 940px) 340px; }
-}
-@media (min-width: 2100px) {
-  .app.od-informativo:has(.guia) { zoom: 1.25; min-height: 80svh; }
 }

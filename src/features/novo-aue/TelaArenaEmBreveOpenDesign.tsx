@@ -14,6 +14,7 @@ import './TelaArenaEmBreveOpenDesign.css';
 export function TelaArenaEmBreveOpenDesign() {
   const navigate = useNavigate();
   const [autenticado, setAutenticado] = useState(false);
+  const [busca, setBusca] = useState('');
   const [meuPerfil, setMeuPerfil] = useState<PerfilPublico | null>(null);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export function TelaArenaEmBreveOpenDesign() {
         aoEntrar={() => navigate('/login?modo=entrar')}
       />
       <main className="od-arena-coming__main">
-        <BarraSuperior busca="" estaAutenticado={autenticado} meuPerfil={meuPerfil} aoBuscar={() => undefined} aoEntrar={() => navigate('/login?modo=entrar')} mostrarBusca={false} />
+        <BarraSuperior busca={busca} aoBuscar={setBusca} estaAutenticado={autenticado} meuPerfil={meuPerfil} aoEnviarBusca={(termo) => navigate(`/?busca=${encodeURIComponent(termo)}`)} aoEntrar={() => navigate('/login?modo=entrar')} />
         <section className="od-arena-coming__content" aria-labelledby="arena-em-breve-titulo">
           <header className="od-arena-coming__hero">
             <span className="od-arena-coming__badge">Arena · em breve</span>

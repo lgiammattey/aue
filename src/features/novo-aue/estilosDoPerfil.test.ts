@@ -23,13 +23,13 @@ describe('estilos do perfil, barra superior e ficha de jogada', () => {
     expect(css).toMatch(/padding-bottom:\s*calc\(24px \+ env\(safe-area-inset-bottom/);
   });
 
-  it('barra superior do celular: 52px + topo seguro, links com 44px de toque e sem overflow-x/!important', () => {
+  it('barra superior do celular mantém topo seguro e busca, menu e abas tocáveis', () => {
     const css = ler('./BarraSuperior.css');
     const sem = css.replace(/\/\*[\s\S]*?\*\//g, '');
-    expect(sem).toMatch(/header\.topbar\s*\{[^}]*min-height:\s*calc\(52px \+ env\(safe-area-inset-top/);
-    expect(sem).toMatch(/\.topbar-nav-link\s*\{[^}]*min-height:\s*44px/);
-    expect(sem).toMatch(/\.topbar \.top-actions \.icon-btn\.topbar-login\s*\{[^}]*min-height:\s*44px/);
-    expect(sem).not.toContain('overflow-x');
+    expect(sem).toMatch(/header\.topbar\s*\{[^}]*min-height:\s*calc\(56px \+ env\(safe-area-inset-top/);
+    expect(sem).toMatch(/\.topbar-menu-btn\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/);
+    expect(sem).toMatch(/\.topbar-search-mobile-button\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/);
+    expect(sem).toMatch(/\.topbar-quick-pill\s*\{[^}]*min-height:\s*44px/);
     expect(sem).not.toContain('!important');
   });
 

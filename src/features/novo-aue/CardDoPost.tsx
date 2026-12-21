@@ -94,7 +94,9 @@ export const CardDoPost = memo(function CardDoPost({
   const notaDoAudio = emIngles ? 'Score' : 'Nota';
   const salvar = salvo ? (emIngles ? 'Saved' : 'Salvo') : (emIngles ? 'Save' : 'Salvar');
   const compartilhar = emIngles ? 'Share' : 'Compartilhar';
-  const comentariosDoPost = emIngles ? `${post.respostasTotal} comments` : `${post.respostasTotal} comentários`;
+  const comentariosDoPost = emIngles
+    ? `${post.respostasTotal} ${post.respostasTotal === 1 ? 'comment' : 'comments'}`
+    : `${post.respostasTotal} ${post.respostasTotal === 1 ? 'comentário' : 'comentários'}`;
 
   const autorInicial = (post.autorNome || post.autorHandle || '?').charAt(0).toUpperCase();
   const ePessoal = post.origem === 'pessoal';
@@ -115,6 +117,9 @@ export const CardDoPost = memo(function CardDoPost({
       : post.anexo
         ? null
         : detectarLinkDeVideo(post.corpo) ?? detectarLinkDeVideo(post.titulo);
+  const textoSemUrlDuplicada = video
+    ? textoPrincipal.replace(/https?:\/\/(?:www\.)?(?:youtu\.be|youtube\.com|tiktok\.com)\/[^\s]+/gi, '').trim()
+    : textoPrincipal;
 
   const aoCompartilhar = async () => {
     const id = post.id.replace(/^(topico|causo)-/, '');
@@ -217,20 +222,22 @@ export const CardDoPost = memo(function CardDoPost({
               <time dateTime={post.criadoEm} className="post-meta-time">
                 {formatarTempoRelativo(post.criadoEm, idioma)}
               </time>
+              <span className="post-meta-dot" aria-hidden="true">·</span>
+              <span className="post-category" data-categoria={tagDoPost}>{tagDoPost}</span>
             </div>
           </div>
 
-          <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} />
+          <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} aoDesafiar={aoDesafiar} alvoDesafio={post.autorHandle} />
         </header>
 
-        {mostrarTitulo && (
+        {mostrarTitulo && !(video && textoSemUrlDuplicada.includes(tituloExibivel.trim())) && (
           <div className="post-topic-tag">
             <span className="post-topic-tag__label">{tituloExibivel}</span>
           </div>
         )}
 
-        {textoPrincipal && (
-          <p className="post-body">{textoPrincipal}</p>
+        {textoSemUrlDuplicada && (
+          <p className="post-body">{textoSemUrlDuplicada}</p>
         )}
 
         {temAudio && (
@@ -285,6 +292,20 @@ export const CardDoPost = memo(function CardDoPost({
           <div className="post-actions-bar post-actions--twitter" role="toolbar" aria-label="Ações do post">
             <button
               type="button"
+              className={`action-btn action-btn--reply${threadAberta ? ' is-active' : ''}`}
+              onClick={aoAbrirComentarios}
+              aria-label={emIngles ? `Comment, ${comentariosDoPost}` : `Comentar, ${comentariosDoPost}`}
+              title={emIngles ? 'View replies' : (threadAberta ? 'Recolher comentários' : 'Ver comentários')}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 4.5H4a2 2 0 00-2 2v9a2 2 0 002 2h9l5 3.5v-3.5h2a2 2 0 002-2v-9a2 2 0 00-2-2z" />
+                <path d="M8 11h.01M12 11h.01M16 11h.01" strokeWidth="2.4" />
+              </svg>
+              <span className="action-btn__count">{emIngles ? 'Comment' : 'Comentar'} {post.respostasTotal}</span>
+            </button>
+
+            <button
+              type="button"
               className={`action-btn action-btn--like${minhas.includes('like') ? ' is-active' : ''}`}
               onClick={aoDispararCurtir}
               disabled={!aoCurtir}
@@ -298,23 +319,6 @@ export const CardDoPost = memo(function CardDoPost({
               <span className="action-btn__count" aria-live="polite">{reacoes?.like ?? 0}</span>
               <span className="sr-only">Curtir</span>
             </button>
-
-            <button
-              type="button"
-              className={`action-btn action-btn--reply${threadAberta ? ' is-active' : ''}`}
-              onClick={aoAbrirComentarios}
-              aria-label={comentariosDoPost}
-              title={emIngles ? 'View replies' : (threadAberta ? 'Recolher comentários' : 'Ver comentários')}
-            >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20 4.5H4a2 2 0 00-2 2v9a2 2 0 002 2h9l5 3.5v-3.5h2a2 2 0 002-2v-9a2 2 0 00-2-2z" />
-                <path d="M8 11h.01M12 11h.01M16 11h.01" strokeWidth="2.4" />
-              </svg>
-              <span className="action-btn__count">{post.respostasTotal}</span>
-              <span className="sr-only">comentários</span>
-            </button>
-
-            <span className="post-tag-pill">{tagDoPost}</span>
 
             {salvo !== undefined && (
               <button
@@ -347,18 +351,6 @@ export const CardDoPost = memo(function CardDoPost({
               <span className="sr-only">Compartilhar</span>
             </button>
 
-            {aoDesafiar && (
-              <button
-                type="button"
-                className="action-btn action-btn--challenge"
-                onClick={aoDesafiar}
-                aria-label={post.autorHandle ? `Desafiar @${post.autorHandle}` : 'Desafiar'}
-                title={post.autorHandle ? `Desafiar @${post.autorHandle}` : 'Desafiar'}
-              >
-                <span aria-hidden="true">⚔️</span>
-                <span className="action-btn__count">Puxar X1</span>
-              </button>
-            )}
           </div>
         </footer>
       </div>

@@ -31,7 +31,7 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
   it('abre o Feed da comunidade diretamente na raiz "/" para o visitante', async () => {
     render(<App />);
     expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: '+ Postar arroto' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Criar post' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Arroto' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'História' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Dúvida' })).toBeTruthy();
@@ -60,7 +60,7 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
     render(<App />);
 
     expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: '+ Postar arroto' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Criar post' })).toBeTruthy();
   });
 
   it('mantém "/feed" na nova casca unificada, sem ressuscitar o feed legado', async () => {
@@ -101,7 +101,7 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
     window.history.pushState({}, 'Feed', '/feed');
     render(<App />);
     expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: '+ Postar arroto' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Criar post' })).toBeTruthy();
   });
 
   it('não abre o duelo com a flag desligada', async () => {

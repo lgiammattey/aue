@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 import { LayoutPublico } from './LayoutPublico';
@@ -24,12 +24,16 @@ describe('casca das páginas públicas', () => {
   it('usa a mesma navegação da rede', () => {
     const navegacao = montar();
 
-    expect(navegacao.textContent).toContain('Início');
-    expect(navegacao.textContent).toContain('Ranking');
-    expect(navegacao.textContent).toContain('Grupos Zap');
-    expect(navegacao.textContent).toContain('Seguindo');
-    expect(navegacao.textContent).toContain('Perfil');
-    expect(navegacao.textContent).toContain('ARROTAR');
+    const nav = within(navegacao);
+    for (const nome of ['Início', 'Em alta', 'Arrotos']) {
+      expect(nav.getByRole('button', { name: nome })).toBeTruthy();
+    }
+    for (const [nome, destino] of [['Como arrotar', '/como-arrotar'], ['Tipos de arroto', '/tipos-de-arroto'], ['Como funciona', '/como-jogar'], ['Privacidade', '/privacidade'], ['Termos', '/termos']]) {
+      expect(nav.getByRole('link', { name: nome }).getAttribute('href')).toBe(destino);
+    }
+    expect(nav.getByRole('button', { name: 'Entrar' })).toBeTruthy();
+    expect(nav.queryByRole('link', { name: 'Ranking' })).toBeNull();
+    expect(nav.queryByRole('link', { name: 'Grupos Zap' })).toBeNull();
   });
 
   it('mantém o conteúdo no centro da casca OpenDesign', () => {

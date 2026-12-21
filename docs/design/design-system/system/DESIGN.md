@@ -38,9 +38,9 @@ colors:
 
 > **Arrote. Receba a nota. Publique sua resenha. Chame os amigos pro X1.**
 
-O Auê! é uma **rede social para arrotadores**, exclusivamente online via **Desktop e Webapp Mobile**. A experiência conecta a adrenalina imediata da **Arena** (a máquina de captura e pontuação de arrotos) à **Tropa** (pessoas que se acompanham) e **comunidades temáticas** estilo Orkut / Reddit.
+O Auê! é uma comunidade de resenha sobre arrotos, exclusivamente online via **Desktop e Webapp Mobile**. O feed e as conversas conduzem a home; Arena e X1 são recursos da comunidade. Reddit orienta densidade, leitura e encadeamento, sem servir de template visual.
 
-Fundo chapado, sem cards flutuantes genéricos, sem gradiente decorativo. Verde ácido (`--accent: #c6ff00`) elétrico usado com critério: no máximo 2 aparições simultâneas por estado.
+Fundo chapado, sem cards flutuantes genéricos, sem gradiente decorativo. A casca social preserva o wordmark e o laranja do Auê (`--aue-accent: #ff5500` no corte claro ativo). Os tokens verdes descritos abaixo pertencem à família de jogo e não mudam a cor da home comunitária.
 
 ---
 
@@ -53,6 +53,8 @@ Este Design System é a referência canônica de UX/UI do Auê!. Não há protó
 ## 2. Cores e Temas
 
 O sistema suporta oficialmente **Tema Escuro** (padrão) e **Tema Claro**, persistido via `localStorage ('bda-theme')`.
+
+**Home comunitária:** o corte claro ativo usa `--aue-accent: #ff5500` para wordmark, ação de criar e seleção principal. O texto e os divisores sustentam a hierarquia do feed; categoria, nota e cada ação secundária não precisam receber laranja. A paleta da Arena permanece própria e não redefine a casca social.
 
 ### 2.1 Tema Escuro (`dark`)
 - `--bg`: `#0a0a08` — Fundo único e contínuo
@@ -134,6 +136,8 @@ Base no grid de 8px:
 
 Fundo chapado vale para a página inteira, não só para o `body`. A tela é uma superfície contínua; a hierarquia vem de espaço, tamanho, peso e, no máximo, uma linha de 1px (`--border`) entre blocos.
 
+Na home comunitária, a lista de posts é uma coluna de leitura contínua: texto e áudio comuns usam divisores finos; prévia de mídia e resultado de X1 podem receber moldura funcional. A lista mostra só os posts; tocar no post abre a conversa, onde ficam as respostas. No feed e na conversa a interface usa Archivo, linha fina no lugar de moldura e ações em pílula. A ação de comentar precede ações de jogo em posts comuns.
+
 **Pode ser card** (borda + `--surface` + raio):
 - item discreto e repetível de uma lista: post/resenha, resultado de X1, comunidade numa grade;
 - moldura funcional: modal, sheet, popover, toast;
@@ -162,11 +166,12 @@ O elemento orgânico e sonoro do jogo:
 - Sem rosto, sem dentes, sem gradiente.
 
 ### 5.3 Player de Resenha com Áudio
+- No feed, player, duração e nota formam uma faixa curta na largura de leitura. A nota permanece legível, subordinada ao conteúdo e à conversa. Resposta em áudio usa a mesma lógica dentro do fio.
 - Botão circular play/pause (`36px` a `40px`).
 - Waveform com barras verticais indicando dinâmica do arroto.
 - Duração em mono (`0:07`).
   - **Exceção (decisão do Luiz, 21/10/2026):** no player do card e do perfil, a duração do áudio e o tempo (`2d`) são em sans (Archivo), com números tabulares, como no print do perfil. O mono do §3 e deste item segue valendo para o resto.
-- Badge da nota anexado: retângulo com fundo `--accent` e texto em `Anton` (`24px`).
+- A nota na Arena e no compartilhamento pode ser grande; no feed, usa tratamento compacto junto ao player.
 
 ### 5.4 Métricas (`Metrica` e `ListaDeMetricas`)
 Três eixos avaliados pelo algoritmo:
@@ -202,10 +207,9 @@ O Auê roda exclusivamente no navegador com excelência em 3 cenários:
    - Coluna esquerda compacta em ícones (76px de largura).
    - Feed/Arena central ocupa o espaço útil.
 3. **Celular / Webapp Mobile (< 700px):**
-   - Header superior compacto (53px) com logo e botão de tema.
+   - Na home comunitária, header compacto com wordmark, busca e criação; Arena acessível no menu.
    - Área central sem padding lateral excessivo.
-   - **Barra de navegação inferior fixa (56px):** 4 a 5 ícones com alvos de toque >= 44px (`--hit-target-min`).
-   - Botão flutuante de ação (FAB) circular verde `--accent` para novo post/arroto.
+   - Na home, navegação e filtro ocupam o mínimo de linhas antes do primeiro post. Alvos de toque seguem >= 44px (`--hit-target-min`).
    - Respeito a safe areas: `--safe-top`, `--safe-bottom`.
 
 ### 6.1 Trava lateral no webapp mobile

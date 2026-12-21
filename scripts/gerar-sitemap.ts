@@ -26,9 +26,9 @@ const PAR_HOME: NonNullable<RotaSitemap['alternates']> = [
 const ROUTES: readonly RotaSitemap[] = [
   { path: '/', priority: '1.0', lastmod: '2026-11-23', alternates: PAR_HOME },
   { path: '/en', priority: '0.9', lastmod: '2026-11-23', alternates: PAR_HOME },
-  { path: '/como-jogar', priority: '0.8' },
-  { path: '/como-arrotar', priority: '0.8', lastmod: '2026-11-23' },
-  { path: '/tipos-de-arroto', priority: '0.8', lastmod: '2026-10-18' },
+  { path: '/como-jogar', priority: '0.8', lastmod: '2026-12-21' },
+  { path: '/como-arrotar', priority: '0.8', lastmod: '2026-12-21' },
+  { path: '/tipos-de-arroto', priority: '0.8', lastmod: '2026-12-21' },
   { path: '/ranking-de-arrotos', priority: '0.8' },
   { path: '/grupos', priority: '0.7', lastmod: '2026-10-18' },
   { path: '/privacidade', priority: '0.3', lastmod: '2026-08-08' },

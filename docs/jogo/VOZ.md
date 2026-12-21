@@ -1,5 +1,7 @@
 # Voz e personalidade do Auê
 
+> Para a home comunitária, a decisão do Product Owner de 21/12/2026 põe feed e conversas no centro. A seção editorial abaixo orienta a voz social; as seções de reação da Arena continuam valendo dentro do jogo.
+
 Exemplos novos de copy precisam passar pelos critérios deste arquivo e não podem inventar capacidade.
 
 Fonte canônica de **como o Auê fala e se comporta**.
@@ -18,6 +20,14 @@ comunidades, SEO e legais. Onde ela discordar do resto deste arquivo, vale ela.
 A fala da Arena (reações por estado e por faixa de nota) continua regida pelas
 seções abaixo até o Luiz decidir o contrário. Hoje essas falas têm palavrão, e
 o site não deve ter em excesso.
+
+## Guias (21/12/2026)
+
+Nos três guias (`/como-arrotar`, `/tipos-de-arroto`, `/como-jogar`) o Luiz pediu
+resenha de adolescente ogro, não texto de artigo médico. Ali vale palavrão e
+zoeira pesada com o arroto e com o leitor, sem atacar característica pessoal.
+Continuam valendo: aviso de saúde claro, nada de incentivar bebida alcoólica,
+nada de prometer o que o produto não faz e zero travessão.
 
 ## Posicionamento
 
@@ -298,11 +308,11 @@ A estética não precisa parecer piada. A situação já é a piada.
 
 ---
 
-## 10. Rede social não é o sonho secreto
+## 10. A conversa é o centro da home
 
-O centro é jogo e provocação.
+Na home, o centro é a resenha entre pessoas. A Arena e o X1 aparecem quando o contexto pedir, sem transformar cada post em convite para competir.
 
-Prefira:
+Dentro da Arena, prefira:
 
 - batalha;
 - x1;
@@ -313,7 +323,7 @@ Prefira:
 - pódio;
 - ranking.
 
-Feed, seguidores, perfil e grupo podem existir no futuro, mas não podem transformar o Auê em Instagram com arroto.
+No feed, prefira texto claro e ações de conversa. A linguagem do Auê vem das pessoas e da situação, não de rótulos em caixa alta ou humor forçado nos botões.
 
 ---
 

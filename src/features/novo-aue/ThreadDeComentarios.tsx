@@ -6,7 +6,8 @@
  * Exibe o post principal destacado no topo, stream de respostas fluidas,
  * compositor integrado e encadeamento limpo sem aninhamento dentro do card.
  */
-import { memo, useRef, useState, useEffect, type FormEvent, type ChangeEvent } from 'react';
+import { EsqueletoDasRespostas } from './LateralDoFeed';
+import { memo, useRef, useState, useEffect, type FormEvent, type ChangeEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { EngajamentoDoPost, ItemComentario, ItemDoFeed, ReacaoDeAtitude } from './tipos';
 import type { AnexoRascunho } from './ModalCompositor';
@@ -20,6 +21,8 @@ import './PlayerDoArroto.css';
 import { useCicloDeGravacaoLivre } from './useCicloDeGravacaoLivre';
 
 export interface ThreadDeComentariosProps {
+  readonly anuncioAposPost?: ReactNode;
+  readonly anuncioFinal?: ReactNode;
   post: ItemDoFeed;
   comentarios: readonly ItemComentario[];
   carregando: boolean;
@@ -71,6 +74,8 @@ function formatarTempoRelativo(isoOuData: string): string {
 }
 
 export const ThreadDeComentarios = memo(function ThreadDeComentarios({
+  anuncioAposPost,
+  anuncioFinal,
   post,
   comentarios,
   carregando,
@@ -317,6 +322,8 @@ export const ThreadDeComentarios = memo(function ThreadDeComentarios({
       </div>
 
       {/* Compositor de resposta fora do card */}
+      {anuncioAposPost}
+
       <form onSubmit={submeterComentario} className="thread-composer-box">
         {autorRespostaNome && (
           <div className="comments-replying-to">
@@ -534,10 +541,7 @@ export const ThreadDeComentarios = memo(function ThreadDeComentarios({
       {/* Lista de respostas fora do card */}
       <div className="thread-stream">
         {carregando ? (
-          <div className="thread-inline-loading">
-            <span className="comments-spinner" aria-hidden="true" />
-            <p>Ouvindo a roda…</p>
-          </div>
+          <EsqueletoDasRespostas />
         ) : comentarios.length === 0 ? (
           <p className="thread-inline-empty">Nenhum comentário ainda. Puxe o papo acima.</p>
         ) : (
@@ -619,6 +623,7 @@ export const ThreadDeComentarios = memo(function ThreadDeComentarios({
           })
         )}
       </div>
+      {anuncioFinal}
     </section>
   );
 });

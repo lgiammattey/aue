@@ -107,6 +107,20 @@ export function observarLarguraParaPublicidade(atualizar: () => void): () => voi
   return () => consulta.removeEventListener('change', atualizar);
 }
 
+const LARGURA_DA_COLUNA = '(min-width: 1180px)';
+
+export function larguraParaColunaDePublicidade(): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    && window.matchMedia(LARGURA_DA_COLUNA).matches;
+}
+
+export function observarLarguraDaColuna(atualizar: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => {};
+  const consulta = window.matchMedia(LARGURA_DA_COLUNA);
+  consulta.addEventListener('change', atualizar);
+  return () => consulta.removeEventListener('change', atualizar);
+}
+
 export function observarFalhaDePublicidade(frame: HTMLIFrameElement, falhou: () => void): () => void {
   const receber = (evento: MessageEvent<unknown>) => {
     if (evento.source === frame.contentWindow && evento.data === EVENTO_FRAME_INDISPONIVEL) falhou();

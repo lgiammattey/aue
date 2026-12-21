@@ -350,7 +350,7 @@ header.topbar {
 
   .topbar-quick-pill {
     flex: 0 0 auto;
-    min-height: 36px;
+    min-height: 44px;
     padding: 0 14px;
     border: 1px solid #E5E7EB;
     border-radius: 999px;
@@ -367,5 +367,57 @@ header.topbar {
     background: #FF5500;
     border-color: #FF5500;
     color: #FFFFFF;
+  }
+}
+
+.topbar-search-mobile-button,
+.topbar-mobile-search { display: none; }
+
+@media (max-width: 760px) {
+  header.topbar { margin-bottom: 0; }
+  .topbar-search-mobile-button {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: #24313c;
+    font-size: 25px;
+    cursor: pointer;
+  }
+  .topbar-mobile-search {
+    display: block;
+    padding: 8px 12px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .topbar-mobile-search input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: 15px var(--font-body, 'Archivo', sans-serif);
+  }
+  .topbar-quick-strip {
+    gap: 0;
+    padding: 0 12px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .topbar-quick-pill {
+    min-height: 44px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 0 12px;
+    background: transparent;
+    font-size: 13px;
+  }
+  .topbar-quick-pill.is-active {
+    color: #ad3a00;
+    border-bottom-color: #ff5500;
+    background: transparent;
   }
 }

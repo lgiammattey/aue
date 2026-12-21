@@ -1,10 +1,10 @@
 import { FLAGS } from '../../shared/flags';
 
 export const ADSTERRA_CONFIG = {
-  nativeBannerScript: 'https://bicea.org/21/b3ef3ea4710efc9bee6fe5deb3576a7d',
-  nativeContainerId: 'container-b3ef3ea4710efc9bee6fe5deb3576a7d',
-  banner300x250Key: '228f60177e45ec5b79116ace2c420d5b',
-  banner300x250Script: 'https://bicea.org/22/228f60177e45ec5b79116ace2c420d5b',
+  nativeBannerScript: 'https://bicea.org/21/d33d24cb4886c3b5e7f8334a46ae34bf',
+  nativeContainerId: 'container-d33d24cb4886c3b5e7f8334a46ae34bf',
+  banner300x250Key: 'b02e6325d717d4310a4d0a15b66eb189',
+  banner300x250Script: 'https://bicea.org/22/b02e6325d717d4310a4d0a15b66eb189',
   banner300x250Width: 300,
   banner300x250Height: 250,
 } as const;

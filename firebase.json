@@ -24,7 +24,9 @@
       { "source": "/videos-de-arroto", "destination": "/", "type": 301 },
       { "source": "/videos-de-arroto/", "destination": "/", "type": 301 },
       { "source": "/videos", "destination": "/", "type": 301 },
-      { "source": "/videos/", "destination": "/", "type": 301 }
+      { "source": "/videos/", "destination": "/", "type": 301 },
+      { "source": "/tiktok", "destination": "/?src=tiktok&campaign=tiktok-bio&utm_source=tiktok&utm_medium=social&utm_campaign=tiktok-bio", "type": 302 },
+      { "source": "/tiktok/", "destination": "/?src=tiktok&campaign=tiktok-bio&utm_source=tiktok&utm_medium=social&utm_campaign=tiktok-bio", "type": 302 }
     ],
     "rewrites": [
       { "source": "/privacidade", "destination": "/privacidade.html" },

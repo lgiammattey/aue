@@ -517,10 +517,6 @@ main {
   gap: 6px;
 }
 
-@media (min-width: 1060px) {
-  .top-actions--authenticated { display: none; }
-}
-
 .topbar-notifications {
   position: relative;
 }

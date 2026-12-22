@@ -33,7 +33,7 @@ Uma frase, verificável.
 
 ## Evidências exigidas
 
-- [ ]
+- [ ] Se houver tela: capturas reais em tamanho padrão, fonte grande/acessibilidade, vazio/erro e dado real aprovadas pelo Davi.
 
 ## Registro
 

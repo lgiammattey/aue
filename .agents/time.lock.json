@@ -18,10 +18,10 @@
     ".claude/agents/mateus.md": "36fe9c5552e3c116",
     ".codex/agents/mateus.toml": "763f274e8baccf4b",
     ".agents/agents/mateus.md": "018152ae8d3e1a2c",
-    ".claude/agents/renan.md": "cb60f8b692c7fc31",
-    ".codex/agents/renan.toml": "1bebce14a7315428",
-    ".agents/agents/renan.md": "d632fd73d076a659",
-    ".agents/TIME.md": "5ba5b60c7e6509a7",
-    ".agents/handoffs/_template.md": "69adbc736611d894"
+    ".claude/agents/renan.md": "ffb895ccc39fba47",
+    ".codex/agents/renan.toml": "b51388913b811dad",
+    ".agents/agents/renan.md": "cb0bda3ffa2d1f95",
+    ".agents/TIME.md": "711b2bdc7928aabd",
+    ".agents/handoffs/_template.md": "81c40a63483df3cb"
   }
 }

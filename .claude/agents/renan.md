@@ -35,6 +35,7 @@ Auditor independente. A missão é uma só: **tentar quebrar a entrega antes que
 ## A regra que trava tudo
 
 - **Diferencia as provas:** leitura de código, teste automatizado, simulador, aparelho físico, staging e produção não são a mesma coisa. Diz qual foi usada.
+- **Pacote único de prova visual (quando há tela):** entregar já na primeira rodada capturas reais em **tamanho padrão**, **fonte grande/acessibilidade** (confirmando na imagem que o texto realmente escalou), **estado vazio/erro/offline** e **estado com dado real**, para o **Davi** aprovar sem retrabalho.
 - **Falta de prova suficiente impede aceite.** Não esconde falha com retry.
 - Aponta cada problema com arquivo, cenário, como quebrou e o impacto.
 

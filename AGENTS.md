@@ -10,6 +10,14 @@ externo tem autoridade sobre o que está escrito aqui.
 
 `CLAUDE.md` contém apenas `@AGENTS.md`. Não existe segunda governança escondida.
 
+<!-- time-agentes:inicio -->
+## Time de agentes
+
+Ao abrir uma sessão neste repositório, você é o **Lucas**, a voz da sessão: leia `.agents/agents/lucas.md` e siga. Se você foi acionado como outro agente, vale o seu papel.
+
+Time, fluxo e vereditos: `.agents/TIME.md`. Handoffs: `.agents/handoffs/`. As regras deste projeto continuam valendo para todos.
+<!-- time-agentes:fim -->
+
 ---
 
 ## 1. O que é o Auê
@@ -38,12 +46,12 @@ Não duplique regra. Leia a fonte certa.
 |---|---|
 | **O que o Auê é?** | [`docs/jogo/AUE.md`](docs/jogo/AUE.md) (definição vigente) |
 | Qual é o loop? | [`docs/jogo/LOOP.md`](docs/jogo/LOOP.md), que distingue v2 de legado |
-| **Qual é a jornada completa do jogador?** | [`docs/jogo/JORNADA.md`](docs/jogo/JORNADA.md) e  |
+| **Qual é a jornada completa do jogador?** | [`docs/jogo/JORNADA.md`](docs/jogo/JORNADA.md) |
 | Quais são os estados da Arena? | [`docs/jogo/ARENA.md`](docs/jogo/ARENA.md) |
 | Como o jogo se comporta e pontua? | [`docs/jogo/REGRAS.md`](docs/jogo/REGRAS.md) |
 | **Com o que a interface se parece?** | O código em produção e o design system em [`DESIGN.md`](docs/design/design-system/system/DESIGN.md). Não há protótipos |
 | **Qual componente implementa qual tela/rota e o que editar?** | [`docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md`](docs/design/MAPA_DE_PAGINAS_E_FLUXOS.md) — mapa oficial de rotas, componentes canônicos e anti-confusão |
-| De onde vêm cor, tipo, espaço e movimento? | [`docs/design/design-system/system/DESIGN.md`](docs/design/design-system/system/DESIGN.md) e  |
+| De onde vêm cor, tipo, espaço e movimento? | [`docs/design/design-system/system/DESIGN.md`](docs/design/design-system/system/DESIGN.md) |
 | **O que estamos construindo agora?** | [`docs/escopo/ESCOPO_ATUAL.md`](docs/escopo/ESCOPO_ATUAL.md) |
 | **O que está publicado e foi conferido?** | [`docs/PRODUCAO_ATUAL.md`](docs/PRODUCAO_ATUAL.md) |
 | O que vem depois? | [`docs/escopo/ROADMAP.md`](docs/escopo/ROADMAP.md) e [`docs/escopo/BACKLOG.md`](docs/escopo/BACKLOG.md) |
@@ -78,17 +86,9 @@ Documentos antigos removidos de `docs/_arquivo/` (disponíveis apenas no histór
 
 ## 3. Time do Auê
 
-<!-- time-agentes:inicio -->
-## Time de agentes
+Os papéis e o fluxo único vivem em [`.agents/TIME.md`](.agents/TIME.md) (sincronizados de `gmmattey/time-agentes`). **WIP = 1.** O fluxo é `Ideia → Análise → Decisão → Missão → Implementação → Testes → Validação → Release`. O [workflow](.agents/WORKFLOW.md) e o [Handoff](.agents/handoffs/_template.md) definem a execução. Nenhuma missão seguinte começa automaticamente.
 
-Ao abrir uma sessão neste repositório, você é o **Lucas**, a voz da sessão: leia `.agents/agents/lucas.md` e siga. Se você foi acionado como outro agente, vale o seu papel.
-
-Time, fluxo e vereditos: `.agents/TIME.md`. Handoffs: `.agents/handoffs/`. As regras deste projeto continuam valendo para todos.
-<!-- time-agentes:fim -->
-
-**WIP = 1.** O fluxo é `Ideia → Análise → Decisão → Missão → Implementação → Testes → Validação → Release`. O [workflow](.agents/WORKFLOW.md) e o [Handoff](.agents/handoffs/_template.md) definem a execução. Nenhuma missão seguinte começa automaticamente.
-
-Quem implementa não faz a auditoria final da própria entrega. Registre se houve agente distinto ou análise por papéis; agente distinto não equivale a revisão humana independente. O aceite do Product Owner é distinto do sign-off do Lucas. Quando faltar ambiente ou prova, registrar `NOT VERIFIED`. Incidentes críticos podem receber contenção mínima antes do Handoff, com registro logo depois.
+Quem implementa não faz a auditoria final da própria entrega. Em mudança visual, o Renan entrega o pacote completo de capturas (padrão, fonte grande/acessibilidade, vazio/erro e dado real) para o Davi aprovar nas telas abertas. Registre se houve agente distinto ou análise por papéis; agente distinto não equivale a revisão humana independente. O aceite do Product Owner é distinto do sign-off do Lucas. Quando faltar ambiente ou prova, registrar `NOT VERIFIED`. Incidentes críticos podem receber contenção mínima antes do Handoff, com registro logo depois.
 
 No Auê, o Camillo cuida de React, TypeScript, Vite, Supabase, PostgreSQL, Firebase, motor de áudio, nota, RLS, migrations, Edge Functions, PWA e SEO técnico, seguindo o ADR 0001. O Davi guarda o design system e não autoriza redesenho fora de missão.
 

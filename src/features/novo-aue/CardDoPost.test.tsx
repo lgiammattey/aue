@@ -313,4 +313,48 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
       expect(iframe()).toBeNull();
     });
   });
+
+  it('não duplica título com prefixo de tag em post pessoal nem exibe texto repetido', () => {
+    const { rerender } = render(
+      <MemoryRouter>
+        <CardDoPost
+          post={{
+            ...postExemplo,
+            origem: 'pessoal',
+            comunidadeSlug: '',
+            titulo: '[Zoeira] Agr sim essa porra voltou!',
+            corpo: '[Zoeira] Agr sim essa porra voltou!',
+          }}
+          audioTocando={false}
+          tempoAtualDoAudio={0}
+          duracaoDoAudio={null}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(document.querySelector('.post-category')?.textContent).toBe('Zoeira');
+    expect(document.querySelector('.post-topic-tag')).toBeNull();
+    expect(screen.getAllByText('Agr sim essa porra voltou!')).toHaveLength(1);
+
+    const textoLongo = 'a'.repeat(140);
+    rerender(
+      <MemoryRouter>
+        <CardDoPost
+          post={{
+            ...postExemplo,
+            origem: 'pessoal',
+            comunidadeSlug: '',
+            titulo: `[Zoeira] ${textoLongo.slice(0, 110)}`,
+            corpo: `[Zoeira] ${textoLongo}`,
+          }}
+          audioTocando={false}
+          tempoAtualDoAudio={0}
+          duracaoDoAudio={null}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(document.querySelector('.post-topic-tag')).toBeNull();
+    expect(screen.getAllByText(textoLongo)).toHaveLength(1);
+  });
 });

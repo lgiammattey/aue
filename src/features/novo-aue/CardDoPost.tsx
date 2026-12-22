@@ -6,7 +6,7 @@ import { memo, useState } from 'react';
 import { corDoAvatar } from './corDoAvatar';
 import { Link } from 'react-router-dom';
 import { MenuDoPost } from './MenuDoPost';
-import { extrairTagECorpo } from './tagsDoFeed';
+import { extrairTagECorpo, removerPrefixoTag } from './tagsDoFeed';
 import type { EngajamentoDoPost, ItemComentario, ItemDoFeed, ReacaoDeAtitude } from './tipos';
 import type { AnexoRascunho } from './ModalCompositor';
 import type { GravacaoLivreDoForum } from '../../portas/forum';
@@ -107,8 +107,14 @@ export const CardDoPost = memo(function CardDoPost({
     && !post.corpo.trim()
     && post.titulo.trim() === 'Mídia no perfil';
   const { tag: tagDoPost, corpoLimpo } = extrairTagECorpo(post);
-  const tituloExibivel = tituloAutomaticoDeMidia ? '' : post.titulo;
-  const mostrarTitulo = Boolean(corpoLimpo && tituloExibivel && tituloExibivel.trim() !== corpoLimpo.trim() && !corpoLimpo.startsWith(tituloExibivel));
+  const tituloBase = tituloAutomaticoDeMidia ? '' : post.titulo;
+  const tituloExibivel = ePessoal || !post.comunidadeSlug ? removerPrefixoTag(tituloBase) : tituloBase;
+  const mostrarTitulo = Boolean(
+    corpoLimpo
+    && tituloExibivel
+    && tituloExibivel.trim() !== corpoLimpo.trim()
+    && !corpoLimpo.trim().startsWith(tituloExibivel.trim()),
+  );
   const textoPrincipal = corpoLimpo || tituloExibivel;
 
   const video = post.videoUrl

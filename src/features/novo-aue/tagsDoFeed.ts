@@ -32,8 +32,12 @@ export function extrairTagECorpo(
   };
 }
 
+export function removerPrefixoTag(texto: string): string {
+  return texto.replace(PADRAO_PREFIXO_TAG, '').trim();
+}
+
 export function aplicarTagNoCorpo(corpo: string, tag: TagDoFeed): string {
-  const semPrefixo = corpo.replace(PADRAO_PREFIXO_TAG, '').trim();
+  const semPrefixo = removerPrefixoTag(corpo);
   if (!semPrefixo) return `[${tag}]`;
   return `[${tag}] ${semPrefixo}`;
 }

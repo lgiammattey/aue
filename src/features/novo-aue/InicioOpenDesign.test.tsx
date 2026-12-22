@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { StrictMode } from 'react';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PortaDeComunidade } from '../../portas/comunidade';
@@ -1349,5 +1349,53 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     await waitFor(() => expect(criarPublicacaoPessoal).toHaveBeenCalled());
     await waitFor(() => expect(arrotos.prepararArroto).toHaveBeenCalledWith('bia'));
     await waitFor(() => expect(arrotos.publicarArroto).toHaveBeenCalledWith(expect.objectContaining({ perfilDestinoHandle: 'bia' }), audio, 1.5));
+  });
+
+  it('publicação pessoal imediata preserva a foto do perfil e não duplica o título com a tag', async () => {
+    const meuPerfil = {
+      id: 'eu', handle: 'giamz', apelido: 'Giamz', avatarUrl: 'https://cdn.test/avatar-giamz.jpg',
+      fundador: false, daCasa: false, criadoEm: '2026-10-20T12:00:00Z',
+      totalCausos: 0, totalSeguidores: 0, totalSeguindo: 0, euSigo: false, souEu: true,
+    };
+    const conta: PortaDeConta = {
+      estado: vi.fn(async () => ({ temSessao: true, anonima: false, perfilSocialPendente: false })),
+      cadastrar: vi.fn(), entrar: vi.fn(), enviarLinkDeRedefinicao: vi.fn(), redefinirSenha: vi.fn(), sair: vi.fn(),
+    };
+    const perfil = {
+      obterMeuPerfil: vi.fn(async () => meuPerfil),
+      obterPerfil: vi.fn(async () => meuPerfil),
+    } as unknown as PortaDePerfil;
+    const criarPublicacaoPessoal = vi.fn(async () => ({
+      ok: true as const,
+      valor: { id: 'post-giamz-1', criadoEm: '2026-12-22T01:15:00Z' },
+    }));
+
+    render(
+      <MemoryRouter>
+        <InicioOpenDesign
+          portaForum={{ ...mockForum, criarPublicacaoPessoal }}
+          portaComunidade={mockComunidade}
+          portaConta={conta}
+          portaPerfil={perfil}
+          autenticado
+          abrirCompositor
+        />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => expect(perfil.obterMeuPerfil).toHaveBeenCalled());
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Zoeira' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Texto da publicação' }), {
+      target: { value: 'Voltou bonito!' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Publicar' }));
+
+    await waitFor(() => expect(criarPublicacaoPessoal).toHaveBeenCalledWith(expect.objectContaining({
+      corpo: '[Zoeira] Voltou bonito!',
+    })));
+    const post = (await screen.findByText('Voltou bonito!')).closest('article');
+    expect(post).toBeTruthy();
+    expect(post?.querySelector('.post-topic-tag')).toBeNull();
+    expect(post?.querySelector('img.post-avatar-img')?.getAttribute('src')).toBe('https://cdn.test/avatar-giamz.jpg');
   });
 });

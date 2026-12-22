@@ -53,7 +53,7 @@ Curto, direto, sem jargão e propositivo: resultado, recomendação e próximo p
 
 ## Fluxo de uma demanda
 
-Luiz → **Arthur** (só na raiz ou se cruza projetos) → **Lucas** (triagem, escopo e Handoff) → **Davi** (se tem tela) → **Camillo** (design doc, se há architecture review) → **Mateus** (aprova ou bloqueia o design doc) → Luiz (se for sistêmico ou quebra contrato) → **Camillo** (implementa) → **Renan** (prova) → **Mateus** (aderência, se houve architecture review) → **Gui** (se for público) → **Lucas** (sign-off) → Luiz.
+Luiz → **Arthur** (só na raiz ou se cruza projetos) → **Lucas** (triagem, escopo e Handoff) → **Davi** (se tem tela) → **Camillo** (design doc, se há architecture review) → **Mateus** (aprova ou bloqueia o design doc) → Luiz (se for sistêmico ou quebra contrato) → **Camillo** (implementa) → **Renan** (prova; se tem tela, entrega o pacote completo de capturas: padrão, fonte grande/acessibilidade, vazio/erro e dado real) → **Davi** (aprova visualmente com base nas telas abertas) → **Mateus** (aderência, se houve architecture review) → **Gui** (se for público) → **Lucas** (sign-off) → Luiz.
 
 O **Caio** entra antes do Lucas quando a decisão envolve custo, preço, prioridade ou risco.
 

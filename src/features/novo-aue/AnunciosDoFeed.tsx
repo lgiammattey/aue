@@ -1,27 +1,40 @@
 import { useSyncExternalStore } from 'react';
 import { larguraParaColunaDePublicidade, observarLarguraDaColuna } from '../../plataforma/web/adsterra';
 import { AdsterraBanner300x250 } from '../../shared/components/AdsterraBanner300x250';
-import { AdsterraNativeBanner } from '../../shared/components/AdsterraNativeBanner';
 import { usePublicidadeAdsterra } from '../../shared/components/usePublicidadeAdsterra';
 
 /** Prova local: mostra o espaço sem chamar a rede. */
 const simulando = () => import.meta.env.DEV && import.meta.env.VITE_M05_ANUNCIOS === 'simular';
 
-type Formato = 'nativo' | 'quadrado';
+/**
+ * Densidade do feed. A mesma zona repetida em toda a tela não preenche: só o
+ * primeiro bloco aparece e os demais ficam em branco. Por isso entra um banner
+ * a cada `POSTS_ENTRE_ANUNCIOS` posts, no máximo `MAXIMO_DE_ANUNCIOS_NO_FEED`.
+ */
+export const POSTS_ENTRE_ANUNCIOS = 5;
+export const MAXIMO_DE_ANUNCIOS_NO_FEED = 3;
 
-export function AnuncioDoFeed({ formato }: { readonly formato: Formato }) {
+/** `posicao` conta de 1: o anúncio vem depois do post de número `posicao`. */
+export function anuncioDevidoAposPost(posicao: number): boolean {
+  return posicao > 0
+    && posicao % POSTS_ENTRE_ANUNCIOS === 0
+    && posicao / POSTS_ENTRE_ANUNCIOS <= MAXIMO_DE_ANUNCIOS_NO_FEED;
+}
+
+/** Banner padrão 300x250 da Adsterra. Não há formato nativo. */
+export function AnuncioDoFeed() {
   const permitida = usePublicidadeAdsterra();
   if (permitida) {
     return (
-      <div className="anuncio-feed" data-formato={formato}>
-        {formato === 'nativo' ? <AdsterraNativeBanner /> : <AdsterraBanner300x250 />}
+      <div className="anuncio-feed" data-formato="quadrado">
+        <AdsterraBanner300x250 />
       </div>
     );
   }
   if (!simulando()) return null;
   return (
-    <aside className="anuncio-feed anuncio-feed--simulado" data-formato={formato} aria-label="Publicidade simulada">
-      Publicidade simulada · {formato === 'nativo' ? 'nativo' : '300x250'}
+    <aside className="anuncio-feed anuncio-feed--simulado" data-formato="quadrado" aria-label="Publicidade simulada">
+      Publicidade simulada · 300x250
     </aside>
   );
 }
@@ -36,8 +49,7 @@ export function useColunaDePublicidade(): boolean {
 export function ColunaDePublicidade() {
   return (
     <aside className="coluna-publicidade" aria-label="Publicidade">
-      <AnuncioDoFeed formato="quadrado" />
-      <AnuncioDoFeed formato="nativo" />
+      <AnuncioDoFeed />
     </aside>
   );
 }

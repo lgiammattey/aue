@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
  * frame herda a origem do Auê e lê a página e a sessão de quem está logado.
  */
 describe('os frames de anúncio não recebem a origem do Auê', () => {
-  it.each(['AdsterraBanner300x250', 'AdsterraNativeBanner'])('%s', (nome) => {
+  it.each(['AdsterraBanner300x250'])('%s', (nome) => {
     const fonte = readFileSync(
       fileURLToPath(new URL(`../shared/components/${nome}.tsx`, import.meta.url)),
       'utf8',

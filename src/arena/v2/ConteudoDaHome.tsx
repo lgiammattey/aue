@@ -1,5 +1,5 @@
 import './conteudoDaHome.css';
-import { AdsterraNativeBanner } from '../../shared/components/AdsterraNativeBanner';
+import { AdsterraBanner300x250 } from '../../shared/components/AdsterraBanner300x250';
 import { GruposNaHome } from './GruposNaHome';
 
 const TIPOS_DE_ARROTO = [
@@ -135,7 +135,7 @@ export function ConteudoDaHome({ comAnuncio = true }: { readonly comAnuncio?: bo
         </section>
 
         <div className="conteudo-home__anuncio">
-          {comAnuncio && <AdsterraNativeBanner rotulo="PUBLI · PRA PAGAR O REFRI DA SEMANA" />}
+          {comAnuncio && <AdsterraBanner300x250 rotulo="PUBLI · PRA PAGAR O REFRI DA SEMANA" />}
         </div>
 
         <section id="grupos" className="conteudo-home__secao" aria-label="Grupos de WhatsApp">

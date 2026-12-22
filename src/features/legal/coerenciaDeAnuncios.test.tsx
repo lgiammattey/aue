@@ -163,7 +163,7 @@ describe('a política e o AdBanner contam a mesma história', () => {
     });
     // Renderização estática não tem a autorização runtime,
     // portanto nunca monta uma rede publicitária durante este teste.
-    expect(feed.includes('adsterra-native-container')).toBe(false);
+    expect(feed.includes('adsterra-banner-300x250')).toBe(false);
     expect(politica.includes('Adsterra')).toBe(temAdsterra);
     expect(servindoAnuncio(telaDeResultado)).toBe(temAdSense);
     expect(politica.includes('Google AdSense')).toBe(temAdSense);

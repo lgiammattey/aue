@@ -36,7 +36,7 @@ import { CardDoPost } from './CardDoPost';
 import { ListaDeTopicos } from './ListaDeTopicos';
 import { PautaAbertaDaComunidade } from './PautaDaComunidade';
 import { SlotPatrocinadoDoFeed } from './SlotPatrocinadoDoFeed';
-import { AnuncioDoFeed, ColunaDePublicidade, useColunaDePublicidade } from './AnunciosDoFeed';
+import { AnuncioDoFeed, ColunaDePublicidade, anuncioDevidoAposPost, useColunaDePublicidade } from './AnunciosDoFeed';
 import { posicaoDaRolagem, rolarDepoisDaTroca } from '../../plataforma/web/rolagem';
 import { AnuncioM05 } from '../m05/AnuncioM05';
 import { FLAGS } from '../../shared/flags';
@@ -2439,8 +2439,7 @@ export function InicioOpenDesign({
           />
         ) : postComentariosAtivo && !modalComentariosAberto ? (
           <ThreadDeComentarios
-            anuncioAposPost={<AnuncioDoFeed formato="nativo" />}
-            anuncioFinal={<AnuncioDoFeed formato="quadrado" />}
+            anuncioAposPost={<AnuncioDoFeed />}
             post={postComentariosAtivo}
             comentarios={listaComentarios}
             carregando={carregandoComentarios}
@@ -2540,7 +2539,7 @@ export function InicioOpenDesign({
                       }}
                       {...propsDeComentariosDoPost(post)}
                     />
-                    <AnuncioDoFeed formato={indice % 2 === 0 ? 'nativo' : 'quadrado'} />
+                    {anuncioDevidoAposPost(indice + 1) && <AnuncioDoFeed />}
                   </div>
                 );
               })}
@@ -2577,7 +2576,7 @@ export function InicioOpenDesign({
             {estadoSeguindo === 'carregando' && <p className="od-profile__muted">Carregando seu feed…</p>}
             {estadoSeguindo === 'erro' && <section className="od-profile__state"><h2>Não deu para abrir seu feed agora.</h2><p>Tenta de novo quando a conexão voltar.</p><button className="tab" type="button" onClick={() => setViewAtual('feed')}>Voltar ao início</button></section>}
             {estadoSeguindo === 'pronto' && postsSeguindo.length === 0 && <section className="od-profile__state"><h2>Quem você segue ainda está quieto.</h2><p>Siga alguns perfis pelo Mural para ver os posts deles aqui.</p><button className="tab" type="button" onClick={() => { setViewAtual('feed'); navigate('/'); }}>Ir para o Mural</button></section>}
-            {estadoSeguindo === 'pronto' && postsSeguindo.length > 0 && <div className="feed feed-comunidade">{postsSeguindo.map((post, indice) => <div key={post.id} className="feed-conversation" onClick={(evento) => abrirPeloPost(evento, post)}><CardDoPost compacto={experienciaM05} post={post} {...propsDeEngajamento(post)} {...propsDeModeracao(post)} {...propsDeDesafio(post)} audioTocando={audioTocandoId === post.id} tempoAtualDoAudio={audioSelecionadoId === post.id ? tempoAtualDoAudio : 0} duracaoDoAudio={audioSelecionadoId === post.id ? duracaoDoAudio : null} aoTocarAudio={(fonte) => void alternarAudio(fonte, post.id)} aoAbrirComentarios={() => void abrirComentarios(post)} {...propsDeComentariosDoPost(post)} /><AnuncioDoFeed formato={indice % 2 === 0 ? 'nativo' : 'quadrado'} /></div>)}</div>}
+            {estadoSeguindo === 'pronto' && postsSeguindo.length > 0 && <div className="feed feed-comunidade">{postsSeguindo.map((post, indice) => <div key={post.id} className="feed-conversation" onClick={(evento) => abrirPeloPost(evento, post)}><CardDoPost compacto={experienciaM05} post={post} {...propsDeEngajamento(post)} {...propsDeModeracao(post)} {...propsDeDesafio(post)} audioTocando={audioTocandoId === post.id} tempoAtualDoAudio={audioSelecionadoId === post.id ? tempoAtualDoAudio : 0} duracaoDoAudio={audioSelecionadoId === post.id ? duracaoDoAudio : null} aoTocarAudio={(fonte) => void alternarAudio(fonte, post.id)} aoAbrirComentarios={() => void abrirComentarios(post)} {...propsDeComentariosDoPost(post)} />{anuncioDevidoAposPost(indice + 1) && <AnuncioDoFeed />}</div>)}</div>}
           </section>
         )}
 
@@ -3093,7 +3092,7 @@ export function InicioOpenDesign({
                           {...propsDeComentariosDoPost(post)}
                         />
                         {!experienciaM05 && ((indice + 1) % 3 === 0 || (postsDoPerfil.length < 3 && indice === postsDoPerfil.length - 1)) && (
-                          <SlotPatrocinadoDoFeed indiceDoSlot={(indice + 1) % 3 === 0 ? Math.floor((indice + 1) / 3) - 1 : 0} />
+                          <SlotPatrocinadoDoFeed />
                         )}
                       </div>
                     ))}

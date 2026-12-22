@@ -1,8 +1,6 @@
 import { FLAGS } from '../../shared/flags';
 
 export const ADSTERRA_CONFIG = {
-  nativeBannerScript: 'https://bicea.org/21/d33d24cb4886c3b5e7f8334a46ae34bf',
-  nativeContainerId: 'container-d33d24cb4886c3b5e7f8334a46ae34bf',
   banner300x250Key: 'b02e6325d717d4310a4d0a15b66eb189',
   banner300x250Script: 'https://bicea.org/22/b02e6325d717d4310a4d0a15b66eb189',
   banner300x250Width: 300,
@@ -124,10 +122,6 @@ export function observarFalhaDePublicidade(frame: HTMLIFrameElement, falhou: () 
 const avisarFalhaNoFrame = `parent.postMessage('${EVENTO_FRAME_INDISPONIVEL}', '*')`;
 
 /** Os scripts de anúncios ficam somente dentro de frames isolados. */
-export function srcDocNativeBanner(): string {
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><style>html,body{margin:0;padding:0;overflow:hidden}</style></head><body><div id="${ADSTERRA_CONFIG.nativeContainerId}"></div><script async data-cfasync="false" src="${ADSTERRA_CONFIG.nativeBannerScript}" onerror="${avisarFalhaNoFrame}"></script></body></html>`;
-}
-
 export function srcDocBanner300x250(): string {
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;color:#8b92a3;display:flex;justify-content:center;align-items:center;}</style></head><body><script>atOptions={'key':'${ADSTERRA_CONFIG.banner300x250Key}','format':'iframe','height':${ADSTERRA_CONFIG.banner300x250Height},'width':${ADSTERRA_CONFIG.banner300x250Width},'params':{}};</script><script src="${ADSTERRA_CONFIG.banner300x250Script}" onerror="${avisarFalhaNoFrame}"></script></body></html>`;
 }

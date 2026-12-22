@@ -7,6 +7,7 @@
  * compositor integrado e encadeamento limpo sem aninhamento dentro do card.
  */
 import { EsqueletoDasRespostas } from './LateralDoFeed';
+import { corDoAvatar } from './corDoAvatar';
 import { memo, useRef, useState, useEffect, type FormEvent, type ChangeEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { EngajamentoDoPost, ItemComentario, ItemDoFeed, ReacaoDeAtitude } from './tipos';
@@ -563,7 +564,7 @@ export const ThreadDeComentarios = memo(function ThreadDeComentarios({
                       loading="lazy"
                     />
                   ) : (
-                    <span>{inicialResp}</span>
+                    <span className="thread-reply-fallback" style={{ background: corDoAvatar(c.autorNome || '?') }}>{inicialResp}</span>
                   )}
                 </div>
 

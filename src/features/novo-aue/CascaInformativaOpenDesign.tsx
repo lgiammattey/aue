@@ -9,6 +9,7 @@ import './casca.css';
 import '../../styles/appShell.css';
 import './comunidadeLeve.css';
 import './moldura.css';
+import './vidaComunidade.css';
 
 function tituloDaRotaPublica(pathname: string): string {
   const rota = pathname.replace(/\/+$/, '') || '/';
@@ -52,16 +53,7 @@ export function CascaInformativaOpenDesign({ children, titulo, lateral }: { read
 
   return (
     <div className="app od-informativo">
-      <BarraLateral
-        viewAtual="auth"
-        estaAutenticado={autenticado}
-        meuPerfil={meuPerfil}
-        aoMudarView={() => undefined}
-        aoAbrirGravadorRapido={() => navigate('/?postar=1')}
-        aoSair={() => void sair()}
-        aoEntrar={() => navigate('/login?modo=entrar')}
-      />
-      <main className="od-informativo__main">
+      <div className="topo">
         <BarraSuperior
           busca={busca}
           tituloSecao={tituloSecao}
@@ -74,6 +66,13 @@ export function CascaInformativaOpenDesign({ children, titulo, lateral }: { read
           aoEntrar={() => navigate('/login?modo=entrar')}
           aoSair={() => void sair()}
         />
+      </div>
+      <BarraLateral
+        viewAtual="auth"
+        aoMudarView={() => undefined}
+        aoAbrirGravadorRapido={() => navigate('/?postar=1')}
+      />
+      <main className="od-informativo__main">
         <div className="publico-site od-informativo__content">{children}</div>
       </main>
       {lateral && <aside className="moldura-lateral">{lateral}</aside>}

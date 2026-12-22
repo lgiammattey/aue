@@ -86,7 +86,23 @@ O sistema suporta oficialmente **Tema Escuro** (padrão) e **Tema Claro**, persi
 - `--accent-on`: `#0a0a08` — Texto escuro sobre accent
 - `--danger`: `#c4161a` — Vermelho de erro técnico adaptado para contraste
 
-### 2.3 Regra de Uso do Accent
+### 2.3 Comunidade: claro e escuro (decisão do Luiz, 21/12/2026)
+
+Vale para feed, conversa, perfil, guias e `/grupos`. Arena, X1 e `/landing` ficam como estão. O tema segue o aparelho e a escolha manual, guardada em `bda-theme`, vence. O atributo é `data-tema-comunidade` e o código de navegador vive em `src/plataforma/web/temaDaComunidade.ts`.
+
+| Token | Claro | Escuro |
+|---|---|---|
+| `--cm-bg` | `#ffffff` | `#0f1113` |
+| `--cm-apoio` | `#f1f2f4` | `#1a1d22` |
+| `--cm-linha` | `#e4e6ea` | `#2a2e35` |
+| `--cm-texto` | `#14181f` | `#eceef1` |
+| `--cm-apagado` | `#5b6370` | `#9aa1ac` |
+
+O destaque é o laranja `#ff5500`. A casca tem **um fundo só**: topbar, lateral, miolo e coluna direita usam `--cm-bg`, separados por filete de 1px. A topbar atravessa a largura toda e reúne marca, busca, Criar, tema e conta.
+
+A regra do §2.4 sobre o verde vale para a família de jogo, não para a comunidade.
+
+### 2.4 Regra de Uso do Accent
 > **Orçamento:** No máximo 2 aparições simultâneas de `--accent` por estado.
 > - Prioridade 1: Bolha em gravação / pico
 > - Prioridade 2: Auê Score em destaque
@@ -108,6 +124,8 @@ A hierarquia tipográfica une brutalismo esportivo e legibilidade social:
    - Uso restrito: Eyebrows técnicos, timestamps (`2min`, `1h`), duração de áudio (`0:07`; no player do card e do perfil é sans, exceção do Luiz de 21/10/2026), links curtos (`aue.gg/x1/9f2a`), posições numéricas de ranking.
 
 ### 3.1 Casca da comunidade (decisão do Luiz, 21/12/2026)
+
+Desde 21/12/2026 o perfil também usa estas fontes.
 
 No feed, na conversa, na navegação e nos blocos laterais (`.app--mural`) vale esta seção, e não os itens acima nem a escala abaixo. Arena, X1, cartão de compartilhamento e páginas públicas seguem em Anton e Archivo.
 

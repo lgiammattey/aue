@@ -116,6 +116,10 @@ Decisão do Luiz em 22/10/2026: restaurar o visual anterior do login e das pági
 
 Pedidos de copy, testes ou toque não abrem mudança de tema, tipografia ou moldura. Qualquer mudança futura de família precisa de pedido explícito e comparação da mesma rota antes/depois no navegador. O contrato E2E protege essa separação; sua expectativa não deve ser alterada para aprovar um redesign não solicitado.
 
+### Casca da comunidade (decisão do Luiz, 21/12/2026)
+
+Feed, conversa, perfil, guias e `/grupos` têm topbar única (`BarraSuperior`, dentro de `.topo`), um fundo só e tema claro ou escuro ([`DESIGN.md` §2.3](design-system/system/DESIGN.md)). Marca e conta ficam na topbar; `BarraLateral` só navega. Os estilos finais da casca ficam em `src/features/novo-aue/vidaComunidade.css`, carregado por último. No perfil, o placar vai para a coluna direita a partir de 1180px.
+
 ### Regras comuns
 
 1. **Tipografia:**

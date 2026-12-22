@@ -1,9 +1,10 @@
 import { Marca } from '../../shared/components/Marca';
-import { memo, useState } from 'react';
+import { memo, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { NotificacaoDeMencao } from '../../portas/forum';
 import type { PerfilPublico } from '../../portas/perfil';
 import type { ModoDoFeed } from './BarraLateral';
+import { alternarTemaDaComunidade, aoMudarTemaDaComunidade, temaDaComunidade } from '../../plataforma/web/temaDaComunidade';
 import './BarraSuperior.css';
 
 interface Props {
@@ -19,13 +20,14 @@ interface Props {
   readonly aoAbrirCompositor?: () => void;
   readonly aoEntrar?: () => void;
   readonly aoSair?: () => void;
+  readonly aoVerPerfil?: () => void;
   readonly notificacoesDeMencao?: readonly NotificacaoDeMencao[];
   readonly aoAbrirNotificacoes?: () => void;
   readonly mostrarBusca?: boolean;
   readonly mostrarFaixaRapida?: boolean;
 }
 
-/** Topo unificado da área principal (Desktop: título + busca + postar; Mobile: marca + menu/gaveta + postar + faixa rápida). */
+/** Topo de ponta a ponta: marca, busca, criar, tema e conta. No celular o tema e a saída ficam na gaveta. */
 export const BarraSuperior = memo(function BarraSuperior({
   busca = '',
   tituloSecao = 'Início',
@@ -38,6 +40,7 @@ export const BarraSuperior = memo(function BarraSuperior({
   aoAbrirCompositor,
   aoEntrar,
   aoSair,
+  aoVerPerfil,
   mostrarBusca = true,
   mostrarFaixaRapida = true,
 }: Props) {
@@ -46,6 +49,9 @@ export const BarraSuperior = memo(function BarraSuperior({
   const caminho = location.pathname.replace(/\/+$/, '') || '/';
   const [menuAberto, setMenuAberto] = useState(false);
   const [buscaMobileAberta, setBuscaMobileAberta] = useState(false);
+  const [contaAberta, setContaAberta] = useState(false);
+  const tema = useSyncExternalStore(aoMudarTemaDaComunidade, temaDaComunidade, () => 'claro' as const);
+  const rotuloDoTema = tema === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro';
 
   const nomeExibicao = meuPerfil?.apelido ?? meuPerfil?.handle ?? 'Você';
   const handleExibicao = meuPerfil?.handle ? `@${meuPerfil.handle}` : nomeExibicao;
@@ -76,13 +82,11 @@ export const BarraSuperior = memo(function BarraSuperior({
   return (
     <>
       <header className="topbar" data-sessao={estaAutenticado ? 'ativa' : 'visitante'}>
-        {/* Desktop: título à esquerda */}
         <div className="topbar-desktop-title">
           <span className="topbar-section-title">{tituloSecao}</span>
         </div>
 
-        {/* Mobile: botão menu + marca */}
-        <div className="topbar-mobile-left">
+        <div className="topbar-left">
           <button
             type="button"
             className="topbar-menu-btn"
@@ -106,7 +110,7 @@ export const BarraSuperior = memo(function BarraSuperior({
             </svg>
           </button>
 
-          <Link to="/" className="topbar-brand-mobile" aria-label="Auê mobile" onClick={() => selecionarModo('inicio')}>
+          <Link to="/" className="topbar-brand" aria-label="Auê, página inicial" onClick={() => selecionarModo('inicio')}>
             <Marca />
           </Link>
         </div>
@@ -138,8 +142,37 @@ export const BarraSuperior = memo(function BarraSuperior({
             className="topbar-post-btn"
             onClick={acionarCompositor}
           >
-            Criar post
+            <svg className="topbar-post-btn__mais" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            <span>Criar post</span>
           </button>
+          <button type="button" className="topbar-theme-btn" aria-label={rotuloDoTema} title={rotuloDoTema} onClick={alternarTemaDaComunidade}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {tema === 'escuro'
+                ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19" /></>
+                : <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />}
+            </svg>
+          </button>
+          {estaAutenticado ? (
+            <div className="topbar-account">
+              <button type="button" className="topbar-account-btn" aria-label="Sua conta" aria-expanded={contaAberta} onClick={() => setContaAberta((aberta) => !aberta)}>
+                {avatarUrl ? <img src={avatarUrl} alt="" /> : <span aria-hidden="true">{iniciais}</span>}
+              </button>
+              {contaAberta && (
+                <>
+                  <div className="topbar-account-fundo" onClick={() => setContaAberta(false)} />
+                  <div className="topbar-account-menu">
+                    <Link to="/perfil" onClick={() => { setContaAberta(false); aoVerPerfil?.(); }}>
+                      <strong>{handleExibicao}</strong>
+                      <small>Meu perfil</small>
+                    </Link>
+                    {aoSair && <button type="button" onClick={() => { setContaAberta(false); aoSair(); }}>Sair</button>}
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <button type="button" className="topbar-enter-btn" onClick={() => (aoEntrar ? aoEntrar() : navigate('/login?modo=entrar'))}>Entrar</button>
+          )}
         </div>
       </header>
       {mostrarBusca && buscaMobileAberta && <div className="topbar-mobile-search" role="search"><input type="search" aria-label="Buscar no Auê" placeholder="Buscar na comunidade" value={busca} onChange={(evento) => aoBuscar?.(evento.target.value)} onKeyDown={(evento) => { if (evento.key === 'Enter' && evento.currentTarget.value.trim()) aoEnviarBusca?.(evento.currentTarget.value.trim()); }} /></div>}
@@ -150,6 +183,7 @@ export const BarraSuperior = memo(function BarraSuperior({
           <button
             type="button"
             className={`topbar-quick-pill${modoFeed === 'inicio' ? ' is-active' : ''}`}
+            aria-current={modoFeed === 'inicio' ? 'page' : undefined}
             onClick={() => selecionarModo('inicio')}
           >
             Início
@@ -157,6 +191,7 @@ export const BarraSuperior = memo(function BarraSuperior({
           <button
             type="button"
             className={`topbar-quick-pill${modoFeed === 'alta' ? ' is-active' : ''}`}
+            aria-current={modoFeed === 'alta' ? 'page' : undefined}
             onClick={() => selecionarModo('alta')}
           >
             Em alta
@@ -187,7 +222,7 @@ export const BarraSuperior = memo(function BarraSuperior({
               <p className="topbar-drawer-title">CONTA</p>
               {estaAutenticado ? (
                 <div className="topbar-drawer-account">
-                  <Link to="/perfil" className="topbar-drawer-profile" onClick={() => setMenuAberto(false)}>
+                  <Link to="/perfil" className="topbar-drawer-profile" onClick={() => { setMenuAberto(false); aoVerPerfil?.(); }}>
                     {avatarUrl ? (
                       <img src={avatarUrl} alt="" className="sidebar-account-avatar" />
                     ) : (
@@ -226,6 +261,7 @@ export const BarraSuperior = memo(function BarraSuperior({
                   Entrar
                 </button>
               )}
+              <button type="button" className="topbar-drawer-link" onClick={alternarTemaDaComunidade}>{rotuloDoTema}</button>
             </div>
 
             {mostrarBusca && (

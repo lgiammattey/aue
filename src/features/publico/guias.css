@@ -1,8 +1,8 @@
 /* Guias públicos na mesma linha do feed: fundo cinza, coluna branca, linha fina no lugar de caixa. */
 .app .publico-shell:has(.guia) { max-width: none; margin: 0; padding: 0; }
 
-.publico-site .guia { color: #111827; font-family: var(--font-body, Archivo, sans-serif); }
-.publico-site .guia__corpo { min-width: 0; background: #fff; padding: 24px 8px 56px; }
+.publico-site .guia { color: var(--cm-texto, #111827); font-family: var(--font-body, Archivo, sans-serif); }
+.publico-site .guia__corpo { min-width: 0; background: var(--cm-bg, #fff); padding: 24px 8px 56px; }
 .publico-site .guia h1 { margin: 0; font: 400 clamp(36px, 6vw, 56px)/1.05 var(--font-display, Anton, sans-serif); text-transform: none; }
 .publico-site .guia h2 { margin: 0 0 8px; font: 800 24px/1.25 var(--font-body, Archivo, sans-serif); text-transform: none; }
 .publico-site .guia h3 { margin: 0; font: 800 18px/1.3 var(--font-body, Archivo, sans-serif); text-transform: none; }
@@ -12,36 +12,36 @@
 
 .publico-site .guia .guia-arena__hero { display: flex; gap: 24px; align-items: center; margin: 0; padding: 0 0 20px; border: 0; background: none; }
 .publico-site .guia .guia-arena__hero > div { flex: 1; min-width: 0; }
-.publico-site .guia .guia-arena__hero p { margin: 12px 0 16px; max-width: 52ch; font-size: 18px; color: #374151; }
+.publico-site .guia .guia-arena__hero p { margin: 12px 0 16px; max-width: 52ch; font-size: 18px; color: var(--cm-apagado, #374151); }
 .publico-site .guia .guia-arena__hero img { width: 210px; height: auto; border-radius: 16px; }
 .publico-site .guia__acoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .publico-site .guia a.guia__botao { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #c2410c; color: #fff; font-weight: 800; }
-.publico-site .guia a.guia__botao--claro { background: #eef0f3; color: #111827; }
-.publico-site .guia p.guia__aviso { margin: 0; padding: 12px 0; border-block: 1px solid #e5e7eb; font-size: 14px; color: #5b6472; }
+.publico-site .guia a.guia__botao--claro { background: var(--cm-apoio, #eef0f3); color: var(--cm-texto, #111827); }
+.publico-site .guia p.guia__aviso { margin: 0; padding: 12px 0; border-block: 1px solid var(--cm-linha, #e5e7eb); font-size: 14px; color: var(--cm-apagado, #5b6472); }
 
 .publico-site .guia-arena__secoes section { max-width: 68ch; margin: 0; padding: 36px 0 0; scroll-margin-top: 12px; }
-.publico-site .guia__item { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid #e5e7eb; }
-.publico-site .guia__numero { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff1e8; color: #c2410c; font-weight: 800; }
+.publico-site .guia__item { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--cm-linha, #e5e7eb); }
+.publico-site .guia__numero { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--cm-tinta, #fff1e8); color: var(--cm-laranja-txt, #c2410c); font-weight: 800; }
 .publico-site .guia__texto { flex: 1; min-width: 0; }
 .publico-site .guia__texto--com-arte { display: flex; gap: 20px; align-items: flex-start; }
 .publico-site .guia__texto--com-arte > div { flex: 1; min-width: 0; }
 .publico-site .guia__texto > img { width: 170px; height: auto; border-radius: 16px; }
-.publico-site .guia__linha { padding: 14px 0; border-bottom: 1px solid #e5e7eb; }
-.publico-site .guia__selo { display: inline-block; margin-bottom: 4px; padding: 2px 10px; border-radius: 999px; background: #eef0f3; font-size: 12px; font-weight: 800; }
+.publico-site .guia__linha { padding: 14px 0; border-bottom: 1px solid var(--cm-linha, #e5e7eb); }
+.publico-site .guia__selo { display: inline-block; margin-bottom: 4px; padding: 2px 10px; border-radius: 999px; background: var(--cm-apoio, #eef0f3); font-size: 12px; font-weight: 800; }
 .publico-site .guia__links { display: flex; flex-wrap: wrap; column-gap: 18px; }
 .publico-site .guia__links a, .publico-site .guia details a { display: inline-flex; align-items: center; min-height: 44px; color: #c2410c; font-weight: 700; }
-.publico-site .guia details { padding-top: 16px; color: #5b6472; }
+.publico-site .guia details { padding-top: 16px; color: var(--cm-apagado, #5b6472); }
 .publico-site .guia summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
-.publico-site .guia .guia__fim { margin-top: 36px; border-top: 1px solid #e5e7eb; }
+.publico-site .guia .guia__fim { margin-top: 36px; border-top: 1px solid var(--cm-linha, #e5e7eb); }
 .publico-site .guia__fim > div { margin-top: 10px; }
 
-.guia__lateral { color: #111827; font-family: var(--font-body, Archivo, sans-serif); }
-.guia__lateral h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #5b6472; }
+.guia__lateral { color: var(--cm-texto, #111827); font-family: var(--font-body, Archivo, sans-serif); }
+.guia__lateral h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--cm-apagado, #5b6472); }
 .guia__lateral a + h4 { margin-top: 24px; }
-.guia__lateral a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: inherit; text-decoration: none; }
+.guia__lateral a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--cm-linha, #e5e7eb); font-size: 14px; color: inherit; text-decoration: none; }
 .guia__lateral a:hover { color: #c2410c; }
 .publico-site .guia__pilulas { display: none; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
-.publico-site .guia__pilulas a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #eef0f3; font-size: 13px; font-weight: 700; }
+.publico-site .guia__pilulas a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--cm-apoio, #eef0f3); font-size: 13px; font-weight: 700; }
 
 @media (min-width: 1180px) { .publico-site .guia__pilulas { display: none; } }
 @media (max-width: 1179px) { .publico-site .guia__pilulas { display: flex; } }

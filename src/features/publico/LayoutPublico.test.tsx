@@ -31,7 +31,7 @@ describe('casca das páginas públicas', () => {
     for (const [nome, destino] of [['Como arrotar', '/como-arrotar'], ['Tipos de arroto', '/tipos-de-arroto'], ['Como funciona', '/como-jogar'], ['Privacidade', '/privacidade'], ['Termos', '/termos']]) {
       expect(nav.getByRole('link', { name: nome }).getAttribute('href')).toBe(destino);
     }
-    expect(nav.getByRole('button', { name: 'Entrar' })).toBeTruthy();
+    expect(within(screen.getByRole('banner')).getByRole('button', { name: 'Entrar' })).toBeTruthy();
     expect(nav.queryByRole('link', { name: 'Ranking' })).toBeNull();
     expect(nav.queryByRole('link', { name: 'Grupos Zap' })).toBeNull();
   });

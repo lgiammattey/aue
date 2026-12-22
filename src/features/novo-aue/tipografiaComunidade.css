@@ -46,7 +46,7 @@
 .app.app--mural main .card-do-post .post-actions-bar { gap: 2px; margin-left: -10px; }
 .app.app--mural main .card-do-post .post-actions-bar .action-btn { min-height: 44px; padding: 0 10px; background: transparent; color: var(--v4-mut); font: 600 14px/1 var(--font-body); }
 .app.app--mural main .card-do-post .post-actions-bar .action-btn:hover { background: var(--v4-pill); color: var(--v4-ink); }
-.app.app--mural main .card-do-post .post-actions-bar .action-btn--like.is-active { background: #fff1e8; color: #c2410c; }
+.app.app--mural main .card-do-post .post-actions-bar .action-btn--like.is-active { background: var(--cm-tinta); color: var(--cm-laranja-txt); }
 
 /* navegação, filtros e conversa */
 .app.app--mural .sidebar :is(a, button):not(:has(.brand-full)) { font-family: var(--font-body); font-size: 15px; }

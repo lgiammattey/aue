@@ -3,6 +3,7 @@
  * NUNCA altere o CardDeCauso legado para novos comportamentos de feed.
  */
 import { memo, useState } from 'react';
+import { corDoAvatar } from './corDoAvatar';
 import { Link } from 'react-router-dom';
 import { MenuDoPost } from './MenuDoPost';
 import { extrairTagECorpo } from './tagsDoFeed';
@@ -172,7 +173,7 @@ export const CardDoPost = memo(function CardDoPost({
                 loading="lazy"
               />
             ) : (
-              <span className="post-avatar-fallback">{autorInicial}</span>
+              <span className="post-avatar-fallback" style={{ background: corDoAvatar(post.autorNome) }}>{autorInicial}</span>
             )}
           </Link>
         ) : (
@@ -185,7 +186,7 @@ export const CardDoPost = memo(function CardDoPost({
                 loading="lazy"
               />
             ) : (
-              <span className="post-avatar-fallback">{autorInicial}</span>
+              <span className="post-avatar-fallback" style={{ background: corDoAvatar(post.autorNome) }}>{autorInicial}</span>
             )}
           </div>
         )}

@@ -58,7 +58,7 @@ describe('AdsterraBanner300x250 — banner padrão da Adsterra', () => {
     await act(async () => { render(<Banner />); });
     const frame = screen.getByTitle<HTMLIFrameElement>('Publicidade patrocinada');
     expect(frame.sandbox?.value ?? frame.getAttribute('sandbox')).toBe(
-      'allow-scripts allow-popups allow-popups-to-escape-sandbox',
+      'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox',
     );
     expect(frame.srcdoc).toContain("'format':'iframe'");
     expect(frame.srcdoc).toContain("'width':300");

@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { ADSTERRA_CONFIG, larguraDesktopParaPublicidade, observarLarguraParaPublicidade } from '../../plataforma/web/adsterra';
 import { AdsterraBanner300x250 } from '../../shared/components/AdsterraBanner300x250';
-import { AdsterraNativeBanner } from '../../shared/components/AdsterraNativeBanner';
 import { usePublicidadeAdsterra } from '../../shared/components/usePublicidadeAdsterra';
 import type { IdiomaM05 } from './NavegacaoM05';
 import './anuncioM05.css';
@@ -55,9 +54,7 @@ export function AnuncioM05({ area, aposItem, lateral = false, idioma = 'pt' }: {
     const rotuloAnuncio = idioma === 'en' ? 'Sponsored' : 'Patrocinado';
     return (
       <div className="m05-anuncio--real" data-placement={area}>
-        {area === 'inicio'
-          ? <AdsterraNativeBanner rotulo={rotuloAnuncio} />
-          : <AdsterraBanner300x250 rotulo={rotuloAnuncio} />}
+        <AdsterraBanner300x250 rotulo={rotuloAnuncio} />
       </div>
     );
   }

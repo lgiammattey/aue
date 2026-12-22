@@ -68,19 +68,17 @@ describe('SlotPatrocinadoDoFeed', () => {
     const { getByLabelText } = render(<SlotPatrocinadoDoFeed />);
 
     expect(() => getByLabelText('Conteúdo patrocinado')).toThrow();
-    expect(document.querySelector('[data-testid="adsterra-native-container"]')).toBeNull();
+    expect(document.querySelector('[data-testid="adsterra-banner-300x250"]')).toBeNull();
   });
 
   it('não monta Banner 300x250 nem Smartlink nos testes', async () => {
     vi.stubEnv('VITE_FEATURE_ADSTERRA', '1');
     const { SlotPatrocinadoDoFeed } = await import('./SlotPatrocinadoDoFeed');
 
-    const { rerender } = render(<SlotPatrocinadoDoFeed indiceDoSlot={1} />);
-    const containerBanner = document.querySelector('[data-testid="adsterra-banner-300x250"]');
-    expect(containerBanner).toBeNull();
-    expect(document.querySelector('[data-testid="adsterra-native-container"]')).toBeNull();
+    const { rerender } = render(<SlotPatrocinadoDoFeed />);
+    expect(document.querySelector('[data-testid="adsterra-banner-300x250"]')).toBeNull();
 
-    rerender(<SlotPatrocinadoDoFeed indiceDoSlot={2} />);
+    rerender(<SlotPatrocinadoDoFeed />);
     expect(document.querySelector('[href*="arwf.org"]')).toBeNull();
     expect(document.querySelector('[data-testid="adsterra-banner-300x250"]')).toBeNull();
   });

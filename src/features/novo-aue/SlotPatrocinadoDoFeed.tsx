@@ -2,7 +2,6 @@ import { useCallback, useState } from 'react';
 import { anunciosAdsterraHabilitados } from '../../plataforma/web/adsterra';
 import { AdsterraBanner300x250 } from '../../shared/components/AdsterraBanner300x250';
 import { ADSENSE_CONFIGURADO, AdBanner, type EstadoDoAdSense } from '../../shared/components/AdBanner';
-import { AdsterraNativeBanner } from './AdsterraNativeBanner';
 import { VitrineDeApps } from './VitrineDeApps';
 
 const SLOT_DO_FEED = import.meta.env.VITE_ADSENSE_SLOT_FEED as string | undefined;
@@ -34,30 +33,22 @@ function SlotAdSenseOuVitrine({ posicionamento }: { readonly posicionamento: Pos
 /**
  * A propaganda externa ou da casa ocupa o slot patrocinado.
  *
- * Quando a Adsterra está habilitada, intercala o Native Banner e o Banner
- * 300x250 isolado. Smartlinks e barras flutuantes não são formatos permitidos.
+ * Quando a Adsterra está habilitada, usa só o Banner 300x250 isolado.
+ * Nativo, Smartlinks e barras flutuantes não são formatos usados.
  * Sem Adsterra, prioriza o AdSense caso configurado, caindo na vitrine da casa se vazio.
  */
 export function SlotPatrocinado({
   posicionamento,
-  indiceDoSlot = 0,
 }: {
   readonly posicionamento: PosicionamentoDoSlot;
-  readonly indiceDoSlot?: number;
 }) {
   if (anunciosAdsterraHabilitados) {
-    if (posicionamento === 'sidebar') {
-      return <AdsterraBanner300x250 />;
-    }
-    if (indiceDoSlot === 0) {
-      return <AdsterraNativeBanner />;
-    }
     return <AdsterraBanner300x250 />;
   }
 
   return <SlotAdSenseOuVitrine posicionamento={posicionamento} />;
 }
 
-export function SlotPatrocinadoDoFeed({ indiceDoSlot = 0 }: { readonly indiceDoSlot?: number }) {
-  return <SlotPatrocinado posicionamento="feed" indiceDoSlot={indiceDoSlot} />;
+export function SlotPatrocinadoDoFeed() {
+  return <SlotPatrocinado posicionamento="feed" />;
 }

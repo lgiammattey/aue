@@ -166,6 +166,8 @@ jobs:
           VITE_FEATURE_DUELO_PRIVADO: '1'
           # Inclui a integração no build. A configuração de rede fica separada.
           VITE_FEATURE_ADSTERRA: '1'
+          # Banners no feed, na coluna e na conversa ficam desligados (SOL-0051).
+          # Para religar: VITE_FEATURE_ADSTERRA_FEED: '1'
           VITE_ADSTERRA_ATIVAR_REDE: ${{ vars.VITE_ADSTERRA_ATIVAR_REDE }}
           VITE_ADSTERRA_CONFIG_URL: ${{ vars.VITE_ADSTERRA_CONFIG_URL }}
           VITE_ADSTERRA_FREQUENCIA_INICIO: ${{ vars.VITE_ADSTERRA_FREQUENCIA_INICIO }}

@@ -89,6 +89,8 @@ export const CardDoPost = memo(function CardDoPost({
   aoAbrirComentarios,
 }: Props) {
   const [copiado, setCopiado] = useState(false);
+  const [avatarQuebrado, setAvatarQuebrado] = useState<string | null>(null);
+  const mostrarAvatar = Boolean(post.autorAvatarUrl) && avatarQuebrado !== post.autorAvatarUrl;
 
   const emIngles = idioma === 'en';
   const positivo = emIngles ? 'Like' : 'Curtir';
@@ -171,12 +173,13 @@ export const CardDoPost = memo(function CardDoPost({
             tabIndex={-1}
             aria-label={`Foto de perfil de ${post.autorNome}`}
           >
-            {post.autorAvatarUrl ? (
+            {mostrarAvatar ? (
               <img
-                src={post.autorAvatarUrl}
+                src={post.autorAvatarUrl ?? undefined}
                 alt={post.autorNome}
                 className="post-avatar-img"
                 loading="lazy"
+                onError={() => setAvatarQuebrado(post.autorAvatarUrl ?? null)}
               />
             ) : (
               <span className="post-avatar-fallback" style={{ background: corDoAvatar(post.autorNome) }}>{autorInicial}</span>
@@ -184,12 +187,13 @@ export const CardDoPost = memo(function CardDoPost({
           </Link>
         ) : (
           <div className="post-avatar-static">
-            {post.autorAvatarUrl ? (
+            {mostrarAvatar ? (
               <img
-                src={post.autorAvatarUrl}
+                src={post.autorAvatarUrl ?? undefined}
                 alt={post.autorNome}
                 className="post-avatar-img"
                 loading="lazy"
+                onError={() => setAvatarQuebrado(post.autorAvatarUrl ?? null)}
               />
             ) : (
               <span className="post-avatar-fallback" style={{ background: corDoAvatar(post.autorNome) }}>{autorInicial}</span>
@@ -234,7 +238,7 @@ export const CardDoPost = memo(function CardDoPost({
             </div>
           </div>
 
-          <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} aoDesafiar={aoDesafiar} alvoDesafio={post.autorHandle} />
+          <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} aoDesafiar={temAudio ? undefined : aoDesafiar} alvoDesafio={post.autorHandle} />
         </header>
 
         {mostrarTitulo && !(video && textoSemUrlDuplicada.includes(tituloExibivel.trim())) && (
@@ -341,6 +345,21 @@ export const CardDoPost = memo(function CardDoPost({
                   <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
                 </svg>
                 <span className="sr-only">{salvo ? 'Salvo' : 'Salvar'}</span>
+              </button>
+            )}
+
+            {temAudio && aoDesafiar && (
+              <button
+                type="button"
+                className="action-btn action-btn--challenge"
+                onClick={aoDesafiar}
+                aria-label={post.autorHandle ? `${emIngles ? 'Challenge' : 'Desafiar'} @${post.autorHandle}` : (emIngles ? 'Challenge the author' : 'Desafiar autor')}
+                title={emIngles ? 'Challenge' : 'Desafiar'}
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+                </svg>
+                <span className="action-btn__count">{emIngles ? 'Challenge' : 'Desafiar'}</span>
               </button>
             )}
 

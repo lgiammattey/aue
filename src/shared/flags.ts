@@ -85,6 +85,19 @@ export interface Flags {
    */
   anunciosAdsterra: boolean;
 
+  /**
+   * Banners da Adsterra no feed, na coluna da direita e dentro da conversa.
+   * Desligada: nenhum espaço é montado (SOL-0051). Só vale junto com
+   * `anunciosAdsterra`, que continua governando os demais espaços.
+   */
+  anunciosNoFeed: boolean;
+
+  /**
+   * "Entrar com Google" no login. Desligada: o botão não é renderizado. Só liga
+   * depois do provedor Google configurado no Supabase.
+   */
+  loginGoogle: boolean;
+
   /** Entrada experimental local da Arena v2; desligada por padrão. */
   arenaV2: boolean;
 
@@ -99,6 +112,8 @@ export const FLAGS: Flags = {
   disputaLocal: ligada(import.meta.env.VITE_FEATURE_DISPUTA_LOCAL),
   disputaNaArena: ligada(import.meta.env.VITE_FEATURE_DISPUTA_NA_ARENA),
   anunciosAdsterra: ligada(import.meta.env.VITE_FEATURE_ADSTERRA),
+  anunciosNoFeed: ligada(import.meta.env.VITE_FEATURE_ADSTERRA_FEED),
+  loginGoogle: ligada(import.meta.env.VITE_FEATURE_LOGIN_GOOGLE),
   arenaV2: ligada(import.meta.env.VITE_FEATURE_ARENA_EXPERIMENTAL),
   dueloV2: ligada(import.meta.env.VITE_FEATURE_DUELO_PRIVADO),
 };

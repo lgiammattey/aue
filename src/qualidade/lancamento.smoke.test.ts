@@ -43,6 +43,8 @@ describe('corte de lançamento', () => {
       */
       disputaNaArena: false,
       anunciosAdsterra: false,
+      anunciosNoFeed: false,
+      loginGoogle: false,
       arenaV2: false,
       dueloV2: false,
       /*

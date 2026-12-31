@@ -156,6 +156,19 @@ export function criarContaWeb(): PortaDeConta {
       }
     },
 
+    async entrarComGoogle(): Promise<ResultadoDaConta> {
+      if (configuracaoAusente) return { ok: false, motivo: 'semServidor' };
+      try {
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: `${window.location.origin}/perfil` },
+        });
+        return error ? { ok: false, motivo: 'falhou', detalhe: error.message } : { ok: true };
+      } catch (erro) {
+        return { ok: false, motivo: 'falhou', detalhe: erro instanceof Error ? erro.message : String(erro) };
+      }
+    },
+
     async criarComX(): Promise<ResultadoDaConta> {
       if (configuracaoAusente) return { ok: false, motivo: 'semServidor' };
       try {

@@ -47,6 +47,8 @@ export interface PortaDeConta {
   entrarComX?(): Promise<ResultadoDaConta>;
   /** Vincula o X à sessão anônima atual, sem trocar o uid dela. */
   criarComX?(): Promise<ResultadoDaConta>;
+  /** Entra com Google. Só é oferecido com o provedor configurado (FLAGS.loginGoogle). */
+  entrarComGoogle?(): Promise<ResultadoDaConta>;
   /** Manda o link de redefinição. Responde igual exista o e-mail ou não. */
   enviarLinkDeRedefinicao(email: string): Promise<ResultadoDaConta>;
   /** Vale só depois de abrir o link do e-mail. */

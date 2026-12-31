@@ -137,6 +137,16 @@ export function ModalCompositor({
     limparVisibilidadeDoCampo.current = controleDeDialogo.manterCampoVisivelAoAbrirTeclado('compositor-campo');
   };
 
+  const fecharComEsc = useRef<() => void>(() => {});
+  useEffect(() => {
+    if (!aberto) return;
+    const aoTeclar = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape' && !evento.defaultPrevented) fecharComEsc.current();
+    };
+    document.addEventListener('keydown', aoTeclar);
+    return () => document.removeEventListener('keydown', aoTeclar);
+  }, [aberto]);
+
   if (!aberto) return null;
 
   const precisaConsentimento = Boolean(anexoInicial && anexo === anexoInicial);
@@ -309,6 +319,8 @@ export function ModalCompositor({
     setGravando(false);
     aoFechar();
   };
+  // Esc não interrompe envio nem joga fora uma gravação em andamento.
+  fecharComEsc.current = () => { if (!enviando && !gravando) fechar(); };
 
   return (
     <div

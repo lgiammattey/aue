@@ -293,6 +293,7 @@ export const BarraSuperior = memo(function BarraSuperior({
             <div className="topbar-drawer-section">
               <p className="topbar-drawer-title">GUIAS</p>
               <Link to="/arena" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>Arena</Link>
+              <Link to="/grupos" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>Grupos</Link>
               <Link to="/como-arrotar" className="topbar-drawer-link" onClick={() => setMenuAberto(false)}>
                 Como arrotar
               </Link>

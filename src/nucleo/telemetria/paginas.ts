@@ -21,7 +21,7 @@ export type PaginaMonitorada = (typeof PAGINAS_MONITORADAS)[number];
 export function paginaMonitoradaDoCaminho(caminho: string): PaginaMonitorada | null {
   if (caminho === '/' || caminho === '/feed' || caminho === '/seguindo' || caminho === '/em-alta') return 'feed';
   if (caminho === '/comunidades') return 'comunidades';
-  if (/^\/c\/[^/]+\/t\/[^/]+$/.test(caminho) || /^\/(?:resenha|historia|conto)\/[^/]+$/.test(caminho)) return 'topico';
+  if (/^\/c\/[^/]+\/t\/[^/]+$/.test(caminho) || /^\/(?:resenha|historia|conto)\/[^/]+$/.test(caminho) || /^\/post\/[^/]+\/?$/.test(caminho)) return 'topico';
   if (/^\/c\/[^/]+(?:\/novo)?$/.test(caminho)) return 'comunidade';
   if (caminho === '/explorar' || caminho === '/ranking' || /^\/g\/[^/]+$/.test(caminho)) return 'explorar';
   if (caminho === '/arena' || caminho.startsWith('/arena/') || caminho === '/disputas' || caminho === '/desafios' || caminho === '/duelo' || /^\/(?:b|x1|d)\/[^/]+$/.test(caminho)) return 'arena';

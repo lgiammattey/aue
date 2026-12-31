@@ -15,6 +15,8 @@ import { AdsterraBanner300x250 } from '../../shared/components/AdsterraBanner300
 import { AVISO_A_PARTIR_DE_MS, TETO_DE_GRAVACAO_MS, formatarCronometro } from '../../nucleo/gravacao/regras';
 import { calcularLaudoExperimental, type LaudoExperimental, type MotivoDeLaudoInconclusivo } from '../../nucleo/julgamento/laudoExperimental';
 import { TEXTOS_DA_ARENA, type Idioma, type TextosDaArena } from './textos';
+import { CompartilharDireto } from '../../shared/components/CompartilharDireto';
+import { ORIGEM_CANONICA } from '../../shared/enderecoPublico';
 import './arenaV2.css';
 
 interface TentativaDoDuelo { readonly audio: Blob; readonly duracaoMs: number }
@@ -539,6 +541,15 @@ export function ArenaV2({
             </button>
           </div>
           {mensagemCompartilhamento && <p className="arena-v2__status-texto" role="status">{mensagemCompartilhamento}</p>}
+          {laudo?.estado === 'medido' && (
+            <CompartilharDireto
+              idioma={idioma}
+              url={`${ORIGEM_CANONICA}/arena`}
+              texto={idioma === 'en'
+                ? `I scored ${laudo.nota}/100 on my burp at Auê. Beat that:`
+                : `Tirei ${laudo.nota}/100 no arroto no Auê. Tenta bater:`}
+            />
+          )}
           {!modoEmbutido && !experienciaM05 && <AdsterraBanner300x250 />}
           {conteudoAposResultado}
         </div>

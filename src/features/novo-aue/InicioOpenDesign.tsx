@@ -2495,6 +2495,7 @@ export function InicioOpenDesign({
             {/* ==================== VIEW: FEED UNIFICADO ==================== */}
             {viewAtual === 'feed' && (
           <section className="feed-comunidade" aria-label="Feed principal">
+            {!slotArena && <h1 className="sr-only">Auê: grave seu arroto e entre na resenha</h1>}
             {slotArena}
 
             <div className="mural-controles">

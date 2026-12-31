@@ -194,20 +194,40 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
       </MemoryRouter>,
     );
 
-  it('compartilhar copia o link do post no perfil (/u/:handle#post-...)', async () => {
+  const abrirECopiar = () => {
+    fireEvent.click(screen.getByRole('button', { name: /^Compartilhar$/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar link' }));
+  };
+
+  it('compartilhar abre WhatsApp, Telegram e copiar link', async () => {
     const writeText = vi.fn(async () => undefined);
     Object.assign(navigator, { clipboard: { writeText }, share: undefined });
     mostrar();
-    fireEvent.click(screen.getByRole('button', { name: /Compartilhar/i }));
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/u/mestre_eco#post-topico-1`));
-    expect(await screen.findByText('Copiado!')).toBeTruthy();
+    abrirECopiar();
+    const url = `${window.location.origin}/u/mestre_eco#post-topico-1`;
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(url));
+    expect(await screen.findByRole('button', { name: 'Copiado!' })).toBeTruthy();
+    const whatsapp = screen.getByRole('link', { name: 'WhatsApp' }).getAttribute('href')!;
+    expect(whatsapp.startsWith('https://wa.me/?text=')).toBe(true);
+    expect(decodeURIComponent(whatsapp)).toContain(url);
+    expect(screen.getByRole('link', { name: 'Telegram' }).getAttribute('href')).toContain(`url=${encodeURIComponent(url)}`);
+    expect(screen.queryByRole('button', { name: 'Mais opções' })).toBeNull();
+  });
+
+  it('publicação com id próprio compartilha /post/:id/ no endereço oficial', async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.assign(navigator, { clipboard: { writeText }, share: undefined });
+    const id = '11111111-2222-3333-4444-555555555555';
+    mostrar({}, { ...postExemplo, id: `topico-${id}` });
+    abrirECopiar();
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`https://arrotaaue.com.br/post/${id}/`));
   });
 
   it('causo compartilha /historia/:id', async () => {
     const writeText = vi.fn(async () => undefined);
     Object.assign(navigator, { clipboard: { writeText }, share: undefined });
     mostrar({}, { ...postExemplo, id: 'causo-abc', tipo: 'causo' });
-    fireEvent.click(screen.getByRole('button', { name: /Compartilhar/i }));
+    abrirECopiar();
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/historia/abc`));
   });
 
@@ -215,18 +235,22 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     Object.assign(navigator, { clipboard: { writeText: vi.fn(async () => { throw new Error('negado'); }) }, share: undefined });
     const prompt = vi.spyOn(window, 'prompt').mockReturnValue(null);
     mostrar();
-    fireEvent.click(screen.getByRole('button', { name: /Compartilhar/i }));
+    abrirECopiar();
     await waitFor(() => expect(prompt).toHaveBeenCalledWith('Copie o link:', `${window.location.origin}/u/mestre_eco#post-topico-1`));
     expect(screen.queryByText('Copiado!')).toBeNull();
     prompt.mockRestore();
   });
 
-  it('usa o compartilhamento nativo quando existe', async () => {
+  it('usa o compartilhamento nativo em "Mais opções" quando existe', async () => {
     const share = vi.fn(async () => undefined);
     Object.assign(navigator, { share });
     mostrar();
-    fireEvent.click(screen.getByRole('button', { name: /Compartilhar/i }));
-    await waitFor(() => expect(share).toHaveBeenCalledWith({ title: postExemplo.titulo, url: `${window.location.origin}/u/mestre_eco#post-topico-1` }));
+    fireEvent.click(screen.getByRole('button', { name: /^Compartilhar$/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }));
+    await waitFor(() => expect(share).toHaveBeenCalledWith({
+      title: `Olha essa de ${postExemplo.autorNome} no Auê:`,
+      url: `${window.location.origin}/u/mestre_eco#post-topico-1`,
+    }));
     Object.assign(navigator, { share: undefined });
   });
 

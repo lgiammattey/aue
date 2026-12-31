@@ -66,8 +66,9 @@ on:
         required: false
         default: ''
         type: string
-  # Páginas dos grupos (ADR 0004). De hora em hora o primeiro job confere se a
-  # lista de grupos mudou; só se mudou é que o build e o deploy rodam.
+  # Páginas dos grupos (ADR 0004) e das publicações (SOL-0052). De hora em hora
+  # o primeiro job confere se alguma das duas listas mudou; só se mudou é que o
+  # build e o deploy rodam.
   #
   # O GitHub não promete a hora exata do `schedule` e pode atrasar. E em
   # repositório público ele desliga o agendamento depois de 60 dias sem
@@ -92,7 +93,7 @@ jobs:
   # Barato de propósito: duas leituras e um hash, sem `npm ci` e sem build.
   # Só roda no agendamento. Push e execução manual sempre publicam.
   verificar:
-    name: a lista de grupos mudou?
+    name: grupos ou publicações mudaram?
     if: ${{ github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     outputs:

@@ -160,8 +160,9 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     expect(screen.queryByText('FEED AO VIVO')).toBeNull();
     expect(screen.getByRole('button', { name: 'Tudo' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: 'Arroto' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'História' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Dúvida' })).toBeTruthy();
+    // Categoria sem publicação não aparece.
+    expect(screen.queryByRole('button', { name: 'História' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Dúvida' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Zoeira' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Criar post' })).toBeTruthy();
 
@@ -296,6 +297,8 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Arrotos' })[0]);
     expect(screen.getAllByRole('button', { name: 'Arrotos' })[0].getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('button', { name: 'Arroto' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Tudo' }).getAttribute('aria-pressed')).toBe('false');
     await waitFor(() => expect(screen.getByText('Áudio do almoço')).toBeTruthy());
     expect(screen.queryByText('Resenha mais recente')).toBeNull();
     expect(screen.queryByText('Link do vídeo')).toBeNull();
@@ -933,6 +936,13 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
 
     expect(await screen.findByRole('heading', { level: 2, name: 'Sobre o Auê' })).toBeTruthy();
     expect(screen.getByText(/O Auê é uma comunidade brasileira/)).toBeTruthy();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Sobre o Auê' })).toBeNull();
+
+    fireEvent.click(btnSobre);
+    fireEvent.click(screen.getByRole('dialog', { name: 'Sobre o Auê' }));
+    expect(screen.queryByRole('dialog', { name: 'Sobre o Auê' })).toBeNull();
   });
 
   it('após login devolve a intenção de gravação social ao feed', async () => {
@@ -1252,6 +1262,10 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
     fireEvent.click(botaoDesafiar);
 
     expect(await screen.findByRole('heading', { level: 2, name: 'Desafiar @ze_do_eco' })).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('heading', { level: 2, name: 'Desafiar @ze_do_eco' })).toBeNull();
+    fireEvent.click((await screen.findAllByRole('button', { name: 'Mais ações' }))[0]);
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Desafiar @ze_do_eco' }));
     expect(screen.getByRole('link', { name: /Arena X1/ }).getAttribute('href')).toBe('/arena?desafiar=ze_do_eco');
     const campo = screen.getByRole('textbox', { name: 'Texto da publicação' }) as HTMLTextAreaElement;
     expect(campo.value).toContain('@ze_do_eco');

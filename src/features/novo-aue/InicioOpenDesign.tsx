@@ -1051,6 +1051,22 @@ export function InicioOpenDesign({
     return () => observer.disconnect();
   }, [viewAtual, estadoFeed, temMaisFeed, carregandoMaisFeed, erroMaisFeed]);
 
+  // A aba "Arrotos" é a categoria Arroto: o filtro marcado e a lista contam a mesma coisa.
+  const naAbaArrotos = modoFeed === 'arrotos' || filtroDoFeed === 'arrotos';
+  const tagExibida: 'Todas' | TagDoFeed = naAbaArrotos ? 'Arroto' : tagAtiva;
+  const escolherTag = (tag: 'Todas' | TagDoFeed) => {
+    if (naAbaArrotos) {
+      setModoFeed('inicio');
+      setFiltroDoFeed('resenha');
+    }
+    setTagAtiva(tag);
+  };
+  // "História" e "Dúvida" só aparecem quando existe publicação nelas.
+  const tagsDoFiltro = TAGS_DO_FEED.filter((tag) => (
+    tag === 'Arroto' || tag === 'Zoeira' || tag === tagExibida
+    || itensFeed.some((post) => extrairTagECorpo(post).tag === tag)
+  ));
+
   const itensDoFeedFiltrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
     let lista = [...itensFeed];
@@ -1067,18 +1083,14 @@ export function InicioOpenDesign({
       });
     }
 
-    if (modoFeed === 'arrotos' || filtroDoFeed === 'arrotos') {
-      lista = lista.filter((post) =>
-        Boolean(post.temAudio || post.enderecoDoAudio || post.anexo?.tipo === 'audio'),
-      );
-    } else if (filtroDoFeed === 'midia') {
+    if (filtroDoFeed === 'midia') {
       lista = lista.filter((post) =>
         Boolean(post.videoUrl || post.anexo?.tipo === 'videoExterno' || post.anexo?.tipo === 'imagem'),
       );
     }
 
-    if (tagAtiva !== 'Todas') {
-      lista = lista.filter((post) => extrairTagECorpo(post).tag === tagAtiva);
+    if (tagExibida !== 'Todas') {
+      lista = lista.filter((post) => extrairTagECorpo(post).tag === tagExibida);
     }
 
     if (modoFeed === 'alta') {
@@ -1093,7 +1105,7 @@ export function InicioOpenDesign({
     return lista.sort((a, b) =>
       new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime(),
     );
-  }, [busca, filtroDoFeed, itensFeed, modoFeed, tagAtiva]);
+  }, [busca, filtroDoFeed, itensFeed, modoFeed, tagExibida]);
 
   useEffect(() => {
     if (viewAtual !== 'seguindo') return;
@@ -1224,6 +1236,12 @@ export function InicioOpenDesign({
     } catch {
       exibirToast('Não deu para atualizar sua participação agora.');
     }
+  };
+
+  const entrarComGoogle = async () => {
+    setAuthStatus('');
+    const res = await contaPort.entrarComGoogle?.();
+    if (res && !res.ok) setAuthStatus('Não deu para entrar com Google agora.');
   };
 
   const submeterLogin = async (e: FormEvent) => {
@@ -2236,6 +2254,15 @@ export function InicioOpenDesign({
     || Boolean(acaoDoPost)
     || conexoesAbertas !== null;
 
+  useEffect(() => {
+    if (!modalInstitucionalAberto) return;
+    const aoTeclar = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape') setModalInstitucionalAberto(false);
+    };
+    document.addEventListener('keydown', aoTeclar);
+    return () => document.removeEventListener('keydown', aoTeclar);
+  }, [modalInstitucionalAberto]);
+
   // Toda superfície modal da casca passa pelo mesmo bloqueio. Sem isso cada
   // diálogo parece fechado, mas o feed continua andando por trás no celular.
   useEffect(() => {
@@ -2477,20 +2504,20 @@ export function InicioOpenDesign({
               </div>
               <label className="feed-filter-mobile">
                 Categoria
-                <select value={tagAtiva} onChange={(evento) => setTagAtiva(evento.target.value as 'Todas' | TagDoFeed)} aria-label="Filtrar publicações por categoria">
+                <select value={tagExibida} onChange={(evento) => escolherTag(evento.target.value as 'Todas' | TagDoFeed)} aria-label="Filtrar publicações por categoria">
                   <option value="Todas">Tudo</option>
-                  {TAGS_DO_FEED.map((tag) => <option key={tag} value={tag}>{tag}</option>)}
+                  {tagsDoFiltro.map((tag) => <option key={tag} value={tag}>{tag}</option>)}
                 </select>
               </label>
               <div className="feed-filters" role="group" aria-label="Filtrar publicações por categoria">
-                <button type="button" className="feed-filter" aria-pressed={tagAtiva === 'Todas'} onClick={() => setTagAtiva('Todas')}>Tudo</button>
-                {TAGS_DO_FEED.map((tag) => (
+                <button type="button" className="feed-filter" aria-pressed={tagExibida === 'Todas'} onClick={() => escolherTag('Todas')}>Tudo</button>
+                {tagsDoFiltro.map((tag) => (
                   <button
                     key={tag}
                     type="button"
                     className="feed-filter"
-                    aria-pressed={tagAtiva === tag}
-                    onClick={() => setTagAtiva(tag)}
+                    aria-pressed={tagExibida === tag}
+                    onClick={() => escolherTag(tag)}
                   >
                     {tag}
                   </button>
@@ -3187,7 +3214,7 @@ export function InicioOpenDesign({
             {painelAuth === 'login' && (
               <form onSubmit={submeterLogin} className="auth-card-claro">
                 <h1>Entrar no Auê</h1>
-                <p className="auth-card-sub">Entre com seu e-mail e senha para postar, comentar e curtir.</p>
+                <p className="auth-card-sub">Dá pra ouvir e gravar na Arena sem conta. Pra postar, comentar e curtir, entre com seu e-mail e senha.</p>
 
                 <label className="auth-field">
                   <span>E-mail</span>
@@ -3214,6 +3241,12 @@ export function InicioOpenDesign({
                 <button type="submit" className="auth-submit-claro">
                   {authEnviando ? 'Entrando…' : 'Entrar'}
                 </button>
+
+                {FLAGS.loginGoogle && contaPort.entrarComGoogle && (
+                  <button type="button" className="auth-submit-claro" onClick={() => void entrarComGoogle()}>
+                    Entrar com Google
+                  </button>
+                )}
 
                 {authStatus && (
                   <p className="auth-status auth-status--claro" role="status">
@@ -3554,13 +3587,21 @@ export function InicioOpenDesign({
 
       {/* Modal institucional rápido */}
       {modalInstitucionalAberto && (
-        <div className="modal open" role="dialog" aria-modal="true">
+        <div
+          className="modal open"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sobre o Auê"
+          onClick={(evento) => { if (evento.target === evento.currentTarget) setModalInstitucionalAberto(false); }}
+        >
           <div className="dialog">
             <div className="dialog-head">
               <h2>Sobre o Auê</h2>
               <button
                 type="button"
                 className="close"
+                aria-label="Fechar"
+                autoFocus
                 onClick={() => setModalInstitucionalAberto(false)}
               >
                 ✕

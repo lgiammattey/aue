@@ -55,6 +55,29 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     expect(screen.getByText('Estava 0x0 quando soltei o trovão e a torcida calou.')).toBeTruthy();
   });
 
+  it('em post com áudio, Desafiar fica visível no card e sai do menu', () => {
+    const aoDesafiar = vi.fn();
+    render(
+      <MemoryRouter>
+        <CardDoPost post={{ ...postExemplo, temAudio: true }} audioTocando={false} tempoAtualDoAudio={0} duracaoDoAudio={null} aoDesafiar={aoDesafiar} />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Desafiar @mestre_eco' }));
+    expect(aoDesafiar).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('button', { name: 'Mais ações' })).toBeNull();
+  });
+
+  it('troca a foto que não carrega pela inicial', () => {
+    render(
+      <MemoryRouter>
+        <CardDoPost post={postExemplo} audioTocando={false} tempoAtualDoAudio={0} duracaoDoAudio={null} />
+      </MemoryRouter>,
+    );
+    fireEvent.error(screen.getByRole('img', { name: 'Mestre do Eco' }));
+    expect(screen.queryByRole('img', { name: 'Mestre do Eco' })).toBeNull();
+    expect(document.querySelector('.post-avatar-fallback')?.textContent).toBe('M');
+  });
+
   it('mostra só a nota junto ao player, sem distinção visual pela data de avaliação', () => {
     render(
       <MemoryRouter>

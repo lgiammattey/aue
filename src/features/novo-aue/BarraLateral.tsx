@@ -12,7 +12,7 @@ interface Props {
   readonly aoAbrirGravadorRapido?: () => void;
 }
 
-type IconeDaNavegacao = 'inicio' | 'alta' | 'arrotos' | 'guia' | 'tipos' | 'como';
+type IconeDaNavegacao = 'inicio' | 'alta' | 'arrotos' | 'arena' | 'grupos' | 'guia' | 'tipos' | 'como';
 
 function IconeDaNavegacao({ tipo }: { readonly tipo: IconeDaNavegacao }) {
   return (
@@ -30,6 +30,12 @@ function IconeDaNavegacao({ tipo }: { readonly tipo: IconeDaNavegacao }) {
             <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
             <line x1="12" y1="19" x2="12" y2="22" />
           </>
+        )}
+        {tipo === 'arena' && (
+          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM17 5h3v2a4 4 0 0 1-4 4M7 5H4v2a4 4 0 0 0 4 4" />
+        )}
+        {tipo === 'grupos' && (
+          <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21v-1a7 7 0 0 1 14 0v1M16 3.5a4 4 0 0 1 0 7.5M18 14.5a7 7 0 0 1 4 6.5" />
         )}
         {tipo === 'guia' && (
           <>
@@ -115,6 +121,16 @@ export const BarraLateral = memo(function BarraLateral({
           <IconeDaNavegacao tipo="arrotos" />
           Arrotos
         </button>
+
+        <Link className={`nav-item${caminho === '/arena' ? ' active' : ''}`} to="/arena">
+          <IconeDaNavegacao tipo="arena" />
+          Arena
+        </Link>
+
+        <Link className={`nav-item${caminho === '/grupos' ? ' active' : ''}`} to="/grupos">
+          <IconeDaNavegacao tipo="grupos" />
+          Grupos
+        </Link>
 
         <p className="sidebar-section-title sidebar-section-title--spaced">GUIAS</p>
         <Link className={`nav-item${caminho === '/como-arrotar' ? ' active' : ''}`} to="/como-arrotar">

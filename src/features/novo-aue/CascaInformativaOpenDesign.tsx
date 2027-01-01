@@ -23,7 +23,7 @@ function tituloDaRotaPublica(pathname: string): string {
 }
 
 /** A moldura de todas as páginas fora do feed: mesma barra, topo e colunas dele. */
-export function CascaInformativaOpenDesign({ children, titulo, lateral }: { readonly children: ReactNode; readonly titulo?: string; readonly lateral?: ReactNode }) {
+export function CascaInformativaOpenDesign({ children, titulo, lateral, classe }: { readonly children: ReactNode; readonly titulo?: string; readonly lateral?: ReactNode; readonly classe?: string }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [conta] = useState(() => criarContaWeb());
@@ -52,7 +52,7 @@ export function CascaInformativaOpenDesign({ children, titulo, lateral }: { read
   };
 
   return (
-    <div className="app od-informativo">
+    <div className={`app od-informativo${classe ? ` ${classe}` : ''}`}>
       <div className="topo">
         <BarraSuperior
           busca={busca}

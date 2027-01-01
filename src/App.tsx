@@ -25,6 +25,7 @@ const TelaArenaEmBreveOpenDesign = lazy(() => import('./features/novo-aue/TelaAr
 const TelaRedefinirSenha = lazy(() => import('./features/conta/TelaRedefinirSenha').then((m) => ({ default: m.TelaRedefinirSenha })));
 const TelaGrupos = lazy(() => import('./features/grupos/TelaGrupos').then((m) => ({ default: m.TelaGrupos })));
 const TelaAdministracao = lazy(() => import('./features/administracao/TelaAdministracao').then((m) => ({ default: m.TelaAdministracao })));
+const TelaPublicacao = lazy(() => import('./features/publicacao/TelaPublicacao').then((m) => ({ default: m.TelaPublicacao })));
 const TelaHistoria = lazy(() => import('./features/comunidade/TelaHistoria').then((m) => ({ default: m.TelaHistoria })));
 import { FLAGS } from './shared/flags';
 import { AvisoDeOffline } from './shared/components/AvisoDeOffline';
@@ -274,12 +275,14 @@ function RotasDoApp() {
           <Route path="/admin" element={<TelaAdministracao />} />
 
           {/* Resenhas e Histórias */}
+          <Route path="/post/:id" element={<TelaPublicacao />} />
           <Route path="/resenha/:id" element={<EntradaHistoria />} />
           <Route path="/historia/:id" element={<EntradaHistoria />} />
           <Route path="/conto/:id" element={<EntradaHistoria />} />
 
           {/* Páginas Públicas e Legais */}
           <Route path="/como-jogar" element={<ComoJogar />} />
+          <Route path="/como-funciona" element={<Navigate to="/como-jogar" replace />} />
           <Route path="/en" element={<MolduraM05 idioma="en"><HomeEn /></MolduraM05>} />
           <Route path="/como-arrotar" element={<ComoArrotar />} />
           <Route path="/tipos-de-arroto" element={<TiposDeArroto />} />

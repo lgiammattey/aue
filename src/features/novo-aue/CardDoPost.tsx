@@ -11,6 +11,9 @@ import type { EngajamentoDoPost, ItemComentario, ItemDoFeed, ReacaoDeAtitude } f
 import type { AnexoRascunho } from './ModalCompositor';
 import type { GravacaoLivreDoForum } from '../../portas/forum';
 import { PlayerDoArroto } from './PlayerDoArroto';
+import { CompartilharDireto } from '../../shared/components/CompartilharDireto';
+import { ORIGEM_CANONICA } from '../../shared/enderecoPublico';
+import { ID_DE_PUBLICACAO, urlDaPublicacao } from '../../nucleo/publicacoes/paginaEstatica';
 import { PlayerVideoExterno } from './PlayerVideoExterno';
 import { detectarLinkDeVideo } from '../../nucleo/midia/embeds';
 import './CardDoPost.css';
@@ -39,7 +42,7 @@ interface Props {
   }) => Promise<boolean>;
   readonly aoCurtir?: () => void;
   readonly aoReagir?: (tipo: ReacaoDeAtitude) => void;
-  readonly aoDesafiar?: () => void;
+  readonly aoDesafiar?: (origem: 'card' | 'menu') => void;
   readonly aoAlternarSalvar?: () => void;
   /** Só chega em post de outra pessoa. */
   readonly aoDenunciar?: () => void;
@@ -88,7 +91,9 @@ export const CardDoPost = memo(function CardDoPost({
   aoTocarAudio,
   aoAbrirComentarios,
 }: Props) {
-  const [copiado, setCopiado] = useState(false);
+  const [compartilhando, setCompartilhando] = useState(false);
+  const [avatarQuebrado, setAvatarQuebrado] = useState<string | null>(null);
+  const mostrarAvatar = Boolean(post.autorAvatarUrl) && avatarQuebrado !== post.autorAvatarUrl;
 
   const emIngles = idioma === 'en';
   const positivo = emIngles ? 'Like' : 'Curtir';
@@ -128,24 +133,14 @@ export const CardDoPost = memo(function CardDoPost({
     ? textoPrincipal.replace(/https?:\/\/(?:www\.)?(?:youtu\.be|youtube\.com|tiktok\.com)\/[^\s]+/gi, '').trim()
     : textoPrincipal;
 
-  const aoCompartilhar = async () => {
+  /** Publicação com id próprio ganha `/post/<id>/`; o resto mantém o link de antes. */
+  const enderecoParaCompartilhar = () => {
     const id = post.id.replace(/^(topico|causo)-/, '');
+    if (post.tipo === 'topico' && ID_DE_PUBLICACAO.test(id)) return urlDaPublicacao(ORIGEM_CANONICA, id);
     const caminho = post.tipo === 'causo' || !post.autorHandle
       ? `/historia/${encodeURIComponent(id)}`
       : `/u/${encodeURIComponent(post.autorHandle)}#post-${encodeURIComponent(post.id)}`;
-    const url = `${window.location.origin}${caminho}`;
-    try {
-      if (typeof navigator.share === 'function') {
-        await navigator.share({ title: post.titulo, url });
-        return;
-      }
-      await navigator.clipboard.writeText(url);
-      setCopiado(true);
-      setTimeout(() => setCopiado(false), 2000);
-    } catch (erro) {
-      if ((erro as { name?: string }).name === 'AbortError') return;
-      window.prompt('Copie o link:', url);
-    }
+    return `${window.location.origin}${caminho}`;
   };
 
   const aoDispararCurtir = () => {
@@ -171,12 +166,13 @@ export const CardDoPost = memo(function CardDoPost({
             tabIndex={-1}
             aria-label={`Foto de perfil de ${post.autorNome}`}
           >
-            {post.autorAvatarUrl ? (
+            {mostrarAvatar ? (
               <img
-                src={post.autorAvatarUrl}
+                src={post.autorAvatarUrl ?? undefined}
                 alt={post.autorNome}
                 className="post-avatar-img"
                 loading="lazy"
+                onError={() => setAvatarQuebrado(post.autorAvatarUrl ?? null)}
               />
             ) : (
               <span className="post-avatar-fallback" style={{ background: corDoAvatar(post.autorNome) }}>{autorInicial}</span>
@@ -184,12 +180,13 @@ export const CardDoPost = memo(function CardDoPost({
           </Link>
         ) : (
           <div className="post-avatar-static">
-            {post.autorAvatarUrl ? (
+            {mostrarAvatar ? (
               <img
-                src={post.autorAvatarUrl}
+                src={post.autorAvatarUrl ?? undefined}
                 alt={post.autorNome}
                 className="post-avatar-img"
                 loading="lazy"
+                onError={() => setAvatarQuebrado(post.autorAvatarUrl ?? null)}
               />
             ) : (
               <span className="post-avatar-fallback" style={{ background: corDoAvatar(post.autorNome) }}>{autorInicial}</span>
@@ -234,7 +231,7 @@ export const CardDoPost = memo(function CardDoPost({
             </div>
           </div>
 
-          <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} aoDesafiar={aoDesafiar} alvoDesafio={post.autorHandle} />
+          <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} aoDesafiar={temAudio || !aoDesafiar ? undefined : () => aoDesafiar('menu')} alvoDesafio={post.autorHandle} />
         </header>
 
         {mostrarTitulo && !(video && textoSemUrlDuplicada.includes(tituloExibivel.trim())) && (
@@ -344,21 +341,46 @@ export const CardDoPost = memo(function CardDoPost({
               </button>
             )}
 
+            {temAudio && aoDesafiar && (
+              <button
+                type="button"
+                className="action-btn action-btn--challenge"
+                onClick={() => aoDesafiar('card')}
+                aria-label={post.autorHandle ? `${emIngles ? 'Challenge' : 'Desafiar'} @${post.autorHandle}` : (emIngles ? 'Challenge the author' : 'Desafiar autor')}
+                title={emIngles ? 'Challenge' : 'Desafiar'}
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+                </svg>
+                <span className="action-btn__count">{emIngles ? 'Challenge' : 'Desafiar'}</span>
+              </button>
+            )}
+
             <button
               type="button"
               className="action-btn action-btn--share"
-              onClick={() => void aoCompartilhar()}
+              onClick={() => setCompartilhando((aberto) => !aberto)}
+              aria-expanded={compartilhando}
               aria-label={compartilhar}
               title={compartilhar}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6" />
               </svg>
-              {copiado && <span className="action-btn__feedback">{emIngles ? 'Copied!' : 'Copiado!'}</span>}
               <span className="sr-only">Compartilhar</span>
             </button>
 
           </div>
+          {compartilhando && (
+            <CompartilharDireto
+              origem="post"
+              idioma={idioma}
+              url={enderecoParaCompartilhar()}
+              texto={emIngles
+                ? `Check out ${post.autorNome} on Auê:`
+                : temAudio ? `Ouve essa de ${post.autorNome} no Auê:` : `Olha essa de ${post.autorNome} no Auê:`}
+            />
+          )}
         </footer>
       </div>
     </article>

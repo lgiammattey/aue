@@ -42,7 +42,7 @@ export interface ThreadDeComentariosProps {
   minhas?: readonly string[];
   aoCurtir?: () => void;
   aoReagir?: (tipo: ReacaoDeAtitude) => void;
-  aoDesafiar?: () => void;
+  aoDesafiar?: (origem: 'card' | 'menu') => void;
   aoAlternarSalvar?: () => void;
   /** Só chega em post de outra pessoa. */
   aoDenunciar?: () => void;

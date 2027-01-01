@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { larguraParaColunaDePublicidade, observarLarguraDaColuna } from '../../plataforma/web/adsterra';
 import { AdsterraBanner300x250 } from '../../shared/components/AdsterraBanner300x250';
 import { usePublicidadeAdsterra } from '../../shared/components/usePublicidadeAdsterra';
+import { FLAGS } from '../../shared/flags';
 
 /** Prova local: mostra o espaço sem chamar a rede. */
 const simulando = () => import.meta.env.DEV && import.meta.env.VITE_M05_ANUNCIOS === 'simular';
@@ -23,7 +24,7 @@ export function anuncioDevidoAposPost(posicao: number): boolean {
 
 /** Banner padrão 300x250 da Adsterra. Não há formato nativo. */
 export function AnuncioDoFeed() {
-  const permitida = usePublicidadeAdsterra();
+  const permitida = usePublicidadeAdsterra() && FLAGS.anunciosNoFeed;
   if (permitida) {
     return (
       <div className="anuncio-feed" data-formato="quadrado">
@@ -41,7 +42,7 @@ export function AnuncioDoFeed() {
 
 /** A coluna só monta quando cabe e há anúncio: iframe escondido também contaria exibição. */
 export function useColunaDePublicidade(): boolean {
-  const permitida = usePublicidadeAdsterra();
+  const permitida = usePublicidadeAdsterra() && FLAGS.anunciosNoFeed;
   const larga = useSyncExternalStore(observarLarguraDaColuna, larguraParaColunaDePublicidade, () => false);
   return larga && (permitida || simulando());
 }

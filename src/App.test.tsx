@@ -33,8 +33,9 @@ describe('Jornada do App (Entrada Inteligente e Transição para Arena)', () => 
     expect((await screen.findAllByLabelText('Auê, página inicial')).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Criar post' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Arroto' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'História' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Dúvida' })).toBeTruthy();
+    // Categoria sem publicação não aparece.
+    expect(screen.queryByRole('button', { name: 'História' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Dúvida' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Zoeira' })).toBeTruthy();
   });
 

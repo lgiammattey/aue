@@ -11,7 +11,7 @@ function CaminhoAtual() {
 }
 
 describe('BarraLateral da casca clara unificada', () => {
-  it('renderiza blocos FEED e GUIAS sem Comunidades, Disputas, Ranking ou Grupos', () => {
+  it('renderiza FEED e GUIAS com Arena e Grupos, sem Comunidades nem Ranking', () => {
     const aoSelecionarModoFeed = vi.fn();
 
     render(
@@ -35,6 +35,8 @@ describe('BarraLateral da casca clara unificada', () => {
     expect(screen.queryByRole('button', { name: /Sair|Entrar/ })).toBeNull();
 
     const nav = within(screen.getByRole('navigation', { name: 'Menu principal' }));
+    expect(nav.getByRole('link', { name: 'Arena' }).getAttribute('href')).toBe('/arena');
+    expect(nav.getByRole('link', { name: 'Grupos' }).getAttribute('href')).toBe('/grupos');
     expect(nav.getByRole('link', { name: 'Como arrotar' }).getAttribute('href')).toBe('/como-arrotar');
     expect(nav.getByRole('link', { name: 'Tipos de arroto' }).getAttribute('href')).toBe('/tipos-de-arroto');
     expect(nav.getByRole('link', { name: 'Como funciona' }).getAttribute('href')).toBe('/como-jogar');

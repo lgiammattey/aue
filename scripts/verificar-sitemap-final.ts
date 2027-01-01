@@ -64,6 +64,18 @@ function lerListaDeGrupos(dist: string): { total: number } {
 }
 
 const ehGrupo = (loc: string) => new URL(loc).pathname.startsWith('/g/');
+const ehPublicacao = (loc: string) => new URL(loc).pathname.startsWith('/post/');
+
+function conferirPublicacoes(dist: string, locs: readonly string[]): void {
+  for (const publicacao of locs.filter(ehPublicacao)) {
+    const caminho = new URL(publicacao).pathname.replace(/^\//, '');
+    const pagina = join(dist, caminho, 'index.html');
+    if (!publicacao.endsWith('/') || !existsSync(pagina)) falhar(`a página estática de ${publicacao} não foi gerada.`);
+    const documento = new JSDOM(readFileSync(pagina, 'utf8')).window.document;
+    const canonical = documento.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    if (canonical !== publicacao) falhar(`a página estática de ${publicacao} não declara canonical exato, com barra final.`);
+  }
+}
 
 function conferirGrupos(dist: string, locs: readonly string[], total: number): void {
   const grupos = locs.filter(ehGrupo);
@@ -87,12 +99,13 @@ export function verificarSitemapFinal(dist: string, xmlOficial: string): { final
   const final = locsDoSitemap(readFileSync(caminhoFinal, 'utf8'), 'dist/sitemap.xml');
   const lista = lerListaDeGrupos(dist);
   conferirGrupos(dist, final, lista.total);
+  conferirPublicacoes(dist, final);
 
   const oficial = locsDoSitemap(xmlOficial, SITEMAP_OFICIAL);
   const candidatas = new Set(final);
-  // Grupo pode ter sido ocultado por moderação. Só as URLs estáticas precisam
-  // sobreviver obrigatoriamente ao deploy; grupos removidos ficam registrados.
-  const estaticasAusentes = oficial.filter((loc) => !ehGrupo(loc) && !candidatas.has(loc));
+  // Grupo ou publicação pode ter sido apagado ou ocultado por moderação. Só as
+  // URLs estáticas precisam sobreviver ao deploy; grupos removidos ficam registrados.
+  const estaticasAusentes = oficial.filter((loc) => !ehGrupo(loc) && !ehPublicacao(loc) && !candidatas.has(loc));
   if (estaticasAusentes.length > 0) {
     falhar(`o build retirou ${estaticasAusentes.length} URL(s) estática(s) publicada(s):\n${estaticasAusentes.map((loc) => `- ${loc}`).join('\n')}`);
   }

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import * as analytics from '../../plataforma/web/analyticsArenaV2';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -53,6 +54,30 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     expect(screen.getByText('NOTA')).toBeTruthy();
     expect(screen.getByText('O arroto que ecoou no estádio')).toBeTruthy();
     expect(screen.getByText('Estava 0x0 quando soltei o trovão e a torcida calou.')).toBeTruthy();
+  });
+
+  it('em post com áudio, Desafiar fica visível no card e sai do menu', () => {
+    const aoDesafiar = vi.fn();
+    render(
+      <MemoryRouter>
+        <CardDoPost post={{ ...postExemplo, temAudio: true }} audioTocando={false} tempoAtualDoAudio={0} duracaoDoAudio={null} aoDesafiar={aoDesafiar} />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Desafiar @mestre_eco' }));
+    expect(aoDesafiar).toHaveBeenCalledOnce();
+    expect(aoDesafiar).toHaveBeenCalledWith('card');
+    expect(screen.queryByRole('button', { name: 'Mais ações' })).toBeNull();
+  });
+
+  it('troca a foto que não carrega pela inicial', () => {
+    render(
+      <MemoryRouter>
+        <CardDoPost post={postExemplo} audioTocando={false} tempoAtualDoAudio={0} duracaoDoAudio={null} />
+      </MemoryRouter>,
+    );
+    fireEvent.error(screen.getByRole('img', { name: 'Mestre do Eco' }));
+    expect(screen.queryByRole('img', { name: 'Mestre do Eco' })).toBeNull();
+    expect(document.querySelector('.post-avatar-fallback')?.textContent).toBe('M');
   });
 
   it('mostra só a nota junto ao player, sem distinção visual pela data de avaliação', () => {
@@ -171,20 +196,53 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
       </MemoryRouter>,
     );
 
-  it('compartilhar copia o link do post no perfil (/u/:handle#post-...)', async () => {
+  const abrirECopiar = () => {
+    fireEvent.click(screen.getByRole('button', { name: /^Compartilhar$/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar link' }));
+  };
+
+  it('compartilhar abre WhatsApp, Telegram e copiar link', async () => {
     const writeText = vi.fn(async () => undefined);
     Object.assign(navigator, { clipboard: { writeText }, share: undefined });
     mostrar();
-    fireEvent.click(screen.getByRole('button', { name: /Compartilhar/i }));
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/u/mestre_eco#post-topico-1`));
-    expect(await screen.findByText('Copiado!')).toBeTruthy();
+    abrirECopiar();
+    const url = `${window.location.origin}/u/mestre_eco#post-topico-1`;
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(url));
+    expect(await screen.findByRole('button', { name: 'Copiado!' })).toBeTruthy();
+    const whatsapp = screen.getByRole('link', { name: 'WhatsApp' }).getAttribute('href')!;
+    expect(whatsapp.startsWith('https://wa.me/?text=')).toBe(true);
+    expect(decodeURIComponent(whatsapp)).toContain(url);
+    expect(screen.getByRole('link', { name: 'Telegram' }).getAttribute('href')).toContain(`url=${encodeURIComponent(url)}`);
+    expect(screen.queryByRole('button', { name: 'Mais opções' })).toBeNull();
+  });
+
+  it('só o clique no WhatsApp é medido, uma vez por clique', async () => {
+    const medir = vi.spyOn(analytics, 'registrarEventoGA4').mockImplementation(() => {});
+    const writeText = vi.fn(async () => undefined);
+    Object.assign(navigator, { clipboard: { writeText }, share: undefined });
+    mostrar();
+    abrirECopiar();
+    await waitFor(() => expect(writeText).toHaveBeenCalled());
+    expect(medir).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('link', { name: 'WhatsApp' }));
+    expect(medir).toHaveBeenCalledExactlyOnceWith('compartilhou_whatsapp', { origem: 'post', idioma: 'pt' });
+    medir.mockRestore();
+  });
+
+  it('publicação com id próprio compartilha /post/:id/ no endereço oficial', async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.assign(navigator, { clipboard: { writeText }, share: undefined });
+    const id = '11111111-2222-3333-4444-555555555555';
+    mostrar({}, { ...postExemplo, id: `topico-${id}` });
+    abrirECopiar();
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`https://arrotaaue.com.br/post/${id}/`));
   });
 
   it('causo compartilha /historia/:id', async () => {
     const writeText = vi.fn(async () => undefined);
     Object.assign(navigator, { clipboard: { writeText }, share: undefined });
     mostrar({}, { ...postExemplo, id: 'causo-abc', tipo: 'causo' });
-    fireEvent.click(screen.getByRole('button', { name: /Compartilhar/i }));
+    abrirECopiar();
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/historia/abc`));
   });
 
@@ -192,18 +250,22 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     Object.assign(navigator, { clipboard: { writeText: vi.fn(async () => { throw new Error('negado'); }) }, share: undefined });
     const prompt = vi.spyOn(window, 'prompt').mockReturnValue(null);
     mostrar();
-    fireEvent.click(screen.getByRole('button', { name: /Compartilhar/i }));
+    abrirECopiar();
     await waitFor(() => expect(prompt).toHaveBeenCalledWith('Copie o link:', `${window.location.origin}/u/mestre_eco#post-topico-1`));
     expect(screen.queryByText('Copiado!')).toBeNull();
     prompt.mockRestore();
   });
 
-  it('usa o compartilhamento nativo quando existe', async () => {
+  it('usa o compartilhamento nativo em "Mais opções" quando existe', async () => {
     const share = vi.fn(async () => undefined);
     Object.assign(navigator, { share });
     mostrar();
-    fireEvent.click(screen.getByRole('button', { name: /Compartilhar/i }));
-    await waitFor(() => expect(share).toHaveBeenCalledWith({ title: postExemplo.titulo, url: `${window.location.origin}/u/mestre_eco#post-topico-1` }));
+    fireEvent.click(screen.getByRole('button', { name: /^Compartilhar$/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }));
+    await waitFor(() => expect(share).toHaveBeenCalledWith({
+      title: `Olha essa de ${postExemplo.autorNome} no Auê:`,
+      url: `${window.location.origin}/u/mestre_eco#post-topico-1`,
+    }));
     Object.assign(navigator, { share: undefined });
   });
 
@@ -237,6 +299,7 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     expect(screen.queryByRole('button', { name: 'Puxar X1' })).toBeNull();
     fireEvent.click(botao);
     expect(aoDesafiar).toHaveBeenCalledOnce();
+    expect(aoDesafiar).toHaveBeenCalledWith('menu');
   });
 
   it('mostra contagens e marca o que a conta já fez; os cliques chegam aos handlers', () => {

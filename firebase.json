@@ -21,6 +21,8 @@
       { "regex": "^/c/[^/]+/t/[^/]+/?$", "destination": "/", "type": 301 },
       { "regex": "^/topico/[^/]+/?$", "destination": "/", "type": 301 },
       { "regex": "^/t/[^/]+/?$", "destination": "/", "type": 301 },
+      { "source": "/como-funciona", "destination": "/como-jogar", "type": 301 },
+      { "source": "/como-funciona/", "destination": "/como-jogar", "type": 301 },
       { "source": "/videos-de-arroto", "destination": "/", "type": 301 },
       { "source": "/videos-de-arroto/", "destination": "/", "type": 301 },
       { "source": "/videos", "destination": "/", "type": 301 },
@@ -89,7 +91,8 @@
       { "regex": "^/resenha/[^/]+/?$", "destination": "/index.html" },
       { "regex": "^/historia/[^/]+/?$", "destination": "/index.html" },
       { "regex": "^/conto/[^/]+/?$", "destination": "/index.html" },
-      { "regex": "^/g/[^/]+/?$", "destination": "/index.html" }
+      { "regex": "^/g/[^/]+/?$", "destination": "/index.html" },
+      { "regex": "^/post/[^/]+/?$", "destination": "/index.html" }
     ],
     "headers": [
       {

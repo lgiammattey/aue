@@ -56,6 +56,18 @@ describe('Analytics completo no GA4', () => {
     expect(params.page_location).not.toContain('segredo');
   });
 
+  it('não manda o id da publicação de /post/<id>/', async () => {
+    window.history.replaceState(null, '', '/post/abcdefab-cdef-abcd-efab-cdefabcdefab/');
+    const a = await import('./analyticsArenaV2');
+    a.registrarPaginaAnalytics('topico');
+    a.registrarEventoGA4('compartilhou_whatsapp', { origem: 'post', idioma: 'pt' });
+    const filas = (window as unknown as { dataLayer: unknown[][] }).dataLayer.map((item) => Array.from(item));
+    expect(JSON.stringify(filas)).not.toContain('abcdefab');
+    expect(filas.filter((item) => item[1] === 'compartilhou_whatsapp')).toEqual([
+      ['event', 'compartilhou_whatsapp', expect.objectContaining({ origem: 'post', idioma: 'pt', page_location: expect.stringContaining('/post/[id]/') })],
+    ]);
+  });
+
   it('em /en a medição liga e o evento da Arena em inglês leva o idioma', async () => {
     window.history.replaceState(null, '', '/en');
     const a = await import('./analyticsArenaV2');

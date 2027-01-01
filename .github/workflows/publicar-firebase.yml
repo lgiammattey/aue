@@ -66,8 +66,9 @@ on:
         required: false
         default: ''
         type: string
-  # Páginas dos grupos (ADR 0004). De hora em hora o primeiro job confere se a
-  # lista de grupos mudou; só se mudou é que o build e o deploy rodam.
+  # Páginas dos grupos (ADR 0004) e das publicações (SOL-0052). De hora em hora
+  # o primeiro job confere se alguma das duas listas mudou; só se mudou é que o
+  # build e o deploy rodam.
   #
   # O GitHub não promete a hora exata do `schedule` e pode atrasar. E em
   # repositório público ele desliga o agendamento depois de 60 dias sem
@@ -92,7 +93,7 @@ jobs:
   # Barato de propósito: duas leituras e um hash, sem `npm ci` e sem build.
   # Só roda no agendamento. Push e execução manual sempre publicam.
   verificar:
-    name: a lista de grupos mudou?
+    name: grupos ou publicações mudaram?
     if: ${{ github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     outputs:
@@ -166,6 +167,8 @@ jobs:
           VITE_FEATURE_DUELO_PRIVADO: '1'
           # Inclui a integração no build. A configuração de rede fica separada.
           VITE_FEATURE_ADSTERRA: '1'
+          # Banners no feed, na coluna e na conversa ficam desligados (SOL-0051).
+          # Para religar: VITE_FEATURE_ADSTERRA_FEED: '1'
           VITE_ADSTERRA_ATIVAR_REDE: ${{ vars.VITE_ADSTERRA_ATIVAR_REDE }}
           VITE_ADSTERRA_CONFIG_URL: ${{ vars.VITE_ADSTERRA_CONFIG_URL }}
           VITE_ADSTERRA_FREQUENCIA_INICIO: ${{ vars.VITE_ADSTERRA_FREQUENCIA_INICIO }}

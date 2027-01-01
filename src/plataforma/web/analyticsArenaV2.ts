@@ -49,6 +49,8 @@ export type EventoFunilGA4 =
   | 'respondeu_post'
   | 'reagiu_post'
   | 'compartilhou_post'
+  | 'compartilhou_whatsapp'
+  | 'clicou_desafiar'
   | 'seguiu_perfil'
   | 'encerrou_sessao';
 
@@ -79,7 +81,7 @@ function segura(): boolean {
 export function sanitizarCaminhoParaGA4(pathname: string): string {
   return pathname
     .replace(/^\/(x1|d|b)\/[^/]+/i, '/$1/[codigo]')
-    .replace(/^\/(resenha|historia|conto)\/[^/]+/i, '/$1/[id]');
+    .replace(/^\/(resenha|historia|conto|post)\/[^/]+/i, '/$1/[id]');
 }
 
 function construirUrlParaGA4(): string {
@@ -261,7 +263,7 @@ export function registrarEventoGA4(
   parametros: Record<string, string | number | boolean | undefined> = {},
 ): void {
   if (evento === 'publicou_post' || evento === 'respondeu_post') promoverPerfilSessao('postou');
-  else if (evento === 'reagiu_post' || evento === 'compartilhou_post' || evento === 'seguiu_perfil') promoverPerfilSessao('interagiu');
+  else if (evento === 'reagiu_post' || evento === 'compartilhou_post' || evento === 'compartilhou_whatsapp' || evento === 'clicou_desafiar' || evento === 'seguiu_perfil') promoverPerfilSessao('interagiu');
   enviarEvento(evento, parametros);
 }
 

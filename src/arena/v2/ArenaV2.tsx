@@ -543,6 +543,7 @@ export function ArenaV2({
           {mensagemCompartilhamento && <p className="arena-v2__status-texto" role="status">{mensagemCompartilhamento}</p>}
           {laudo?.estado === 'medido' && (
             <CompartilharDireto
+              origem="arena_resultado"
               idioma={idioma}
               url={`${ORIGEM_CANONICA}/arena`}
               texto={idioma === 'en'

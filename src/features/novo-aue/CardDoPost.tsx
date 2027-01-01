@@ -42,7 +42,7 @@ interface Props {
   }) => Promise<boolean>;
   readonly aoCurtir?: () => void;
   readonly aoReagir?: (tipo: ReacaoDeAtitude) => void;
-  readonly aoDesafiar?: () => void;
+  readonly aoDesafiar?: (origem: 'card' | 'menu') => void;
   readonly aoAlternarSalvar?: () => void;
   /** Só chega em post de outra pessoa. */
   readonly aoDenunciar?: () => void;
@@ -231,7 +231,7 @@ export const CardDoPost = memo(function CardDoPost({
             </div>
           </div>
 
-          <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} aoDesafiar={temAudio ? undefined : aoDesafiar} alvoDesafio={post.autorHandle} />
+          <MenuDoPost aoDenunciar={aoDenunciar} aoApagar={aoApagar} aoDesafiar={temAudio || !aoDesafiar ? undefined : () => aoDesafiar('menu')} alvoDesafio={post.autorHandle} />
         </header>
 
         {mostrarTitulo && !(video && textoSemUrlDuplicada.includes(tituloExibivel.trim())) && (
@@ -345,7 +345,7 @@ export const CardDoPost = memo(function CardDoPost({
               <button
                 type="button"
                 className="action-btn action-btn--challenge"
-                onClick={aoDesafiar}
+                onClick={() => aoDesafiar('card')}
                 aria-label={post.autorHandle ? `${emIngles ? 'Challenge' : 'Desafiar'} @${post.autorHandle}` : (emIngles ? 'Challenge the author' : 'Desafiar autor')}
                 title={emIngles ? 'Challenge' : 'Desafiar'}
               >
@@ -373,6 +373,7 @@ export const CardDoPost = memo(function CardDoPost({
           </div>
           {compartilhando && (
             <CompartilharDireto
+              origem="post"
               idioma={idioma}
               url={enderecoParaCompartilhar()}
               texto={emIngles

@@ -1932,7 +1932,8 @@ export function InicioOpenDesign({
   const souAutorDe = (post: ItemDoFeed) =>
     Boolean(meuPerfil?.handle && post.autorHandle && meuPerfil.handle.toLowerCase() === post.autorHandle.toLowerCase());
 
-  const abrirDesafio = (alvo: DesafioAlvoDoCompositor) => {
+  const abrirDesafio = (alvo: DesafioAlvoDoCompositor, origem: 'card' | 'menu' | 'perfil') => {
+    registrarEventoGA4('clicou_desafiar', { origem, idioma: 'pt' });
     setDesafioAlvo(alvo);
     setDestinoDoCompositor('pessoal');
     setModalCompositorAberto(true);
@@ -1941,12 +1942,12 @@ export function InicioOpenDesign({
   const propsDeDesafio = (post: ItemDoFeed) =>
     post.autorHandle && !souAutorDe(post)
       ? {
-          aoDesafiar: () =>
+          aoDesafiar: (origem: 'card' | 'menu') =>
             abrirDesafio({
               handle: post.autorHandle!,
               nome: post.autorNome,
               ...(post.nota !== undefined && post.nota !== null ? { notaAlvo: post.nota } : {}),
-            }),
+            }, origem),
         }
       : {};
 
@@ -3006,7 +3007,7 @@ export function InicioOpenDesign({
                                 ...(notasExibidas?.melhorNota !== null && notasExibidas?.melhorNota !== undefined
                                   ? { notaAlvo: Math.round(notasExibidas.melhorNota) }
                                   : {}),
-                              })
+                              }, 'perfil')
                             }
                             aria-label={`Desafiar @${perfilExibido.handle}`}
                           >

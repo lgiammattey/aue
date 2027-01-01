@@ -1,15 +1,18 @@
 import { useState } from 'react';
+import { registrarEventoGA4 } from '../../plataforma/web/analyticsArenaV2';
 import './CompartilharDireto.css';
 
 interface Props {
   readonly url: string;
   /** Frase que vai junto do link. */
   readonly texto: string;
+  /** De onde saiu o clique. Vai para a medição no lugar do link ou do post. */
+  readonly origem: 'post' | 'arena_resultado';
   readonly idioma?: 'pt' | 'en';
 }
 
 /** Atalhos diretos de compartilhamento (SOL-0052): WhatsApp, Telegram e copiar. */
-export function CompartilharDireto({ url, texto, idioma = 'pt' }: Props) {
+export function CompartilharDireto({ url, texto, origem, idioma = 'pt' }: Props) {
   const [copiado, setCopiado] = useState(false);
   const emIngles = idioma === 'en';
   const temNativo = typeof navigator.share === 'function';
@@ -34,7 +37,13 @@ export function CompartilharDireto({ url, texto, idioma = 'pt' }: Props) {
 
   return (
     <div className="compartilhar-direto" role="group" aria-label={emIngles ? 'Share options' : 'Opções de compartilhamento'}>
-      <a href={`https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`} target="_blank" rel="noopener noreferrer">
+      <a
+        href={`https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        // Mede a intenção: o app não sabe se a mensagem foi enviada.
+        onClick={() => registrarEventoGA4('compartilhou_whatsapp', { origem, idioma })}
+      >
         WhatsApp
       </a>
       <a

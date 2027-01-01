@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import * as analytics from '../../plataforma/web/analyticsArenaV2';
 import { StrictMode } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
@@ -1349,7 +1350,10 @@ describe('InicioOpenDesign (1:1 com desenho original)', () => {
 
     await screen.findByText((_, el) => Boolean(el?.classList?.contains('od-profile__best-score') && el.textContent?.includes('91')));
     const botaoDesafiar = await screen.findByRole('button', { name: 'Desafiar @bia' });
+    const medir = vi.spyOn(analytics, 'registrarEventoGA4').mockImplementation(() => {});
     fireEvent.click(botaoDesafiar);
+    expect(medir.mock.calls.filter(([evento]) => evento === 'clicou_desafiar')).toEqual([['clicou_desafiar', { origem: 'perfil', idioma: 'pt' }]]);
+    medir.mockRestore();
 
     expect(await screen.findByRole('heading', { level: 2, name: 'Desafiar @bia' })).toBeTruthy();
     const campo = screen.getByRole('textbox', { name: 'Texto da publicação' }) as HTMLTextAreaElement;

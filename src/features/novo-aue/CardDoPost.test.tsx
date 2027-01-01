@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import * as analytics from '../../plataforma/web/analyticsArenaV2';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -64,6 +65,7 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Desafiar @mestre_eco' }));
     expect(aoDesafiar).toHaveBeenCalledOnce();
+    expect(aoDesafiar).toHaveBeenCalledWith('card');
     expect(screen.queryByRole('button', { name: 'Mais ações' })).toBeNull();
   });
 
@@ -214,6 +216,19 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     expect(screen.queryByRole('button', { name: 'Mais opções' })).toBeNull();
   });
 
+  it('só o clique no WhatsApp é medido, uma vez por clique', async () => {
+    const medir = vi.spyOn(analytics, 'registrarEventoGA4').mockImplementation(() => {});
+    const writeText = vi.fn(async () => undefined);
+    Object.assign(navigator, { clipboard: { writeText }, share: undefined });
+    mostrar();
+    abrirECopiar();
+    await waitFor(() => expect(writeText).toHaveBeenCalled());
+    expect(medir).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('link', { name: 'WhatsApp' }));
+    expect(medir).toHaveBeenCalledExactlyOnceWith('compartilhou_whatsapp', { origem: 'post', idioma: 'pt' });
+    medir.mockRestore();
+  });
+
   it('publicação com id próprio compartilha /post/:id/ no endereço oficial', async () => {
     const writeText = vi.fn(async () => undefined);
     Object.assign(navigator, { clipboard: { writeText }, share: undefined });
@@ -284,6 +299,7 @@ describe('CardDoPost (Formato Twitter / OpenDesign)', () => {
     expect(screen.queryByRole('button', { name: 'Puxar X1' })).toBeNull();
     fireEvent.click(botao);
     expect(aoDesafiar).toHaveBeenCalledOnce();
+    expect(aoDesafiar).toHaveBeenCalledWith('menu');
   });
 
   it('mostra contagens e marca o que a conta já fez; os cliques chegam aos handlers', () => {
